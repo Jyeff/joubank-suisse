@@ -505,9 +505,16 @@ function checkGroupement() {
 
 
             if (monnaieBase) {
-                let valeurSecondaire = sommeCentimes - monnaieBase.valeur;
-                monnaieSecondaire = monnaies.find(monnaie=>monnaie.valeur===valeurSecondaire) || null;
-                if (monnaieSecondaire) {
+                // Décomposition du reste avec le moins de pièces/billets possible
+                // (ex. 8 fr. = 5 fr. + 2 fr. + 1 fr.), seulement si on obtient
+                // moins d'éléments qu'il n'y en a dans la sélection.
+                let reste = sommeCentimes - monnaieBase.valeur;
+                let secondaires = [];
+                [...monnaies].reverse().forEach(m => {
+                    while (m.valeur <= reste) { secondaires.push(m); reste -= m.valeur; }
+                });
+                if (reste === 0 && secondaires.length > 0 && secondaires.length + 1 < monnaiesSelectionnees.length) {
+                    monnaieSecondaire = secondaires;
                     monnaieCorrespondante = monnaieBase;
                 }
             }      
@@ -748,9 +755,7 @@ function grouperSansHistorique() {
         // Affichage réel
         conteneurMonnaie.style.opacity = '1';
 
-        if (monnaieSecondaire) {
-
-            let monnaie = monnaieSecondaire;
+        (monnaieSecondaire || []).forEach(monnaie => {
 
             let conteneurMonnaie = document.createElement('span');
             conteneurMonnaie.classList.add('conteneurMonnaie','draggable');
@@ -802,8 +807,11 @@ function grouperSansHistorique() {
             // Affichage réel
             conteneurMonnaie.style.opacity = '1';
 
+            hauteur = conteneurMonnaie.clientHeight;
+            largeur = conteneurMonnaie.clientWidth;
+            posX -= largeur/2;
 
-        }
+        });
 
     } else {
 
