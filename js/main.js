@@ -1227,22 +1227,35 @@ async function creerImage() {
         }
     });
 
-    let dataUrl;
-    try {
-        dataUrl = canvas.toDataURL('image/jpeg', 0.95);
-    } catch (erreur) {
-        console.error(erreur);
-        afficheMessage('Le navigateur a refusé de créer l’image.');
-        return;
-    }
-
     const nom = 'JouBank ' + getSommeEuros(getSomme(zone)).replace(/[\s\u00A0\u202F]+/g, ' ').replace(/\.$/, '');
-    const lien = document.createElement('a');
-    lien.download = `${nom}.jpeg`;
-    lien.href = dataUrl;
-    document.body.appendChild(lien);
-    lien.click();
-    lien.remove();
+
+    // iPad / iPhone (iPadOS se présente parfois comme un Mac tactile)
+    const appareilIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    canvas.toBlob(function (blob) {
+        if (!blob) {
+            afficheMessage('Le navigateur a refusé de créer l’image.');
+            return;
+        }
+        // Un lien « blob: » (et non « data: ») : Safari sur iPad l'enregistre alors
+        // dans l'app Fichiers > Téléchargements après « Télécharger »
+        const url = URL.createObjectURL(blob);
+        const lien = document.createElement('a');
+        lien.download = `${nom}.jpeg`;
+        lien.href = url;
+        document.body.appendChild(lien);
+        lien.click();
+        lien.remove();
+
+        if (appareilIOS) {
+            // Solution de secours : l'image s'affiche, un appui long permet de l'enregistrer
+            afficheMessage(`<div class="controle" style="font-size:20px">Touchez « Télécharger » si Safari le propose : l’image va dans <strong>Fichiers › Téléchargements</strong>.<br>Sinon, faites un <strong>appui long</strong> sur l’image puis « Enregistrer dans Photos » ou « Partager › Enregistrer dans Fichiers ».</div><img class="controle" src="${url}" alt="${nom}" style="display:block;max-width:100%;max-height:40vh;margin:12px auto;border:1px solid #999;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto">`);
+            setTimeout(() => URL.revokeObjectURL(url), 600000);
+        } else {
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+        }
+    }, 'image/jpeg', 0.95);
 }
 
 
