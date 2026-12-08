@@ -493,7 +493,8 @@ function clicDroit(event) {
         dom.divMenuContextuel.classList.remove('disabled');
         dom.divSommeSelectionnee.innerHTML = monnaieSeule ? getSommeEuros(event.target.valeur) : getSommeEuros(sommeSelectionnee);
         dom.boutonGrouperMenu.disabled = !monnaieCorrespondante;
-        dom.boutonScinderMenu.disabled = monnaiesAExaminer.length>1 || monnaieCorrespondante;
+        const valeurUnique = monnaieSeule ? event.target.valeur : (monnaiesAExaminer.length === 1 ? monnaiesAExaminer[0].valeur : null);
+        dom.boutonScinderMenu.disabled = valeurUnique === null || !calculeScission(valeurUnique);
     }
     
 

@@ -471,8 +471,70 @@ function getSomme(conteneur) {
 
 }
 
+// ---------------------------------------------------------------
+// JouBank Suisse : calculs de groupement / scission (sans DOM)
+// Seules les valeurs affichées (cochées dans les réglages) sont utilisées.
+// ---------------------------------------------------------------
+
+function monnaiesAffichees() {
+    return monnaies.filter(m => m.afficher !== false);
+}
+
+function pgcd(a, b) { while (b) { [a, b] = [b, a % b]; } return a; }
+
+// Décomposition de "somme" (en centimes) avec le moins possible d'éléments
+// pris dans "liste". Renvoie un tableau de monnaies (de la plus grande à la
+// plus petite) ou null si c'est impossible.
+function meilleureDecomposition(somme, liste) {
+    liste = [...liste].sort((a, b) => b.valeur - a.valeur);
+    if (somme <= 0 || liste.length === 0) { return null; }
+    const pas = liste.reduce((g, m) => pgcd(g, m.valeur), 0);
+    if (somme % pas !== 0) { return null; }
+
+    // Les gros montants : on enlève d'abord des grosses coupures
+    let resultat = [];
+    const plusGrande = liste[0];
+    const limite = 20 * plusGrande.valeur;
+    while (somme > limite) { resultat.push(plusGrande); somme -= plusGrande.valeur; }
+
+    // Programmation dynamique sur le reste
+    const n = somme / pas;
+    const nb = new Array(n + 1).fill(Infinity);
+    const choix = new Array(n + 1).fill(-1);
+    nb[0] = 0;
+    for (let i = 1; i <= n; i++) {
+        for (let k = 0; k < liste.length; k++) {
+            const v = liste[k].valeur / pas;
+            if (v <= i && nb[i - v] + 1 < nb[i]) { nb[i] = nb[i - v] + 1; choix[i] = k; }
+        }
+    }
+    if (nb[n] === Infinity) { return null; }
+    for (let i = n; i > 0; i -= liste[choix[i]].valeur / pas) { resultat.push(liste[choix[i]]); }
+    return resultat.sort((a, b) => b.valeur - a.valeur);
+}
+
+// Groupement d'une sélection (tableau de valeurs) : null si rien à gagner
+function calculeGroupement(valeurs) {
+    if (valeurs.length < 2) { return null; }
+    const somme = valeurs.reduce((a, b) => a + b, 0);
+    const decomposition = meilleureDecomposition(somme, monnaiesAffichees());
+    return decomposition && decomposition.length < valeurs.length ? decomposition : null;
+}
+
+// Scission d'une pièce ou d'un billet : null si impossible
+function calculeScission(valeur) {
+    const plusPetites = monnaiesAffichees().filter(m => m.valeur < valeur);
+    for (const diviseur of [2, 5, 10]) {
+        const m = plusPetites.find(m => m.valeur * diviseur === valeur);
+        if (m) { return new Array(diviseur).fill(m); }
+    }
+    const decomposition = meilleureDecomposition(valeur, plusPetites);
+    return decomposition && decomposition.length > 1 ? decomposition : null;
+}
+
 function checkGroupement() {
 
+    monnaieCorrespondante = null;
     monnaieSecondaire = null;
 
     let monnaiesSelectionnees = dom.divZoneMonnaie.querySelectorAll('.conteneurMonnaie.select');
@@ -490,36 +552,10 @@ function checkGroupement() {
 
     if (monnaiesSelectionnees.length>1) {
 
-        monnaieCorrespondante = monnaies.find(monnaie=>monnaie.valeur===sommeCentimes) || null;
-        console.log('monnaie possible pour échange',monnaieCorrespondante);
-
-        if (!monnaieCorrespondante && monnaiesSelectionnees.length>2) {
-
-            // Recherche d'un groupement à deux monnaies
-
-            let monnaieBase;
-            
-            monnaieBase = [...monnaies].reverse().find(monnaie => monnaie.valeur < sommeCentimes) || null;
-
-            console.log('monnaie de base pour cet échange',monnaieBase);
-
-
-            if (monnaieBase) {
-                // Décomposition du reste avec le moins de pièces/billets possible
-                // (ex. 8 fr. = 5 fr. + 2 fr. + 1 fr.), seulement si on obtient
-                // moins d'éléments qu'il n'y en a dans la sélection.
-                let reste = sommeCentimes - monnaieBase.valeur;
-                let secondaires = [];
-                [...monnaies].reverse().forEach(m => {
-                    while (m.valeur <= reste) { secondaires.push(m); reste -= m.valeur; }
-                });
-                if (reste === 0 && secondaires.length > 0 && secondaires.length + 1 < monnaiesSelectionnees.length) {
-                    monnaieSecondaire = secondaires;
-                    monnaieCorrespondante = monnaieBase;
-                }
-            }      
-          
-        }
+        const decomposition = calculeGroupement([...monnaiesSelectionnees].map(m => m.valeur));
+        monnaieCorrespondante = decomposition ? decomposition[0] : null;
+        monnaieSecondaire = decomposition ? decomposition.slice(1) : null;
+        console.log('groupement possible', decomposition);
 
         dom.boutonGrouper.disabled = monnaieCorrespondante === null;
         dom.boutonGrouper.classList.remove('scinder');
@@ -530,7 +566,7 @@ function checkGroupement() {
     } else if (monnaiesSelectionnees.length ===1) {
 
         dom.boutonGrouper.classList.add('scinder');
-        dom.boutonGrouper.disabled = false;
+        dom.boutonGrouper.disabled = !calculeScission(monnaiesSelectionnees[0].valeur);
         dom.boutonGrouper.title = "Scinder";
 
     } else {
@@ -822,20 +858,12 @@ function grouperSansHistorique() {
             console.log('Scinder');
 
             let monnaieAScinder = monnaiesSelectionnees[0];
-            let valeurCible = null;
-            let nombreDeMonnaiesACreer;
+            const decomposition = calculeScission(monnaieAScinder.valeur);
+            console.log('Scission', decomposition);
 
-            if (monnaies.find(monnaie=>monnaie.valeur===monnaieAScinder.valeur / 2)){valeurCible = monnaieAScinder.valeur / 2;nombreDeMonnaiesACreer = 2}
-            else if (monnaies.find(monnaie=>monnaie.valeur===monnaieAScinder.valeur / 5)){valeurCible = monnaieAScinder.valeur / 5;nombreDeMonnaiesACreer = 5}
-            else if (monnaies.find(monnaie=>monnaie.valeur===monnaieAScinder.valeur / 10)){valeurCible = monnaieAScinder.valeur / 10; nombreDeMonnaiesACreer = 10}
+            {
 
-            console.log('Valeur cible',valeurCible)
-
-            if (valeurCible) {
-
-                let monnaie = monnaies.find(monnaie=>monnaie.valeur === valeurCible);
-
-                if (monnaie) {
+                if (decomposition) {
                     let conteneur = monnaieAScinder.parentNode;
                     let rect = monnaieAScinder.getBoundingClientRect();
                     let rectConteneur = conteneur.getBoundingClientRect();
@@ -851,7 +879,9 @@ function grouperSansHistorique() {
 
                     console.log(posX,posY)
 
-                    for (let i=0;i<nombreDeMonnaiesACreer;i++){
+                    for (let i=0;i<decomposition.length;i++){
+
+                        let monnaie = decomposition[i];
 
                         let conteneurMonnaie = document.createElement('span');
                         conteneurMonnaie.classList.add('conteneurMonnaie','draggable');
