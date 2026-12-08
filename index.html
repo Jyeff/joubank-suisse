@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Application libre et gratuite très simple pour manipuler des pièces et des billets en francs suisses (CHF)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title data-i18n="page.title">JouBank Suisse – francs et centimes</title>
+    <link rel="stylesheet" href="style.css?version=COMMITHASH">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+</head>
+<body>
+<div id="divConteneur">
+    <div id="divGauche" class="hidePrint">
+        <div id="divTitre" data-i18n="app.title">🇨🇭 JouBank</div>
+        <div id="divBanque">
+            <div id="divPieces"></div>
+            <div id="divBillets"></div>
+            <button id="boutonVoirBanque" onclick="toggleBanque()" data-i18n="button.toggleBank" title="Afficher ou masquer la banque"></button>
+        </div>
+    </div>
+
+    <div id="divPlateau">
+        <div id="divZoneOutils">
+            <button id="boutonGrouper" class="hidePrint" data-i18n="button.group" title="Grouper (touche G)" onclick="grouper()"></button>
+            <button id="boutonRaz" class="hidePrint" data-i18n="button.clear" title="Tout supprimer (touche espace)" onclick="raz()"></button>
+            <button id="boutonZone" class="hidePrint" data-i18n="button.zone" title="Créer une zone (touche Z)" onclick="toggleModeZoneTexte()"></button>
+            <button id="boutonPanneau" class="hidePrint" data-i18n="button.options" title="Options (touche O)" onclick="togglePanneau()"></button>
+
+            <span id="spanCompteur" class="masque" data-i18n="counter.toggle" title="Masquer/Voir le compteur (touche V)" onclick="this.classList.toggle('masque')">
+                <span id="spanEuros">0</span>
+                <span id="spanVirgule" class="hide">,</span>
+                <span id="spanCentimes" class="hide">00</span>
+                <span id="spanSymbole">fr.</span>
+                <button id="boutonValider" data-i18n="button.validate" title="Valider la réponse" onclick="valide()">✅</button>
+            </span>
+        </div>
+        <div id="divZoneMonnaie"></div>
+    </div>
+
+    <div id="divZoneGlobale">
+        <button id="boutonPhoto" class="hidePrint" data-i18n="button.photo" title="Télécharger une image" onclick="creerImage()"></button>
+
+        <div id="divMenuContextuel" class="hide">
+            <div id="divSommeSelectionnee"></div>
+            <div id="divActions">
+                <button id="boutonGrouperMenu" onclick="fermeMenu();grouper()" data-i18n="button.group">Grouper</button>
+                <button id="boutonScinderMenu" onclick="fermeMenu();grouper()" data-i18n="button.ungroup">Scinder</button>
+                <button onclick="fermeMenu();supprimeSelection()" data-i18n="button.delete">Supprimer</button>
+                <button id="boutonAnnuler" onclick="fermeMenu();annuler()" title="Annuler le dernier groupement ou découpage (Ctrl+Z)" disabled>Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="divMessage" class="hide controle">
+        <div id="contenuMessage" class="controle" data-i18n="message.default">Coucou</div>
+        <div id="boutonsMessage" class="controle">
+            <button class="boutonOK" onclick="fermeMessage()" data-i18n="button.ok">OK</button>
+        </div>
+    </div>
+</div>
+
+<div id="divPanneau" class="cache hidePrint">
+    <div id="divBoutonsPanneau">
+        <button class="boutonAPropos" onclick="ouvre(dom.divAPropos)" data-i18n="button.about">Infos sur JouBank Suisse</button>
+        <button class="boutonFermer" onclick="cache(dom.divPanneau)" data-i18n="button.close"></button>
+    </div>
+
+    <h3 data-i18n="panel.zoom">Zoom</h3>
+    <div class="conteneurOption">
+        <input type="range" id="inputZoom" oninput="zoom(this.value)" min="0.5" max="2.5" step="0.1" value="1" list="listezoom">
+        <datalist id="listezoom">
+            <option value="1"></option>
+        </datalist>
+    </div>
+
+    <h3 data-i18n="panel.question">Interroger</h3>
+    <div class="conteneurOption">
+        <input type="text" id="inputInterroger" placeholder="ex. 12,35" onkeydown="saisieInterroger(event)"> fr. <button onclick="interroge()" data-i18n="button.ask">?</button>
+    </div>
+    <div class="conteneurOption">
+        <input type="checkbox" id="checkBoxSommeOptimale">
+        <label data-i18n="label.optimal">Avec le moins de pièces<br> et billets possibles</label>
+    </div>
+
+    <h3 data-i18n="panel.currencies">Monnaies disponibles</h3>
+    <div id="divOptionsMonnaies"></div>
+</div>
+
+<div id="darkbox" class="hide"></div>
+
+<div id="divAPropos" class="lightbox hide">
+    <button class="bouton-fermer" onclick="ferme(dom.divAPropos)"></button>
+    <h1 data-i18n="about.title">Informations</h1>
+    <div class="contenu-lightbox" data-i18n="about.content">
+
+        <p>JouBank Suisse est une application destinée à manipuler de la monnaie suisse et effectuer des échanges.</p>
+    <h2>💰 La monnaie suisse</h2>
+    <ul>
+    <li>1 franc (fr.) = 100 centimes (ct.).</li>
+    <li><strong>Pièces :</strong> 5, 10, 20 et 50 centimes, 1, 2 et 5 francs. La pièce de 50 centimes porte l’inscription « ½ FR. ».</li>
+    <li><strong>Billets :</strong> 10, 20, 50, 100, 200 et 1000 francs.</li>
+    <li>Il n’existe pas de pièce de 1 ou 2 centimes : les sommes sont arrondies aux <strong>5 centimes</strong> les plus proches (par exemple 12,37 fr. devient 12,35 fr. et 12,38 fr. devient 12,40 fr.).</li>
+    <li>Les pièces et les billets sont des images des vraies coupures suisses. Les billets portent la mention « SPECIMEN » : ce sont des reproductions pour l’apprentissage, pas de vrais billets.</li>
+    </ul>
+    
+    <h2 id="Utilisation">Utilisation</h2>
+    
+    <h3>🎞️ Tutoriel vidéo en 3 minutes</h3>
+    <p>
+        <a href="https://tube-numerique-educatif.apps.education.fr/w/hknYPKfKhHbkJ1U5X89rp1">
+            <img src="images/vignette-video.jpg">
+        </a>
+    </p>
+
+    <h3>📗 Manuel</h3>
+
+        <h4 id="➕-Ajouter-de-la-monnaie">➕ Ajouter de la monnaie</h4>
+    <ul>
+    <li>Cliquez sur les pièces/billets de la banque ou faites-les glisser.</li>
+    <li>
+        <strong>Raccourcis :</strong>
+        <ul>
+        <li><code>1</code> → 1 franc</li>
+        <li><code>2</code> → 2 francs</li>
+        <li><code>5</code> → 5 francs</li>
+        </ul>
+    </li>
+    </ul>
+
+    <h4 id="✋-Manipuler--Supprimer">✋ Manipuler / Supprimer</h4>
+    <ul>
+    <li>Glissez-déposez les éléments sur le plateau à votre guise.</li>
+    <li>
+        Pour supprimer, plusieurs possibilités :
+        <ul>
+        <li>Glissez hors du plateau</li>
+        <li>Sélectionnez puis appuyez sur <code>SUPPR</code> ou sur la touche retour <code>⌫</code></li>
+        <li>Utilisez le clic droit, puis “supprimer”</li>
+        </ul>
+    </li>
+    <li>Le bouton <strong>corbeille</strong> (ou <code>ESPACE</code>) vide tout le plateau.</li>
+    </ul>
+
+    <h4 id="👁️-Affichage">👁️ Affichage</h4>
+    <ul>
+    <li>Masquez la <strong>banque</strong> si elle gêne la lecture.</li>
+    <li>
+        Masquez ou affichez le <strong>compteur</strong> :
+        <ul>
+        <li>en cliquant dessus</li>
+        <li>ou avec la touche <code>V</code></li>
+        </ul>
+    </li>
+    </ul>
+
+    <h4 id="🧩-Groupement">🧩 Groupement</h4>
+    <ul>
+    <li>Sélectionnez plusieurs éléments puis cliquez sur <strong>Grouper</strong> ou appuyez sur <code>G</code>.</li>
+    <li>Le clic droit permet aussi de grouper et d’afficher la somme sélectionnée.</li>
+    <li><code>Ctrl</code>+<code>Z</code> (<code>⌘</code>+<code>Z</code> sur Mac), ou « Annuler » dans le menu du clic droit, annule le dernier groupement ou découpage. On peut l’utiliser plusieurs fois de suite.</li>
+    </ul>
+
+    <h4 id="🧱-Zones-monétaires">🧱 Zones monétaires</h4>
+    <ul>
+    <li>Créez des zones avec un <strong>compteur dédié</strong>.</li>
+    <li>Chaque zone peut recevoir des éléments et être configurée individuellement. (masquage du compteur et/ou des monnaies).</li>
+    </ul>
+
+    <h4 id="📷-Capture-d’écran">📷 Capture d’écran</h4>
+    <ul>
+    <li>Le bouton <strong>Appareil photo</strong> télécharge une image du plateau, automatiquement rognée à la zone utile.</li>
+    </ul>
+
+    <h4 id="❓-Mode-interrogation">❓ Mode interrogation</h4>
+    <ul>
+    <li>Entrez une <strong>somme à atteindre</strong> (par exemple <code>12,35</code>, <code>12.35</code> ou <code>12 fr. 35</code>) : le compteur devient beige et affiche une consigne. Une somme qui n’est pas un multiple de 5 centimes est arrondie automatiquement.</li>
+    <li>Option : imposer une <strong>solution optimale</strong> (moins de pièces/billets).</li>
+    <li>Cliquez sur <strong>Valider</strong> une fois la somme atteinte.</li>
+    </ul>
+
+
+
+    <h2>Licence</h2>
+    <ul>JouBank Suisse est une adaptation au franc suisse de JouBank, application sous licence libre GNU GPL de la <a class="cartouche" style="background-image: url(images/educajou.png);" href="https://educajou.forge.apps.education.fr/">suite Éducajou, écrite par Arnaud Champollion</a>. Cette adaptation est distribuée sous la même licence GNU GPL.</ul> 
+
+
+        
+    <h2>En savoir plus et accéder aux sources</h2>
+    <ul>Application d’origine (en euros) : voir <a class="cartouche" style="background-image: url(images/forge.png);" href="https://forge.apps.education.fr/educajou/joubank">la page du projet</a> sur la Forge des Communs Numériques Éducatifs.</ul> 
+    
+     
+
+
+    </div>
+</div>
+
+    <script src="js/fonctions.js?version=COMMITHASH"></script>
+    <script src="js/reglages.js?version=COMMITHASH"></script>
+    <script src="js/monnaie-images.js"></script>
+    <script src="js/monnaie.js?version=COMMITHASH"></script>
+    <script src="js/souris.js?version=COMMITHASH"></script>
+    <script src="js/clavier.js?version=COMMITHASH"></script>
+    <script src="js/main.js?version=COMMITHASH"></script>
+</body>
+</html>
