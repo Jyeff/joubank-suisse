@@ -96,6 +96,13 @@ https://tube-numerique-educatif.apps.education.fr/w/hknYPKfKhHbkJ1U5X89rp1
 
 ---
 
+## 🖼️ Crédits des images
+
+- **Pièces** : d’après la photo « [CHF coins.jpg](https://commons.wikimedia.org/wiki/File:CHF_coins.jpg) » de MadGeographer sur Wikimedia Commons, dans le domaine public (montage des fichiers Fünfrappen.jpg, Zehnrappen.jpg, Zwanzigrappen.jpg, Fünfzigrappen.jpg, Einfranken.jpg, Zweifranken.jpg et Fünffranken.jpg).
+- **Billets** : images SPECIMEN des billets de la 9e série de la [Banque nationale suisse](https://www.snb.ch/).
+
+---
+
 ## 🧑‍💻 Licence
 
 **Joubank** – Arnaud Champollion  
