@@ -15,6 +15,16 @@ const nbDefisParSerie = 5;
 
 let defi = { actif: false };
 
+// Somme écrite en mots, sans nombre à virgule : « 1 franc et 20 centimes »
+function sommeEnMots(centimes) {
+    const francs = Math.floor(centimes / 100);
+    const reste = centimes % 100;
+    const parties = [];
+    if (francs > 0) { parties.push(`${formateFrancs(francs)} franc${francs > 1 ? 's' : ''}`); }
+    if (reste > 0 || francs === 0) { parties.push(`${reste} centime${reste > 1 ? 's' : ''}`); }
+    return parties.join(' et ');
+}
+
 // ---------- Choix du niveau ----------
 
 function ouvreDefis() {
@@ -109,12 +119,12 @@ function defiSuivant() {
 
     const consigne = defi.optimal ? ' <strong>avec le moins de pièces et billets possible</strong>' : '';
     afficheMessage(`<strong>Défi ${defi.numero} sur ${nbDefisParSerie}</strong><br><br>
-        Réalise <strong>${getSommeEuros(cible)}</strong>${consigne}, puis clique sur ✅.`,
+        Réalise <strong>${sommeEnMots(cible)}</strong>${consigne}, puis clique sur ✅.`,
         [{ texte: "C'est parti !" }]);
 }
 
 function majBandeauDefi() {
-    dom.spanDefi.innerText = defi.actif ? `Défi ${defi.numero}/${nbDefisParSerie}` : '';
+    dom.spanDefi.innerText = defi.actif ? `Défi ${defi.numero}/${nbDefisParSerie} : ${sommeEnMots(defi.cible)}` : '';
 }
 
 function flashCompteur(classe) {
@@ -160,11 +170,14 @@ function valideDefi() {
             ? 'Pas encore : il n’y a <strong>pas assez</strong> d’argent.'
             : 'Pas encore : il y a <strong>trop</strong> d’argent.';
         if (defi.essais >= 2) {
-            message += `<br><br>💡 Tu as mis ${getSommeEuros(reponse)}, il faut ${getSommeEuros(defi.cible)}`;
+            message += reponse === 0
+                ? `<br><br>💡 Le plateau est vide. Il faut ${sommeEnMots(defi.cible)}.`
+                : `<br><br>💡 Tu as mis ${sommeEnMots(reponse)}. Il faut ${sommeEnMots(defi.cible)}.`;
         }
     }
 
-    const boutons = [{ texte: 'Réessayer' }];
+    // Réessayer : on vide le plateau pour repartir de zéro
+    const boutons = [{ texte: 'Réessayer', action: raz }];
     if (defi.essais >= 3) { boutons.push({ texte: 'Voir une solution', action: montreSolution }); }
     afficheMessage(message, boutons);
 }
@@ -178,7 +191,7 @@ function decritSolution(solution) {
     });
     return comptes.map(c => {
         const sorte = c.valeur >= seuilBillet ? 'billet' : 'pièce';
-        const nom = c.valeur < 100 ? `${c.valeur} centimes` : getSommeEuros(c.valeur);
+        const nom = sommeEnMots(c.valeur);
         return `${c.nombre} ${sorte}${c.nombre > 1 ? 's' : ''} de ${nom}`;
     }).join('<br>');
 }
@@ -190,7 +203,7 @@ function montreSolution() {
     const suite = defi.numero < nbDefisParSerie
         ? { texte: 'Défi suivant ➡️', action: defiSuivant }
         : { texte: 'Voir mon résultat 🏁', action: finSerie };
-    afficheMessage(`Voici une solution pour ${getSommeEuros(defi.cible)}<br><br>${decritSolution(defi.solution)}`, [suite]);
+    afficheMessage(`Voici une solution pour ${sommeEnMots(defi.cible)} :<br><br>${decritSolution(defi.solution)}`, [suite]);
 }
 
 function finSerie() {

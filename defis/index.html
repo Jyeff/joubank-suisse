@@ -5,7 +5,7 @@
     <meta name="description" content="Application libre et gratuite très simple pour manipuler des pièces et des billets en francs suisses (CHF)" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <title data-i18n="page.title">JouBank Suisse – francs et centimes</title>
-    <link rel="stylesheet" href="style.css?version=20261209b">
+    <link rel="stylesheet" href="style.css?version=20261209c">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="icon" href="images/favicon.png" type="image/png">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -27,7 +27,7 @@
             <button id="boutonGrouper" class="hidePrint" data-i18n="button.group" title="Grouper (touche G)" onclick="grouper()"></button>
             <button id="boutonRaz" class="hidePrint" data-i18n="button.clear" title="Tout supprimer (touche espace)" onclick="raz()"></button>
             <button id="boutonZone" class="hidePrint" data-i18n="button.zone" title="Créer une zone (touche Z)" onclick="toggleModeZoneTexte()"></button>
-            <button id="boutonDefis" class="hidePrint" title="Défis : des sommes à réaliser, corrigées par l’ordinateur" onclick="ouvreDefis()">🎯<span class="texteBoutonDefis"> Défis</span></button>
+            <button id="boutonDefis" class="hidePrint" title="Défis : des sommes à réaliser, corrigées par l’ordinateur" onclick="ouvreDefis()"><img src="images/defis.svg" alt="" class="iconeDefis"><span class="texteBoutonDefis">Défis</span></button>
             <button id="boutonPanneau" class="hidePrint" data-i18n="button.options" title="Options (touche O)" onclick="togglePanneau()"></button>
 
             <span id="spanCompteur" class="masque" data-i18n="counter.toggle" title="Masquer/Voir le compteur (touche V)" onclick="this.classList.toggle('masque')">
@@ -96,7 +96,7 @@
 
 <div id="divDefis" class="lightbox hide">
     <button class="bouton-fermer" onclick="ferme(dom.divDefis)"></button>
-    <h1>🎯 Défis</h1>
+    <h1><img src="images/defis.svg" alt="" class="iconeDefisTitre"> Défis</h1>
     <div class="contenu-lightbox">
         <p>Choisis un niveau. Tu auras <strong>5 sommes</strong> à réaliser avec les pièces et les billets. Clique sur ✅ pour que l’ordinateur vérifie ta réponse.</p>
         <div id="listeNiveaux"></div>
@@ -198,9 +198,9 @@
 
 
 
-    <h2>🎯 Défis (travail en autonomie)</h2>
+    <h2>🏅 Défis (travail en autonomie)</h2>
     <ul>
-    <li>Le bouton <strong>🎯 Défis</strong> propose 5 niveaux : centimes, francs, francs et centimes, avec des billets, expert.</li>
+    <li>Le bouton <strong>Défis</strong> (médaille) propose 5 niveaux : centimes, francs, francs et centimes, avec des billets, expert.</li>
     <li>Chaque série compte 5 sommes tirées au hasard. L’élève les réalise puis clique sur ✅ : l’ordinateur corrige (« pas assez », « trop », puis le montant posé dès le 2e essai, et une solution après 3 essais).</li>
     <li>Option « avec le moins de pièces et billets possible » pour un défi plus difficile.</li>
     <li>Étoiles : 3 pour 5 défis réussis du premier coup, 2 pour 4, 1 pour 2 ou 3. Le meilleur résultat de chaque niveau est mémorisé sur l’appareil.</li>
@@ -227,13 +227,13 @@
     </div>
 </div>
 
-    <script src="js/fonctions.js?version=20261209b"></script>
-    <script src="js/reglages.js?version=20261209b"></script>
-    <script src="js/monnaie-images.js?version=20261209b"></script>
-    <script src="js/monnaie.js?version=20261209b"></script>
-    <script src="js/souris.js?version=20261209b"></script>
-    <script src="js/clavier.js?version=20261209b"></script>
-    <script src="js/main.js?version=20261209b"></script>
-    <script src="js/defis.js?version=20261209b"></script>
+    <script src="js/fonctions.js?version=20261209c"></script>
+    <script src="js/reglages.js?version=20261209c"></script>
+    <script src="js/monnaie-images.js?version=20261209c"></script>
+    <script src="js/monnaie.js?version=20261209c"></script>
+    <script src="js/souris.js?version=20261209c"></script>
+    <script src="js/clavier.js?version=20261209c"></script>
+    <script src="js/main.js?version=20261209c"></script>
+    <script src="js/defis.js?version=20261209c"></script>
 </body>
 </html>
