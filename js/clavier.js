@@ -1,11 +1,18 @@
 
 window.addEventListener('keydown',function(event){
 
+    // JouBank Suisse : pas de raccourci pendant la saisie dans un champ texte
+    // (sinon taper « 1 000 fr. » dans « Interroger » vidait le plateau, ouvrait des menus…)
+    if (!aucunChampDeSaisieActif()) { return; }
+
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {
         event.preventDefault();
         annuler();
         return;
     }
+
+    // Cmd/Ctrl + touche (copier, coller, ouvrir…) : laissé au navigateur
+    if (event.ctrlKey || event.metaKey || event.altKey) { return; }
 
     if (event.key === 'Delete') {
         supprimeSelection();
@@ -60,8 +67,12 @@ function saisieInterroger(event) {
 function aucunChampDeSaisieActif() {
   const el = document.activeElement;
 
+  if (!el) { return true; }
+  // Seuls les champs où l'on tape du texte bloquent les raccourcis
+  // (une case à cocher ou le curseur de zoom ne doivent pas les désactiver)
+  const champTexte = el.tagName === 'INPUT' && !['checkbox', 'radio', 'range', 'button', 'submit'].includes(el.type);
   return (
-    el.tagName !== 'INPUT' &&
+    !champTexte &&
     el.tagName !== 'TEXTAREA' &&
     el.contentEditable !== 'true'
   );

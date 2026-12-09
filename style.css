@@ -1177,3 +1177,40 @@ body.modeZoneTexte .rectangleSelection {
     transform: translateY(3px);
     box-shadow: 0 1px 0 #0d3d5e;
 }
+
+/* ---------- Défis « Rendre la monnaie » : ticket de caisse à gauche ---------- */
+.ticketMonnaie {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1c4a6e;
+    margin-bottom: 10px;
+}
+.ligneTicket {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: #1c4a6e;
+    margin: 6px 0;
+}
+.prixTicket {
+    display: inline-block;
+    font-size: 26px;
+    font-weight: bold;
+    color: #000000;
+    background-color: #ffffff;
+    border: 2px solid #1c6ea4;
+    border-radius: 10px;
+    padding: 6px 12px;
+    margin-bottom: 8px;
+}
+.consigneTicket {
+    margin-top: 16px;
+    font-weight: normal;
+}
+.ticketMonnaie, .ligneTicket {
+    white-space: normal;
+}
+
+/* En défi, les compteurs des zones sont cachés (le calcul revient à l'élève) */
+.modeDefi .compteurZone {
+    display: none;
+}
