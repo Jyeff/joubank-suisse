@@ -19,6 +19,7 @@ Adaptation : Jean-François Blondelle – jeanfrancois.blondelle@edu-vd.ch
 
 ### Zones
 - Croix de suppression d’une zone plus grande et plus visible (rond rouge).
+- Curseur en croix pour tracer une zone plus grand et plus visible ; le bouton « Créer une zone » reste en évidence tant que le mode est actif.
 
 ---
 
