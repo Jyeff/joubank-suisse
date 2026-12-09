@@ -1486,7 +1486,7 @@ function afficheMessage(message, boutons) {
     dom.boutonsMessage.innerHTML = '';
     (boutons || [{ texte: 'OK' }]).forEach(b => {
         const bouton = document.createElement('button');
-        bouton.className = 'boutonOK controle';
+        bouton.className = b.principal ? 'boutonOK boutonPrincipal controle' : 'boutonOK controle';
         bouton.textContent = b.texte;
         bouton.onclick = () => { fermeMessage(); if (b.action) { b.action(); } };
         dom.boutonsMessage.appendChild(bouton);

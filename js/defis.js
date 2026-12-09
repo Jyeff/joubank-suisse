@@ -53,16 +53,6 @@ function retireCopie() {
     dom.divCopieDefi.remove();
 }
 
-// Après la copie : les pièces de l'élève descendent dans la partie basse
-function descendPieces() {
-    const hautZone = dom.divZoneMonnaie.clientHeight;
-    const marge = margeHautZone();
-    dom.divZoneMonnaie.querySelectorAll('.conteneurMonnaie').forEach(piece => {
-        const top = parseFloat(piece.style.top) || 0;
-        piece.style.top = marge + 5 + top * (hautZone - marge) / hautZone + 'px';
-        ajustePosition(piece, false);
-    });
-}
 
 function choisitTypeDefi(type) {
     typeDefiChoisi = type;
@@ -243,7 +233,7 @@ function defiSuivant() {
            À droite, refais <strong>la même somme</strong> ${defi.optimal ? '<strong>avec le moins de pièces et billets possible</strong>' : 'avec <strong>moins de pièces et de billets</strong>'}, puis clique sur ✅.`
         : `Réalise <strong>${sommeEnMots(cible)}</strong>${consigne}, puis clique sur ✅.`;
     afficheMessage(`<strong>Défi ${defi.numero} sur ${nbDefisParSerie}</strong><br><br>${texte}`,
-        [{ texte: "C'est parti !" }]);
+        [{ texte: "C'est parti !", principal: true }]);
 }
 
 function majBandeauDefi() {
@@ -261,8 +251,8 @@ function flashCompteur(classe) {
 function valideDefi() {
 
     const suite = defi.numero < nbDefisParSerie
-        ? { texte: 'Défi suivant', action: defiSuivant }
-        : { texte: 'Voir mon résultat', action: finSerie };
+        ? { texte: 'Défi suivant', action: defiSuivant, principal: true }
+        : { texte: 'Voir mon résultat', action: finSerie, principal: true };
 
     if (defi.resolu) {
         afficheMessage('Ce défi est terminé.', [suite]);
@@ -313,16 +303,16 @@ function valideDefi() {
         const valeurs = [...dom.divZoneMonnaie.querySelectorAll('.conteneurMonnaie')].map(e => e.valeur);
         if (defi.essais === 1) {
             // 1re erreur : la réponse est copiée en haut, l'élève la corrige en bas
-            message += '<br><br>Ta réponse est copiée en haut. Corrige-la en bas.';
+            message += '<br><br>Ta réponse est copiée en haut. Refais la somme en bas.';
             afficheCopie(valeurs, 'Ta réponse : ce n’est pas encore juste');
-            descendPieces();
-            afficheMessage(message, [{ texte: 'Corriger' }]);
+            raz();
+            afficheMessage(message, [{ texte: 'Corriger', principal: true }]);
         } else if (defi.essais === 2) {
             // 2e erreur : on efface tout pour le dernier essai
             message += '<br><br>Dernier essai : le plateau est vidé, recommence.';
             retireCopie();
             raz();
-            afficheMessage(message, [{ texte: 'Dernier essai' }]);
+            afficheMessage(message, [{ texte: 'Dernier essai', principal: true }]);
         } else {
             // 3e erreur : correction, la réponse en haut et une solution en bas
             montreCorrection(valeurs, message);
@@ -331,7 +321,7 @@ function valideDefi() {
     }
 
     // Réessayer : on vide le plateau pour repartir de zéro
-    const boutons = [{ texte: 'Réessayer', action: raz }];
+    const boutons = [{ texte: 'Réessayer', action: raz, principal: true }];
     if (defi.essais >= 3) { boutons.push({ texte: 'Voir une solution', action: montreSolution }); }
     afficheMessage(message, boutons);
 }
@@ -355,8 +345,8 @@ function montreSolution() {
     raz();
     defi.solution.forEach(m => creeMonnaieAuto(m.valeur));
     const suite = defi.numero < nbDefisParSerie
-        ? { texte: 'Défi suivant', action: defiSuivant }
-        : { texte: 'Voir mon résultat', action: finSerie };
+        ? { texte: 'Défi suivant', action: defiSuivant, principal: true }
+        : { texte: 'Voir mon résultat', action: finSerie, principal: true };
     afficheMessage(`Voici une solution pour ${sommeEnMots(defi.cible)} :<br><br>${decritSolution(defi.solution)}`, [suite]);
 }
 
@@ -366,8 +356,8 @@ function montreCorrection(valeurs, debutMessage) {
     raz();
     defi.solution.forEach(m => creeMonnaieAuto(m.valeur));
     const suite = defi.numero < nbDefisParSerie
-        ? { texte: 'Défi suivant', action: defiSuivant }
-        : { texte: 'Voir mon résultat', action: finSerie };
+        ? { texte: 'Défi suivant', action: defiSuivant, principal: true }
+        : { texte: 'Voir mon résultat', action: finSerie, principal: true };
     afficheMessage(`${debutMessage}<br><br>En haut, ta réponse. En bas, une solution pour ${sommeEnMots(defi.cible)} :<br>${decritSolution(defi.solution)}`, [suite]);
 }
 
