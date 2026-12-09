@@ -108,7 +108,7 @@ https://tube-numerique-educatif.apps.education.fr/w/hknYPKfKhHbkJ1U5X89rp1
 
 ## 🏅 Défis (travail en autonomie)
 
-Le bouton **Défis** (médaille) permet à l’élève de travailler seul :
+Le bouton **Défis** (coupe) permet à l’élève de travailler seul :
 
 - 6 niveaux : jusqu’à 10 francs, jusqu’à 50 francs, jusqu’à 100 francs (francs entiers), les centimes (5 centimes à 1 franc), francs et centimes (jusqu’à 20 francs), grandes sommes (jusqu’à 1000 francs, et jusqu’à 3000 francs dans « Échanger » pour utiliser le billet de 1000) ;
 - les sommes sont écrites en mots, sans nombre à virgule (« 1 franc et 20 centimes ») ;
