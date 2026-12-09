@@ -105,7 +105,7 @@ Le bouton **🎯 Défis** permet à l’élève de travailler seul :
 - les sommes sont écrites en mots, sans nombre à virgule (« 1 franc et 20 centimes ») ;
 - deux activités : **Réaliser une somme** (la somme est écrite) et **Échanger** (un modèle avec beaucoup de pièces et billets est affiché à gauche du plateau ; l’élève refait la même somme à droite avec moins de pièces et de billets) ;
 - séries de 5 sommes tirées au hasard, corrigées par l’ordinateur après un clic sur ✅ (« pas assez » / « trop », puis le montant posé au 2e essai, une solution après 3 essais) ;
-- option « avec le moins de pièces et billets possible » ;
+- option « avec le moins de pièces et billets possible » (seulement pour « Réaliser une somme ») ;
 - étoiles (3 = 5 réussis du premier coup, 2 = 4, 1 = 2 ou 3), meilleur résultat mémorisé par niveau sur l’appareil ;
 - seules les pièces et billets cochés dans « Monnaies disponibles » sont utilisés. Le ❌ à côté du compteur arrête les défis.
 
