@@ -7,6 +7,12 @@ Adaptation : Jean-François Blondelle – jeanfrancois.blondelle@edu-vd.ch
 
 ---
 
+## 9 décembre 2026 (soirée, visuels)
+- Drapeau suisse agrandi dans le titre (image, identique sur tous les appareils).
+- Nouvelle icône des Défis : une coupe dorée sur un disque bleu, plus visible sur le bouton jaune.
+
+---
+
 ## 9 décembre 2026 (soir)
 
 ### Défis « Échanger »
