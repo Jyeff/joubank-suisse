@@ -15,6 +15,18 @@ const niveauxDefis = [
 const nbDefisParSerie = 5;
 
 let defi = { actif: false };
+let typeDefiChoisi = 'somme';   // 'somme' ou 'echange'
+const maxElementsModele = 14;
+
+// Le modèle n'est placé dans le plateau que pendant un défi « échange »
+dom.divModeleDefi.remove();
+
+function choisitTypeDefi(type) {
+    typeDefiChoisi = type;
+    dom.boutonTypeSomme.classList.toggle('choisi', type === 'somme');
+    dom.boutonTypeEchange.classList.toggle('choisi', type === 'echange');
+    afficheNiveaux();
+}
 
 // Somme écrite en mots, sans nombre à virgule : « 1 franc et 20 centimes »
 function sommeEnMots(centimes) {
@@ -37,7 +49,8 @@ function ouvreDefis() {
 }
 
 function cleMeilleur(niveau, optimal) {
-    return `defi-${niveau}-${optimal ? 'optimal' : 'libre'}`;
+    const type = typeDefiChoisi === 'echange' ? 'echange-' : '';
+    return `defi-${type}${niveau}-${optimal ? 'optimal' : 'libre'}`;
 }
 
 function litMeilleur(niveau, optimal) {
@@ -75,10 +88,63 @@ function tireCible(niveau) {
         const cible = niveau.min + niveau.pas * Math.floor(Math.random() * (nbPas + 1));
         if (niveau.centimes && cible % 100 === 0) { continue; }
         if (defi.deja && defi.deja.includes(cible)) { continue; }
-        if (meilleureDecomposition(cible, affichees)) { return cible; }
+        if (!meilleureDecomposition(cible, affichees)) { continue; }
+        if (typeDefiChoisi === 'echange' && !decompositionLongue(cible)) { continue; }
+        return cible;
     }
     return null;
 }
+
+// Une décomposition avec beaucoup de pièces et billets (pour le modèle),
+// obtenue en découpant des éléments de la meilleure décomposition.
+function decompositionLongue(cible) {
+    const valeurs = meilleureDecomposition(cible, monnaiesAffichees()).map(m => m.valeur);
+    const minimum = valeurs.length;
+    const objectif = Math.min(maxElementsModele, minimum + 3 + Math.floor(Math.random() * 4));
+    for (let essai = 0; essai < 60 && valeurs.length < objectif; essai++) {
+        const index = Math.floor(Math.random() * valeurs.length);
+        const morceaux = calculeScission(valeurs[index]);
+        if (!morceaux || valeurs.length - 1 + morceaux.length > maxElementsModele) { continue; }
+        valeurs.splice(index, 1, ...morceaux.map(m => m.valeur));
+    }
+    return valeurs.length > minimum ? valeurs.sort((a, b) => b - a) : null;
+}
+
+function afficheModele() {
+    const conteneur = dom.divModeleDefi;
+    conteneur.innerHTML = `<div class="titreModele">Modèle : ${defi.modele.length} pièces et billets</div>`;
+    const zone = document.createElement('div');
+    zone.className = 'piecesModele';
+    defi.modele.forEach(valeur => {
+        const monnaie = monnaies.find(m => m.valeur === valeur);
+        const image = document.createElement('img');
+        image.src = cheminMonnaie(monnaie);
+        image.className = valeur >= seuilBillet ? 'imageModele billetModele' : 'imageModele';
+        image.draggable = false;
+        image.style.height = `${hauteurRefMonnaie * monnaie.hauteur}px`;
+        zone.appendChild(image);
+    });
+    conteneur.appendChild(zone);
+    if (!conteneur.isConnected) { dom.divZoneMonnaie.appendChild(conteneur); }
+    ajusteTailleModele();
+}
+
+// Réduit les images du modèle si elles ne tiennent pas dans la colonne
+function ajusteTailleModele() {
+    const conteneur = dom.divModeleDefi;
+    const zone = conteneur.querySelector('.piecesModele');
+    if (!zone || !conteneur.isConnected) { return; }
+    const images = [...zone.querySelectorAll('img')];
+    for (let echelle = 1; echelle >= 0.4; echelle -= 0.1) {
+        images.forEach((image, i) => {
+            const monnaie = monnaies.find(m => m.valeur === defi.modele[i]);
+            image.style.height = `${hauteurRefMonnaie * monnaie.hauteur * echelle}px`;
+        });
+        if (zone.offsetTop + zone.scrollHeight <= conteneur.clientHeight - 10) { break; }
+    }
+}
+
+window.addEventListener('resize', () => { if (defi.actif && defi.modele) { ajusteTailleModele(); } });
 
 function demarreDefis(index) {
     ferme(dom.divDefis);
@@ -89,8 +155,10 @@ function demarreDefis(index) {
         numero: 0,
         reussis: 0,
         deja: [],
+        type: typeDefiChoisi,
     };
     document.body.classList.add('modeDefi');
+    document.body.classList.toggle('modeEchange', defi.type === 'echange');
     defiSuivant();
 }
 
@@ -108,7 +176,9 @@ function defiSuivant() {
     defi.cible = cible;
     defi.deja.push(cible);
     defi.solution = meilleureDecomposition(cible, monnaiesAffichees());
+    defi.modele = defi.type === 'echange' ? decompositionLongue(cible) : null;
 
+    if (defi.modele) { afficheModele(); }
     raz();
     sommeInterrogee = cible;
     sommeAvecLeMoinsDelements = defi.solution.map(m => m.valeur);
@@ -118,13 +188,19 @@ function defiSuivant() {
     majBandeauDefi();
 
     const consigne = defi.optimal ? ' <strong>avec le moins de pièces et billets possible</strong>' : '';
-    afficheMessage(`<strong>Défi ${defi.numero} sur ${nbDefisParSerie}</strong><br><br>
-        Réalise <strong>${sommeEnMots(cible)}</strong>${consigne}, puis clique sur ✅.`,
+    const texte = defi.type === 'echange'
+        ? `À gauche, le modèle contient <strong>${defi.modele.length} pièces et billets</strong>.<br>
+           À droite, refais <strong>la même somme</strong> ${defi.optimal ? '<strong>avec le moins de pièces et billets possible</strong>' : 'avec <strong>moins de pièces et de billets</strong>'}, puis clique sur ✅.`
+        : `Réalise <strong>${sommeEnMots(cible)}</strong>${consigne}, puis clique sur ✅.`;
+    afficheMessage(`<strong>Défi ${defi.numero} sur ${nbDefisParSerie}</strong><br><br>${texte}`,
         [{ texte: "C'est parti !" }]);
 }
 
 function majBandeauDefi() {
-    dom.spanDefi.innerText = defi.actif ? `Défi ${defi.numero}/${nbDefisParSerie} : ${sommeEnMots(defi.cible)}` : '';
+    if (!defi.actif) { dom.spanDefi.innerText = ''; return; }
+    dom.spanDefi.innerText = defi.type === 'echange'
+        ? `Défi ${defi.numero}/${nbDefisParSerie} : même somme, moins de pièces`
+        : `Défi ${defi.numero}/${nbDefisParSerie} : ${sommeEnMots(defi.cible)}`;
 }
 
 function flashCompteur(classe) {
@@ -146,10 +222,12 @@ function valideDefi() {
     const reponse = getSomme(dom.divZoneMonnaie);
     const nombre = dom.divZoneMonnaie.querySelectorAll('.conteneurMonnaie').length;
     const juste = reponse === defi.cible;
+    const echange = defi.type === 'echange';
+    const moinsQueModele = !echange || nombre < defi.modele.length;
     const optimale = !defi.optimal || nombre <= defi.solution.length;
     defi.essais += 1;
 
-    if (juste && optimale) {
+    if (juste && moinsQueModele && optimale) {
         defi.resolu = true;
         if (defi.essais === 1) { defi.reussis += 1; }
         flashCompteur('juste');
@@ -160,19 +238,24 @@ function valideDefi() {
 
     flashCompteur('faux');
     let message;
-    if (juste) {
-        message = 'La somme est juste, mais tu peux utiliser <strong>moins de pièces et billets</strong>.';
+    if (juste && !moinsQueModele) {
+        const comparaison = nombre === defi.modele.length ? 'autant de pièces et billets que le modèle' : 'plus de pièces et billets que le modèle';
+        message = `La somme est juste, mais tu as utilisé ${comparaison} (${nombre}). Fais des échanges pour en utiliser <strong>moins</strong>.`;
+    } else if (juste) {
+        message = 'La somme est juste, mais tu peux utiliser <strong>encore moins de pièces et billets</strong>.';
         if (defi.essais >= 2) {
             message += `<br><br>C’est possible avec seulement <strong>${defi.solution.length}</strong> pièce(s) et billet(s). Essaie de faire des échanges.`;
         }
     } else {
-        message = reponse < defi.cible
-            ? 'Pas encore : il n’y a <strong>pas assez</strong> d’argent.'
-            : 'Pas encore : il y a <strong>trop</strong> d’argent.';
+        const debut = echange ? 'Ce n’est pas la même somme que le modèle : ' : 'Pas encore : ';
+        message = debut + (reponse < defi.cible
+            ? 'il n’y a <strong>pas assez</strong> d’argent.'
+            : 'il y a <strong>trop</strong> d’argent.');
         if (defi.essais >= 2) {
+            const vaut = echange ? `Le modèle vaut ${sommeEnMots(defi.cible)}.` : `Il faut ${sommeEnMots(defi.cible)}.`;
             message += reponse === 0
-                ? `<br><br>Le plateau est vide. Il faut ${sommeEnMots(defi.cible)}.`
-                : `<br><br>Tu as mis ${sommeEnMots(reponse)}. Il faut ${sommeEnMots(defi.cible)}.`;
+                ? `<br><br>Le plateau est vide. ${vaut}`
+                : `<br><br>Tu as mis ${sommeEnMots(reponse)}. ${vaut}`;
         }
     }
 
@@ -229,7 +312,8 @@ function finSerie() {
 
 function arreteDefis() {
     defi.actif = false;
-    document.body.classList.remove('modeDefi');
+    document.body.classList.remove('modeDefi', 'modeEchange');
+    dom.divModeleDefi.remove();
     sommeInterrogee = null;
     sommeAvecLeMoinsDelements = [];
     dom.spanCompteur.classList.remove('interroger', 'juste', 'faux');

@@ -1040,3 +1040,62 @@ body.modeZoneTexte .rectangleSelection {
         right: 80px;
     }
 }
+
+/* ---------- Défis « échange » : modèle à gauche du plateau ---------- */
+#divModeleDefi {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 40%;
+    box-sizing: border-box;
+    padding: 10px;
+    background-color: #dfe8e9;
+    border-right: 4px dashed #1c6ea4;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+.titreModele {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: #1c4a6e;
+    margin-bottom: 10px;
+}
+.piecesModele {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+.imageModele {
+    -webkit-user-drag: none;
+    user-select: none;
+}
+.billetModele {
+    border: 1px solid #555555;
+}
+#choixTypeDefi {
+    display: flex;
+    gap: 10px;
+    margin: 6px 0;
+}
+.boutonTypeDefi {
+    flex: 1;
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid #1c6ea4;
+    background-color: #ffffff;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    color: #000000;
+}
+.boutonTypeDefi strong {
+    font-size: 19px;
+}
+.boutonTypeDefi.choisi {
+    background-color: #1c6ea4;
+    color: #ffffff;
+}

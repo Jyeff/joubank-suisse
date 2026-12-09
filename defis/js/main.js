@@ -318,7 +318,9 @@ function ajustePosition(objet,transition) {
             bordure = 0;
         }
 
-        let debordGauche = rectObjet.left < rectParent.left + bordure;
+        // JouBank Suisse : en défi « échange », la partie gauche est réservée au modèle
+        const marge = objet.parentNode === dom.divZoneMonnaie ? margeGaucheZone() : 0;
+        let debordGauche = rectObjet.left < rectParent.left + bordure + marge;
         let debordDroite = rectObjet.right > rectParent.right - bordure;
         let debordHaut = rectObjet.top < rectParent.top + bordure;
         let debordBas = rectObjet.bottom > rectParent.bottom - bordure;
@@ -334,7 +336,7 @@ function ajustePosition(objet,transition) {
             }
 
             if (debordGauche){
-                objet.style.left = 5 + 'px';
+                objet.style.left = marge + 5 + 'px';
             } else if (debordDroite) {
                 objet.style.left = rectParent.width - rectObjet.width - 5 - 2*bordure + 'px';
             }
@@ -1097,6 +1099,7 @@ function getPositionRangee(valeur,largeurObjet,hauteurObjet) {
     } else {
 
         nombreX = nombreY = 10;
+        nombreX += margeGaucheZone();
     }
 
     return { posX: nombreX, posY: nombreY };
@@ -1298,9 +1301,15 @@ async function creerImage() {
 
 
 
+function margeGaucheZone() {
+    return document.body.classList.contains('modeEchange') && dom.divModeleDefi ? dom.divModeleDefi.offsetWidth + 10 : 0;
+}
+
 function raz() {
 
     dom.divZoneMonnaie.innerHTML='';
+    // Le modèle du défi « échange » reste affiché
+    if (document.body.classList.contains('modeEchange')) { dom.divZoneMonnaie.appendChild(dom.divModeleDefi); }
     historique = [];
     majBoutonAnnuler();
     majCompteur();
