@@ -5,7 +5,7 @@
     <meta name="description" content="Application libre et gratuite très simple pour manipuler des pièces et des billets en francs suisses (CHF)" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <title data-i18n="page.title">JouBank Suisse – francs et centimes</title>
-    <link rel="stylesheet" href="style.css?version=20261209r">
+    <link rel="stylesheet" href="style.css?version=20261209s">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="icon" href="images/favicon.png" type="image/png">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -27,7 +27,7 @@
             <button id="boutonGrouper" class="hidePrint" data-i18n="button.group" title="Grouper (touche G)" onclick="grouper()"></button>
             <button id="boutonRaz" class="hidePrint" data-i18n="button.clear" title="Tout supprimer (touche espace)" onclick="raz()"></button>
             <button id="boutonZone" class="hidePrint" data-i18n="button.zone" title="Créer une zone (touche Z)" onclick="toggleModeZoneTexte()"></button>
-            <button id="boutonDefis" class="hidePrint" title="Défis : des sommes à réaliser, corrigées par l’ordinateur" onclick="ouvreDefis()"><img src="images/defis.svg" alt="" class="iconeDefis"><span class="texteBoutonDefis">Défis</span></button>
+            <button id="boutonDefis" class="hidePrint" title="Défis : des sommes à réaliser, corrigées par l’ordinateur" onclick="ouvreDefis()"><img src="images/defis-coupe.svg" alt="" class="iconeDefis"><span class="texteBoutonDefis">Défis</span></button>
             <button id="boutonPanneau" class="hidePrint" data-i18n="button.options" title="Options (touche O)" onclick="togglePanneau()"></button>
 
             <span id="spanCompteur" class="masque" data-i18n="counter.toggle" title="Masquer/Voir le compteur (touche V)" onclick="this.classList.toggle('masque')">
@@ -98,7 +98,7 @@
 
 <div id="divDefis" class="lightbox hide">
     <button class="bouton-fermer" onclick="ferme(dom.divDefis)"></button>
-    <h1><img src="images/defis.svg" alt="" class="iconeDefisTitre"> Défis</h1>
+    <h1><img src="images/defis-coupe.svg" alt="" class="iconeDefisTitre"> Défis</h1>
     <div class="contenu-lightbox">
         <div id="choixTypeDefi">
             <button id="boutonTypeSomme" class="boutonTypeDefi choisi" onclick="choisitTypeDefi('somme')"><strong>Réaliser une somme</strong><br>Une somme est écrite, tu la poses avec les pièces et les billets.</button>
@@ -245,13 +245,13 @@
     </div>
 </div>
 
-    <script src="js/fonctions.js?version=20261209r"></script>
-    <script src="js/reglages.js?version=20261209r"></script>
-    <script src="js/monnaie-images.js?version=20261209r"></script>
-    <script src="js/monnaie.js?version=20261209r"></script>
-    <script src="js/souris.js?version=20261209r"></script>
-    <script src="js/clavier.js?version=20261209r"></script>
-    <script src="js/main.js?version=20261209r"></script>
-    <script src="js/defis.js?version=20261209r"></script>
+    <script src="js/fonctions.js?version=20261209s"></script>
+    <script src="js/reglages.js?version=20261209s"></script>
+    <script src="js/monnaie-images.js?version=20261209s"></script>
+    <script src="js/monnaie.js?version=20261209s"></script>
+    <script src="js/souris.js?version=20261209s"></script>
+    <script src="js/clavier.js?version=20261209s"></script>
+    <script src="js/main.js?version=20261209s"></script>
+    <script src="js/defis.js?version=20261209s"></script>
 </body>
 </html>
