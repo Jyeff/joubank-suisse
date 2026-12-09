@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Rubans -->
+  <path d="M18 4 L30 4 L36 26 L26 30 Z" fill="#d7263d" stroke="#7a1020" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M46 4 L34 4 L28 26 L38 30 Z" fill="#1c6ea4" stroke="#0d3d5e" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Médaille -->
+  <circle cx="32" cy="42" r="19" fill="#f2c230" stroke="#9a6d00" stroke-width="3"/>
+  <circle cx="32" cy="42" r="13.5" fill="none" stroke="#c99400" stroke-width="2"/>
+  <!-- Étoile -->
+  <path d="M32 31.5 L35.1 38.3 L42.5 39 L36.9 43.9 L38.6 51.2 L32 47.4 L25.4 51.2 L27.1 43.9 L21.5 39 L28.9 38.3 Z" fill="#ffffff" stroke="#9a6d00" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

@@ -1447,7 +1447,7 @@ function abandonneInterrogation() {
     if (defi.actif) {
         arreteDefis();
         raz();
-        afficheMessage("Défis arrêtés. Tu peux en recommencer avec le bouton 🎯 Défis.");
+        afficheMessage("Défis arrêtés. Tu peux en recommencer avec le bouton Défis.");
         return;
     }
     if (!sommeInterrogee) { return; }
