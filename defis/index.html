@@ -5,7 +5,7 @@
     <meta name="description" content="Application libre et gratuite très simple pour manipuler des pièces et des billets en francs suisses (CHF)" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <title data-i18n="page.title">JouBank Suisse – francs et centimes</title>
-    <link rel="stylesheet" href="style.css?version=20261209e">
+    <link rel="stylesheet" href="style.css?version=20261209f">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="icon" href="images/favicon.png" type="image/png">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -99,8 +99,11 @@
     <h1><img src="images/defis.svg" alt="" class="iconeDefisTitre"> Défis</h1>
     <div class="contenu-lightbox">
         <p>Choisis un niveau. Tu auras <strong>5 sommes</strong> à réaliser avec les pièces et les billets. Clique sur ✅ pour que l’ordinateur vérifie ta réponse.</p>
+        <label class="optionDefi" for="checkBoxDefiOptimal">
+            <input type="checkbox" id="checkBoxDefiOptimal" onchange="afficheNiveaux()">
+            <span><strong>Avec le moins de pièces et de billets possible</strong><br><span class="sousTexteOption">Plus difficile : il faut aussi faire les bons échanges. Coche avant de choisir le niveau.</span></span>
+        </label>
         <div id="listeNiveaux"></div>
-        <label class="optionDefi"><input type="checkbox" id="checkBoxDefiOptimal" onchange="afficheNiveaux()"> Avec le moins de pièces et billets possible (plus difficile)</label>
         <p class="noteDefi">⭐⭐⭐ : 5 défis réussis du premier coup · ⭐⭐ : 4 · ⭐ : 2 ou 3. Le ❌ à côté du compteur arrête les défis.</p>
     </div>
 </div>
@@ -227,13 +230,13 @@
     </div>
 </div>
 
-    <script src="js/fonctions.js?version=20261209e"></script>
-    <script src="js/reglages.js?version=20261209e"></script>
-    <script src="js/monnaie-images.js?version=20261209e"></script>
-    <script src="js/monnaie.js?version=20261209e"></script>
-    <script src="js/souris.js?version=20261209e"></script>
-    <script src="js/clavier.js?version=20261209e"></script>
-    <script src="js/main.js?version=20261209e"></script>
-    <script src="js/defis.js?version=20261209e"></script>
+    <script src="js/fonctions.js?version=20261209f"></script>
+    <script src="js/reglages.js?version=20261209f"></script>
+    <script src="js/monnaie-images.js?version=20261209f"></script>
+    <script src="js/monnaie.js?version=20261209f"></script>
+    <script src="js/souris.js?version=20261209f"></script>
+    <script src="js/clavier.js?version=20261209f"></script>
+    <script src="js/main.js?version=20261209f"></script>
+    <script src="js/defis.js?version=20261209f"></script>
 </body>
 </html>
