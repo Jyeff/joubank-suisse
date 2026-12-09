@@ -35,7 +35,7 @@ Principales modifications :
 
 ---
 
-## Vidéo de présentation
+## Vidéo de présentation (version de base en euros)
 
 https://tube-numerique-educatif.apps.education.fr/w/hknYPKfKhHbkJ1U5X89rp1
 
