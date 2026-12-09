@@ -89,6 +89,12 @@ body {
 #divTitre::first-letter {
     text-shadow: none !important;
 }
+/* JouBank Suisse : drapeau suisse agrandi (image, identique sur tous les appareils) */
+.drapeauTitre {
+    height: 56px;
+    width: 56px;
+    margin-right: 14px;
+}
 
 #divBanque {
     flex: 1;
