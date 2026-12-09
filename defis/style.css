@@ -1099,3 +1099,7 @@ body.modeZoneTexte .rectangleSelection {
     background-color: #1c6ea4;
     color: #ffffff;
 }
+
+#optionDefiOptimal.hide {
+    display: none;
+}

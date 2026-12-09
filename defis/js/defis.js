@@ -25,6 +25,8 @@ function choisitTypeDefi(type) {
     typeDefiChoisi = type;
     dom.boutonTypeSomme.classList.toggle('choisi', type === 'somme');
     dom.boutonTypeEchange.classList.toggle('choisi', type === 'echange');
+    // L'option « le moins possible » ne concerne que « Réaliser une somme »
+    dom.optionDefiOptimal.classList.toggle('hide', type === 'echange');
     afficheNiveaux();
 }
 
@@ -66,8 +68,12 @@ function texteEtoiles(n) {
     return '⭐'.repeat(n) + '<span class="etoileVide">☆</span>'.repeat(3 - n);
 }
 
+function optionOptimaleActive() {
+    return typeDefiChoisi === 'somme' && dom.checkBoxDefiOptimal.checked;
+}
+
 function afficheNiveaux() {
-    const optimal = dom.checkBoxDefiOptimal.checked;
+    const optimal = optionOptimaleActive();
     dom.listeNiveaux.innerHTML = '';
     niveauxDefis.forEach((niveau, index) => {
         const bouton = document.createElement('button');
@@ -151,7 +157,7 @@ function demarreDefis(index) {
     defi = {
         actif: true,
         niveau: index,
-        optimal: dom.checkBoxDefiOptimal.checked,
+        optimal: optionOptimaleActive(),
         numero: 0,
         reussis: 0,
         deja: [],
@@ -302,9 +308,9 @@ function finSerie() {
         <span class="etoilesResultat">${texteEtoiles(etoiles)}</span>`;
     if (record && etoiles > 0) { message += '<br>Nouveau record pour ce niveau !'; }
 
-    const boutons = [{ texte: 'Recommencer', action: () => { dom.checkBoxDefiOptimal.checked = optimal; demarreDefis(niveau); } }];
+    const boutons = [{ texte: 'Recommencer', action: () => { if (optimal) { dom.checkBoxDefiOptimal.checked = true; } demarreDefis(niveau); } }];
     if (niveau < niveauxDefis.length - 1) {
-        boutons.push({ texte: 'Niveau suivant', action: () => { dom.checkBoxDefiOptimal.checked = optimal; demarreDefis(niveau + 1); } });
+        boutons.push({ texte: 'Niveau suivant', action: () => { if (optimal) { dom.checkBoxDefiOptimal.checked = true; } demarreDefis(niveau + 1); } });
     }
     boutons.push({ texte: 'Autre niveau', action: ouvreDefis });
     afficheMessage(message, boutons);
