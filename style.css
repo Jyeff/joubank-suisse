@@ -1209,3 +1209,8 @@ body.modeZoneTexte .rectangleSelection {
 .ticketMonnaie, .ligneTicket {
     white-space: normal;
 }
+
+/* En défi, les compteurs des zones sont cachés (le calcul revient à l'élève) */
+.modeDefi .compteurZone {
+    display: none;
+}
