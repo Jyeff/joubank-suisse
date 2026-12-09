@@ -1,9 +1,8 @@
 # Téléchargements JouBank Suisse
 
-| Version | En ligne (GitHub Pages, iPad et ordinateur) | Locale (double-clic sur index.html) |
+| Version | Fichier | Utilisation |
 |---|---|---|
-| **Stable** | [joubank-suisse-en-ligne.zip](joubank-suisse-en-ligne.zip) | [joubank-suisse-local.zip](joubank-suisse-local.zip) |
-| **Test « Défis »** | [joubank-suisse-defis-en-ligne.zip](joubank-suisse-defis-en-ligne.zip) | [joubank-suisse-defis-local.zip](joubank-suisse-defis-local.zip) |
+| **En ligne** | [joubank-suisse-en-ligne.zip](joubank-suisse-en-ligne.zip) | À déposer sur GitHub Pages ou un autre site (iPad et ordinateur). |
+| **Locale** | [joubank-suisse-local.zip](joubank-suisse-local.zip) | À décompresser sur l’ordinateur, puis double-clic sur `index.html`. |
 
-- Stable en ligne : https://jyeff.github.io/joubank-suisse/
-- Test « Défis » en ligne : https://jyeff.github.io/joubank-suisse/defis/
+Version en ligne : https://jyeff.github.io/joubank-suisse/

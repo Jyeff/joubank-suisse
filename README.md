@@ -4,12 +4,11 @@ Adaptation au **franc suisse** de JouBank (suite Éducajou, Arnaud Champollion, 
 
 📧 **Contact pour cette adaptation** : jeanfrancois.blondelle@edu-vd.ch
 
-🧪 **Version de test avec le mode « Défis »** : https://jyeff.github.io/joubank-suisse/defis/ (code dans la branche `defis`, copie publiée dans le dossier `defis/`).
-
-📦 **Téléchargements (stable et test, en ligne et local)** : dossier [`telechargements/`](telechargements/LISEZ-MOI.md).
+📦 **Téléchargements (en ligne et local)** : dossier [`telechargements/`](telechargements/LISEZ-MOI.md).
 
 ## Ce qui change par rapport à la version en euros
 
+- **Nouveau : mode Défis** pour travailler en autonomie (voir plus bas).
 - **Pièces** : 5, 10, 20, 50 centimes (« ½ FR. »), 1, 2 et 5 francs (5 francs est une pièce).
 - **Billets** : 10, 20, 50, 100, 200 et 1000 francs, tous de même hauteur et de largeur croissante, comme les vrais.
 - **Arrondi à 5 centimes** dans le mode interrogation, avec un message explicatif pour l'élève.
@@ -24,7 +23,6 @@ Adaptation au **franc suisse** de JouBank (suite Éducajou, Arnaud Champollion, 
 ---
 
 ## Documentation de la version d'origine
-
 
 🎓 **Accès en ligne** : https://educajou.forge.apps.education.fr/joubank/
 
@@ -101,9 +99,9 @@ https://tube-numerique-educatif.apps.education.fr/w/hknYPKfKhHbkJ1U5X89rp1
 
 ---
 
-## 🎯 Défis (version de test)
+## 🏅 Défis (travail en autonomie)
 
-Le bouton **🎯 Défis** permet à l’élève de travailler seul :
+Le bouton **Défis** (médaille) permet à l’élève de travailler seul :
 
 - 6 niveaux : jusqu’à 10 francs, jusqu’à 50 francs, jusqu’à 100 francs (francs entiers), les centimes (5 centimes à 1 franc), francs et centimes (jusqu’à 20 francs), grandes sommes (jusqu’à 1000 francs) ;
 - les sommes sont écrites en mots, sans nombre à virgule (« 1 franc et 20 centimes ») ;
