@@ -1110,3 +1110,30 @@ body.modeZoneTexte .rectangleSelection {
 #optionDefiOptimal.hide {
     display: none;
 }
+
+/* Défis « échange » : copie figée de la réponse, en haut à droite */
+#divCopieDefi {
+    display: none;
+}
+.avecCopie #divCopieDefi {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: calc(40% + 10px);
+    height: 40%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    background-color: #f4e1dc;
+    border-bottom: 4px dashed #a33a22;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+.titreCopie {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #7a2414;
+    margin-bottom: 8px;
+}

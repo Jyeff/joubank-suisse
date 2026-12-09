@@ -18,8 +18,51 @@ let defi = { actif: false };
 let typeDefiChoisi = 'somme';   // 'somme' ou 'echange'
 const maxElementsModele = 14;
 
-// Le modèle n'est placé dans le plateau que pendant un défi « échange »
+// Le modèle et la copie ne sont placés dans le plateau que pendant un défi « échange »
 dom.divModeleDefi.remove();
+dom.divCopieDefi.remove();
+
+// ---------- Copie figée d'une réponse (défi « échange ») ----------
+
+function afficheCopie(valeurs, titre) {
+    const conteneur = dom.divCopieDefi;
+    conteneur.innerHTML = `<div class="titreCopie">${titre}</div>`;
+    const zone = document.createElement('div');
+    zone.className = 'piecesModele';
+    [...valeurs].sort((a, b) => b - a).forEach(valeur => {
+        const monnaie = monnaies.find(m => m.valeur === valeur);
+        const image = document.createElement('img');
+        image.src = cheminMonnaie(monnaie);
+        image.className = valeur >= seuilBillet ? 'imageModele billetModele' : 'imageModele';
+        image.draggable = false;
+        image.dataset.hauteur = hauteurRefMonnaie * monnaie.hauteur;
+        zone.appendChild(image);
+    });
+    conteneur.appendChild(zone);
+    document.body.classList.add('avecCopie');
+    if (!conteneur.isConnected) { dom.divZoneMonnaie.appendChild(conteneur); }
+    const images = [...zone.querySelectorAll('img')];
+    for (let echelle = 0.8; echelle >= 0.3; echelle -= 0.1) {
+        images.forEach(image => { image.style.height = `${image.dataset.hauteur * echelle}px`; });
+        if (zone.offsetTop + zone.scrollHeight <= conteneur.clientHeight - 6) { break; }
+    }
+}
+
+function retireCopie() {
+    document.body.classList.remove('avecCopie');
+    dom.divCopieDefi.remove();
+}
+
+// Après la copie : les pièces de l'élève descendent dans la partie basse
+function descendPieces() {
+    const hautZone = dom.divZoneMonnaie.clientHeight;
+    const marge = margeHautZone();
+    dom.divZoneMonnaie.querySelectorAll('.conteneurMonnaie').forEach(piece => {
+        const top = parseFloat(piece.style.top) || 0;
+        piece.style.top = marge + 5 + top * (hautZone - marge) / hautZone + 'px';
+        ajustePosition(piece, false);
+    });
+}
 
 function choisitTypeDefi(type) {
     typeDefiChoisi = type;
@@ -184,6 +227,7 @@ function defiSuivant() {
     defi.solution = meilleureDecomposition(cible, monnaiesAffichees());
     defi.modele = defi.type === 'echange' ? decompositionLongue(cible) : null;
 
+    retireCopie();
     if (defi.modele) { afficheModele(); }
     raz();
     sommeInterrogee = cible;
@@ -265,6 +309,27 @@ function valideDefi() {
         }
     }
 
+    if (echange) {
+        const valeurs = [...dom.divZoneMonnaie.querySelectorAll('.conteneurMonnaie')].map(e => e.valeur);
+        if (defi.essais === 1) {
+            // 1re erreur : la réponse est copiée en haut, l'élève la corrige en bas
+            message += '<br><br>Ta réponse est copiée en haut. Corrige-la en bas.';
+            afficheCopie(valeurs, 'Ta réponse : ce n’est pas encore juste');
+            descendPieces();
+            afficheMessage(message, [{ texte: 'Corriger' }]);
+        } else if (defi.essais === 2) {
+            // 2e erreur : on efface tout pour le dernier essai
+            message += '<br><br>Dernier essai : le plateau est vidé, recommence.';
+            retireCopie();
+            raz();
+            afficheMessage(message, [{ texte: 'Dernier essai' }]);
+        } else {
+            // 3e erreur : correction, la réponse en haut et une solution en bas
+            montreCorrection(valeurs, message);
+        }
+        return;
+    }
+
     // Réessayer : on vide le plateau pour repartir de zéro
     const boutons = [{ texte: 'Réessayer', action: raz }];
     if (defi.essais >= 3) { boutons.push({ texte: 'Voir une solution', action: montreSolution }); }
@@ -295,6 +360,17 @@ function montreSolution() {
     afficheMessage(`Voici une solution pour ${sommeEnMots(defi.cible)} :<br><br>${decritSolution(defi.solution)}`, [suite]);
 }
 
+function montreCorrection(valeurs, debutMessage) {
+    defi.resolu = true;
+    afficheCopie(valeurs, 'Ta réponse');
+    raz();
+    defi.solution.forEach(m => creeMonnaieAuto(m.valeur));
+    const suite = defi.numero < nbDefisParSerie
+        ? { texte: 'Défi suivant', action: defiSuivant }
+        : { texte: 'Voir mon résultat', action: finSerie };
+    afficheMessage(`${debutMessage}<br><br>En haut, ta réponse. En bas, une solution pour ${sommeEnMots(defi.cible)} :<br>${decritSolution(defi.solution)}`, [suite]);
+}
+
 function finSerie() {
     const { niveau, optimal, reussis } = defi;
     const etoiles = reussis === nbDefisParSerie ? 3 : reussis >= 4 ? 2 : reussis >= 2 ? 1 : 0;
@@ -320,6 +396,7 @@ function arreteDefis() {
     defi.actif = false;
     document.body.classList.remove('modeDefi', 'modeEchange');
     dom.divModeleDefi.remove();
+    retireCopie();
     sommeInterrogee = null;
     sommeAvecLeMoinsDelements = [];
     dom.spanCompteur.classList.remove('interroger', 'juste', 'faux');
