@@ -7,6 +7,21 @@ Adaptation : Jean-François Blondelle – jeanfrancois.blondelle@edu-vd.ch
 
 ---
 
+## 9 décembre 2026 (fin de soirée)
+
+### Défis « Rendre la monnaie » (nouvelle activité)
+- Un prix et le billet (ou la pièce) donné par le client sont affichés à gauche ; l’élève pose la monnaie à rendre.
+- 6 niveaux : jusqu’à 10, 50 et 100 francs (francs entiers), les centimes, francs et centimes jusqu’à 20 francs, grandes sommes jusqu’à 1000 francs.
+- Après 2 erreurs, aide « méthode du commerçant » (partir du prix et compléter) ; une solution après 3 essais. Option « le moins de pièces possible » disponible.
+
+### Robustesse
+- Les raccourcis clavier ne réagissent plus pendant la saisie dans un champ (taper « 1 000 fr. » dans « Interroger » vidait le plateau).
+- Cmd/Ctrl + touche (copier, coller…) laissés au navigateur.
+- Compteurs des zones cachés pendant les défis.
+- « Interroger » refuse les sommes au-delà de 100 000 francs.
+
+---
+
 ## 9 décembre 2026 (soirée, visuels)
 - Drapeau suisse agrandi dans le titre (image, identique sur tous les appareils).
 - Nouvelle icône des Défis : une coupe dorée sur un disque bleu, plus visible sur le bouton jaune.
