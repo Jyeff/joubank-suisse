@@ -1350,6 +1350,8 @@ function interroge() {
 
     if (isNaN(sommeCentimes) || sommeCentimes <= 0){
         dom.inputInterroger.value='';
+        // Champ vidé : on renonce à l'interrogation en cours
+        if (sommeInterrogee) { abandonneInterrogation(); }
         return;
     }
 
@@ -1442,6 +1444,17 @@ function valide() {
 
 }
 
+
+// JouBank Suisse : abandonner complètement une interrogation
+function abandonneInterrogation() {
+    if (!sommeInterrogee) { return; }
+    sommeInterrogee = null;
+    sommeAvecLeMoinsDelements = [];
+    dom.inputInterroger.value = '';
+    dom.spanCompteur.classList.remove('interroger', 'juste', 'faux');
+    majCompteur();
+    afficheMessage("Interrogation abandonnée. Tu peux manipuler librement ou poser une nouvelle question.");
+}
 
 function fermeMessage() {
     dom.divMessage.classList.add('hide');

@@ -34,7 +34,8 @@
                 <span id="spanVirgule" class="hide">,</span>
                 <span id="spanCentimes" class="hide">00</span>
                 <span id="spanSymbole">fr.</span>
-                <button id="boutonValider" data-i18n="button.validate" title="Valider la réponse" onclick="valide()">✅</button>
+                <button id="boutonValider" data-i18n="button.validate" title="Valider la réponse" onclick="event.stopPropagation();valide()">✅</button>
+                <button id="boutonAbandonner" title="Abandonner l’interrogation" onclick="event.stopPropagation();abandonneInterrogation()">❌</button>
             </span>
         </div>
         <div id="divZoneMonnaie"></div>
@@ -179,6 +180,7 @@
     <li>Entrez une <strong>somme à atteindre</strong> (par exemple <code>12,35</code>, <code>12.35</code> ou <code>12 fr. 35</code>) : le compteur devient beige et affiche une consigne. Une somme qui n’est pas un multiple de 5 centimes est arrondie automatiquement.</li>
     <li>Option : imposer une <strong>solution optimale</strong> (moins de pièces/billets).</li>
     <li>Cliquez sur <strong>Valider</strong> une fois la somme atteinte.</li>
+    <li>Pour renoncer, cliquez sur ❌ à côté du compteur, ou videz le champ et validez.</li>
     </ul>
 
 

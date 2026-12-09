@@ -93,6 +93,7 @@ https://tube-numerique-educatif.apps.education.fr/w/hknYPKfKhHbkJ1U5X89rp1
 - Entrez une **somme à atteindre** : le compteur devient beige et affiche une consigne.
 - Option : imposer une **solution optimale** (moins de pièces/billets).
 - Cliquez sur **Valider** une fois la somme atteinte.
+- Pour renoncer, cliquez sur ❌ à côté du compteur, ou videz le champ et validez.
 
 ---
 
