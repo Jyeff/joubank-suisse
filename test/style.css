@@ -930,9 +930,9 @@ body.modeZoneTexte .rectangleSelection {
     gap: 6px;
 }
 .iconeDefis {
-    height: 44px;
-    width: 44px;
-    margin: -6px 0;
+    height: 54px;
+    width: 54px;
+    margin: -11px 0 -11px -6px;
 }
 .iconeDefisTitre {
     height: 1em;
@@ -1048,6 +1048,11 @@ body.modeZoneTexte .rectangleSelection {
     }
     #boutonDefis {
         padding: 4px 6px;
+    }
+    .iconeDefis {
+        height: 46px;
+        width: 46px;
+        margin: -4px;
     }
     #spanCompteur #spanDefi {
         font-size: 17px;
