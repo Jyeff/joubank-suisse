@@ -1042,6 +1042,13 @@ body.modeZoneTexte .rectangleSelection {
 }
 
 /* ---------- Défis « échange » : modèle à gauche du plateau ---------- */
+/* Caché par défaut : n'apparaît que pendant un défi « Échanger » */
+#divModeleDefi {
+    display: none;
+}
+.modeEchange #divModeleDefi {
+    display: block;
+}
 #divModeleDefi {
     position: absolute;
     left: 0;
