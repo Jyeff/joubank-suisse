@@ -132,6 +132,9 @@ Le bouton **Défis** (coupe) permet à l’élève de travailler seul :
 **Joubank** – Arnaud Champollion  
 Licence : [GNU/GPL](https://www.gnu.org/licenses/gpl-3.0.html)
 
+**JouBank Suisse** (adaptation) – Jean-François Blondelle – jeanfrancois.blondelle@edu-vd.ch  
+Même licence : [GNU/GPL](https://www.gnu.org/licenses/gpl-3.0.html)
+
 La police utilisée pour le compteur est **Teleindicadore**, sous licence *Public Licence*.
 
 ---
