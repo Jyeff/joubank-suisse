@@ -9,7 +9,9 @@ const niveauxDefis = [
     { titre: 'Jusqu’à 100 francs',  texte: 'des francs entiers, avec tous les billets jusqu’à 100 (par ex. 84 francs)', min: 5100, max: 10000, pas: 100 },
     { titre: 'Les centimes',        texte: 'de 5 centimes à 1 franc (par ex. 65 centimes)',                         min: 5,     max: 100,    pas: 5 },
     { titre: 'Francs et centimes',  texte: 'jusqu’à 20 francs (par ex. 12 francs et 35 centimes)',                  min: 105,   max: 1995,   pas: 5, centimes: true },
-    { titre: 'Grandes sommes',      texte: 'jusqu’à 1000 francs, avec ou sans centimes (par ex. 457 francs et 50 centimes)', min: 10000, max: 100000, pas: 5 },
+    { titre: 'Grandes sommes',      texte: 'jusqu’à 1000 francs, avec ou sans centimes (par ex. 457 francs et 50 centimes)', min: 10000, max: 100000, pas: 5,
+      // En « Échanger », on va jusqu'à 3000 francs pour utiliser aussi le billet de 1000
+      maxEchange: 300000, texteEchange: 'jusqu’à 3000 francs, avec ou sans centimes (par ex. 2135 francs)' },
 ];
 
 const nbDefisParSerie = 5;
@@ -111,7 +113,7 @@ function afficheNiveaux() {
     niveauxDefis.forEach((niveau, index) => {
         const bouton = document.createElement('button');
         bouton.className = 'boutonNiveau';
-        bouton.innerHTML = `<span class="texteNiveau"><strong>Niveau ${index + 1} : ${niveau.titre}</strong><br>${niveau.texte}</span>
+        bouton.innerHTML = `<span class="texteNiveau"><strong>Niveau ${index + 1} : ${niveau.titre}</strong><br>${typeDefiChoisi === 'echange' && niveau.texteEchange ? niveau.texteEchange : niveau.texte}</span>
             <span class="etoilesNiveau">${texteEtoiles(litMeilleur(index, optimal))}</span>`;
         bouton.onclick = () => demarreDefis(index);
         dom.listeNiveaux.appendChild(bouton);
@@ -123,7 +125,8 @@ function afficheNiveaux() {
 function tireCible(niveau) {
     const affichees = monnaiesAffichees();
     for (let essai = 0; essai < 200; essai++) {
-        const nbPas = Math.floor((niveau.max - niveau.min) / niveau.pas);
+        const max = typeDefiChoisi === 'echange' && niveau.maxEchange ? niveau.maxEchange : niveau.max;
+        const nbPas = Math.floor((max - niveau.min) / niveau.pas);
         const cible = niveau.min + niveau.pas * Math.floor(Math.random() * (nbPas + 1));
         if (niveau.centimes && cible % 100 === 0) { continue; }
         if (defi.deja && defi.deja.includes(cible)) { continue; }
