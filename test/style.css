@@ -517,7 +517,14 @@ body.primtux #divTitre {
 }
 
 body.modeZoneTexte, body.modeZoneTexte *{
-    cursor: crosshair;
+    /* JouBank Suisse : curseur en croix plus grand et plus visible */
+    cursor: url(images/curseurZone.svg) 16 16, crosshair;
+}
+/* Le bouton « Créer une zone » reste en évidence tant que le mode est actif */
+body.modeZoneTexte #boutonZone {
+    outline: 4px solid #ffd54a;
+    outline-offset: 2px;
+    border-radius: 6px;
 }
 
 
