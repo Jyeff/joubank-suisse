@@ -1328,6 +1328,8 @@ function arrondiCinqCentimes(sommeCentimes) {
 
 function interroge() {
 
+    if (defi.actif) { arreteDefis(); }
+
     // Accepte « 12,35 », « 12.35 », « 12 fr. 35 », « 1'000 » ou « 1 000 »
     let saisie = dom.inputInterroger.value.trim().toLowerCase()
         .replace(/['’\s\u00A0\u202F]/g, '')
@@ -1386,19 +1388,14 @@ function interroge() {
     let message = `Tu dois réaliser <strong>${sommeString}</strong> ${sommeOptimale}et cliquer sur\u00A0✅\u202F.${remarqueArrondi}`;
     afficheMessage(message);
 
-    sommeAvecLeMoinsDelements = [];
-
-    while (sommeCentimes>0) {
-
-        let plusGrandeMonnaie = [...monnaies].reverse().find(monnaie => monnaie.valeur <= sommeCentimes);
-        sommeAvecLeMoinsDelements.push(plusGrandeMonnaie.valeur);
-        sommeCentimes -= plusGrandeMonnaie.valeur;
-
-    }
+    // Nombre minimal de pièces et billets, avec les valeurs affichées
+    sommeAvecLeMoinsDelements = (meilleureDecomposition(sommeCentimes, monnaiesAffichees()) || []).map(m => m.valeur);
 
 }
 
 function valide() {
+
+    if (defi.actif) { valideDefi(); return; }
 
     const reponse = getSomme(dom.divZoneMonnaie);
 
@@ -1447,6 +1444,12 @@ function valide() {
 
 // JouBank Suisse : abandonner complètement une interrogation
 function abandonneInterrogation() {
+    if (defi.actif) {
+        arreteDefis();
+        raz();
+        afficheMessage("Défis arrêtés. Tu peux en recommencer avec le bouton 🎯 Défis.");
+        return;
+    }
     if (!sommeInterrogee) { return; }
     sommeInterrogee = null;
     sommeAvecLeMoinsDelements = [];
@@ -1460,8 +1463,17 @@ function fermeMessage() {
     dom.divMessage.classList.add('hide');
 }
 
-function afficheMessage(message) {
-    dom.contenuMessage.innerHTML = message;    
+// boutons (facultatif) : [{ texte, action }] ; par défaut un seul bouton OK
+function afficheMessage(message, boutons) {
+    dom.contenuMessage.innerHTML = message;
+    dom.boutonsMessage.innerHTML = '';
+    (boutons || [{ texte: 'OK' }]).forEach(b => {
+        const bouton = document.createElement('button');
+        bouton.className = 'boutonOK controle';
+        bouton.textContent = b.texte;
+        bouton.onclick = () => { fermeMessage(); if (b.action) { b.action(); } };
+        dom.boutonsMessage.appendChild(bouton);
+    });
     dom.divMessage.classList.remove('hide');
 }
 

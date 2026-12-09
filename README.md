@@ -97,6 +97,18 @@ https://tube-numerique-educatif.apps.education.fr/w/hknYPKfKhHbkJ1U5X89rp1
 
 ---
 
+## 🎯 Défis (version de test)
+
+Le bouton **🎯 Défis** permet à l’élève de travailler seul :
+
+- 5 niveaux : centimes (5 à 95 ct.), francs (1 à 20 fr.), francs et centimes (1 à 20 fr.), avec des billets (20 à 200 fr.), expert (50 à 1000 fr. avec centimes) ;
+- séries de 5 sommes tirées au hasard, corrigées par l’ordinateur après un clic sur ✅ (« pas assez » / « trop », puis le montant posé au 2e essai, une solution après 3 essais) ;
+- option « avec le moins de pièces et billets possible » ;
+- étoiles (3 = 5 réussis du premier coup, 2 = 4, 1 = 2 ou 3), meilleur résultat mémorisé par niveau sur l’appareil ;
+- seules les pièces et billets cochés dans « Monnaies disponibles » sont utilisés. Le ❌ à côté du compteur arrête les défis.
+
+---
+
 ## 🖼️ Crédits des images
 
 - **Pièces** : d’après la photo « [CHF coins.jpg](https://commons.wikimedia.org/wiki/File:CHF_coins.jpg) » de MadGeographer sur Wikimedia Commons, dans le domaine public (montage des fichiers Fünfrappen.jpg, Zehnrappen.jpg, Zwanzigrappen.jpg, Fünfzigrappen.jpg, Einfranken.jpg, Zweifranken.jpg et Fünffranken.jpg).

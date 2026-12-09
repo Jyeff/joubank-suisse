@@ -890,3 +890,110 @@ body.modeZoneTexte .rectangleSelection {
     filter: none;
     color: inherit;
 }
+
+/* ---------- JouBank Suisse : mode Défis ---------- */
+#boutonDefis {
+    position: absolute;
+    right: 170px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 3px solid #ffffff;
+    background-color: #ffd54a;
+    color: #000000;
+    cursor: pointer;
+}
+#spanCompteur #spanDefi {
+    display: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    margin-right: 0.6em;
+    white-space: nowrap;
+}
+.modeDefi #spanCompteur #spanDefi {
+    display: inline-block;
+}
+.modeDefi #boutonDefis {
+    display: none;
+}
+#divDefis {
+    width: 560px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+#divDefis h1 {
+    margin: 0 0 0.3em 0;
+}
+#listeNiveaux {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 10px 0;
+}
+.boutonNiveau {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid #1c6ea4;
+    background-color: #eef5fb;
+    font-size: 18px;
+    text-align: left;
+    cursor: pointer;
+    color: #000000;
+}
+.boutonNiveau:hover {
+    background-color: #d6e9f8;
+}
+.emojiNiveau {
+    font-size: 32px;
+}
+.texteNiveau {
+    flex: 1;
+}
+.etoilesNiveau, .etoilesResultat {
+    white-space: nowrap;
+    font-size: 22px;
+}
+.etoilesResultat {
+    font-size: 40px;
+}
+.etoileVide {
+    color: #b0b0b0;
+}
+.optionDefi {
+    display: block;
+    font-size: 18px;
+    margin: 10px 0;
+}
+.noteDefi {
+    font-size: 14px;
+    color: #444444;
+}
+#boutonsMessage {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 0.6em;
+}
+@media screen and (max-width: 1000px) {
+    #boutonDefis .texteBoutonDefis {
+        display: none;
+    }
+    #boutonDefis {
+        font-size: 28px;
+        padding: 4px 8px;
+    }
+}
+@media screen and (max-width: 720px) {
+    #boutonDefis {
+        right: 80px;
+    }
+}
