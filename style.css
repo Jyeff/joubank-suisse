@@ -930,8 +930,9 @@ body.modeZoneTexte .rectangleSelection {
     gap: 6px;
 }
 .iconeDefis {
-    height: 34px;
-    width: 34px;
+    height: 44px;
+    width: 44px;
+    margin: -6px 0;
 }
 .iconeDefisTitre {
     height: 1em;
