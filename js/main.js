@@ -322,7 +322,8 @@ function ajustePosition(objet,transition) {
         const marge = objet.parentNode === dom.divZoneMonnaie ? margeGaucheZone() : 0;
         let debordGauche = rectObjet.left < rectParent.left + bordure + marge;
         let debordDroite = rectObjet.right > rectParent.right - bordure;
-        let debordHaut = rectObjet.top < rectParent.top + bordure;
+        const margeHaut = objet.parentNode === dom.divZoneMonnaie ? margeHautZone() : 0;
+        let debordHaut = rectObjet.top < rectParent.top + bordure + margeHaut;
         let debordBas = rectObjet.bottom > rectParent.bottom - bordure;
 
         console.log(debordGauche,debordDroite,debordHaut,debordBas)
@@ -341,7 +342,7 @@ function ajustePosition(objet,transition) {
                 objet.style.left = rectParent.width - rectObjet.width - 5 - 2*bordure + 'px';
             }
             if (debordHaut){
-                objet.style.top = 5 + 'px';
+                objet.style.top = margeHaut + 5 + 'px';
             } else if (debordBas) {
                 objet.style.top = rectParent.height - rectObjet.height - 5 - 2*bordure + 'px';
             }
@@ -1094,12 +1095,13 @@ function getPositionRangee(valeur,largeurObjet,hauteurObjet) {
         let rect = derniereMonnaieRangee.getBoundingClientRect();
 
         nombreX = rect.right - rectZoneMonnaie.left + 10;
-        nombreY =  10
+        nombreY =  10 + margeHautZone();
 
     } else {
 
         nombreX = nombreY = 10;
         nombreX += margeGaucheZone();
+        nombreY += margeHautZone();
     }
 
     return { posX: nombreX, posY: nombreY };
@@ -1305,11 +1307,17 @@ function margeGaucheZone() {
     return document.body.classList.contains('modeEchange') && dom.divModeleDefi ? dom.divModeleDefi.offsetWidth + 10 : 0;
 }
 
+// JouBank Suisse : en défi « échange », la copie figée d'une réponse occupe le haut
+function margeHautZone() {
+    return document.body.classList.contains('avecCopie') && dom.divCopieDefi ? dom.divCopieDefi.offsetHeight + 10 : 0;
+}
+
 function raz() {
 
     dom.divZoneMonnaie.innerHTML='';
     // Le modèle du défi « échange » reste affiché
     if (document.body.classList.contains('modeEchange')) { dom.divZoneMonnaie.appendChild(dom.divModeleDefi); }
+    if (document.body.classList.contains('avecCopie')) { dom.divZoneMonnaie.appendChild(dom.divCopieDefi); }
     historique = [];
     majBoutonAnnuler();
     majCompteur();
@@ -1478,7 +1486,7 @@ function afficheMessage(message, boutons) {
     dom.boutonsMessage.innerHTML = '';
     (boutons || [{ texte: 'OK' }]).forEach(b => {
         const bouton = document.createElement('button');
-        bouton.className = 'boutonOK controle';
+        bouton.className = b.principal ? 'boutonOK boutonPrincipal controle' : 'boutonOK controle';
         bouton.textContent = b.texte;
         bouton.onclick = () => { fermeMessage(); if (b.action) { b.action(); } };
         dom.boutonsMessage.appendChild(bouton);

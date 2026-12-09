@@ -6,9 +6,16 @@ Adaptation au **franc suisse** de JouBank (suite Éducajou, Arnaud Champollion, 
 
 📦 **Téléchargements (en ligne et local)** : dossier [`telechargements/`](telechargements/LISEZ-MOI.md).
 
-## Ce qui change par rapport à la version en euros
+## Modifications par rapport à JouBank d’origine
 
-- **Nouveau : mode Défis** pour travailler en autonomie (voir plus bas).
+JouBank Suisse est une **version modifiée** de JouBank (Arnaud Champollion, suite Éducajou), distribuée comme l’original sous licence GNU GPL v3. Modifications réalisées en décembre 2026 par Jean-François Blondelle. Le détail daté se trouve dans le [journal des modifications (CHANGELOG.md)](CHANGELOG.md).
+
+Principales modifications :
+
+- **Mode Défis** pour travailler en autonomie : « Réaliser une somme » et « Échanger », 6 niveaux, correction par l’ordinateur (voir plus bas).
+- **Grouper / scinder** : calcul avec le moins de pièces et billets possible, correction de deux défauts de l’original, annulation (Ctrl+Z) et touche Retour arrière pour supprimer.
+- **Interroger** : possibilité d’abandonner une interrogation (❌).
+- **Safari et iPad** : sélection, clic droit et capture d’écran corrigés ; rechargement fiable après une mise à jour.
 - **Pièces** : 5, 10, 20, 50 centimes (« ½ FR. »), 1, 2 et 5 francs (5 francs est une pièce).
 - **Billets** : 10, 20, 50, 100, 200 et 1000 francs, tous de même hauteur et de largeur croissante, comme les vrais.
 - **Arrondi à 5 centimes** dans le mode interrogation, avec un message explicatif pour l'élève.
@@ -28,7 +35,7 @@ Adaptation au **franc suisse** de JouBank (suite Éducajou, Arnaud Champollion, 
 
 ---
 
-## Vidéo de présentation
+## Vidéo de présentation (version de base en euros)
 
 https://tube-numerique-educatif.apps.education.fr/w/hknYPKfKhHbkJ1U5X89rp1
 
@@ -103,9 +110,9 @@ https://tube-numerique-educatif.apps.education.fr/w/hknYPKfKhHbkJ1U5X89rp1
 
 Le bouton **Défis** (médaille) permet à l’élève de travailler seul :
 
-- 6 niveaux : jusqu’à 10 francs, jusqu’à 50 francs, jusqu’à 100 francs (francs entiers), les centimes (5 centimes à 1 franc), francs et centimes (jusqu’à 20 francs), grandes sommes (jusqu’à 1000 francs) ;
+- 6 niveaux : jusqu’à 10 francs, jusqu’à 50 francs, jusqu’à 100 francs (francs entiers), les centimes (5 centimes à 1 franc), francs et centimes (jusqu’à 20 francs), grandes sommes (jusqu’à 1000 francs, et jusqu’à 3000 francs dans « Échanger » pour utiliser le billet de 1000) ;
 - les sommes sont écrites en mots, sans nombre à virgule (« 1 franc et 20 centimes ») ;
-- deux activités : **Réaliser une somme** (la somme est écrite) et **Échanger** (un modèle avec beaucoup de pièces et billets est affiché à gauche du plateau ; l’élève refait la même somme à droite avec moins de pièces et de billets) ;
+- deux activités : **Réaliser une somme** (la somme est écrite) et **Échanger** (un modèle avec beaucoup de pièces et billets est affiché à gauche du plateau ; l’élève refait la même somme à droite avec moins de pièces et de billets ; 1re erreur : la réponse est copiée en haut, l’élève refait la somme en bas ; 2e erreur : plateau vidé pour un dernier essai ; 3e erreur : sa réponse en haut, une solution en bas) ;
 - séries de 5 sommes tirées au hasard, corrigées par l’ordinateur après un clic sur ✅ (« pas assez » / « trop », puis le montant posé au 2e essai, une solution après 3 essais) ;
 - option « avec le moins de pièces et billets possible » (seulement pour « Réaliser une somme ») ;
 - étoiles (3 = 5 réussis du premier coup, 2 = 4, 1 = 2 ou 3), meilleur résultat mémorisé par niveau sur l’appareil ;

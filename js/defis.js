@@ -9,7 +9,9 @@ const niveauxDefis = [
     { titre: 'Jusqu’à 100 francs',  texte: 'des francs entiers, avec tous les billets jusqu’à 100 (par ex. 84 francs)', min: 5100, max: 10000, pas: 100 },
     { titre: 'Les centimes',        texte: 'de 5 centimes à 1 franc (par ex. 65 centimes)',                         min: 5,     max: 100,    pas: 5 },
     { titre: 'Francs et centimes',  texte: 'jusqu’à 20 francs (par ex. 12 francs et 35 centimes)',                  min: 105,   max: 1995,   pas: 5, centimes: true },
-    { titre: 'Grandes sommes',      texte: 'jusqu’à 1000 francs, avec ou sans centimes (par ex. 457 francs et 50 centimes)', min: 10000, max: 100000, pas: 5 },
+    { titre: 'Grandes sommes',      texte: 'jusqu’à 1000 francs, avec ou sans centimes (par ex. 457 francs et 50 centimes)', min: 10000, max: 100000, pas: 5,
+      // En « Échanger », on va jusqu'à 3000 francs pour utiliser aussi le billet de 1000
+      maxEchange: 300000, texteEchange: 'jusqu’à 3000 francs, avec ou sans centimes (par ex. 2135 francs)' },
 ];
 
 const nbDefisParSerie = 5;
@@ -18,8 +20,41 @@ let defi = { actif: false };
 let typeDefiChoisi = 'somme';   // 'somme' ou 'echange'
 const maxElementsModele = 14;
 
-// Le modèle n'est placé dans le plateau que pendant un défi « échange »
+// Le modèle et la copie ne sont placés dans le plateau que pendant un défi « échange »
 dom.divModeleDefi.remove();
+dom.divCopieDefi.remove();
+
+// ---------- Copie figée d'une réponse (défi « échange ») ----------
+
+function afficheCopie(valeurs, titre) {
+    const conteneur = dom.divCopieDefi;
+    conteneur.innerHTML = `<div class="titreCopie">${titre}</div>`;
+    const zone = document.createElement('div');
+    zone.className = 'piecesModele';
+    [...valeurs].sort((a, b) => b - a).forEach(valeur => {
+        const monnaie = monnaies.find(m => m.valeur === valeur);
+        const image = document.createElement('img');
+        image.src = cheminMonnaie(monnaie);
+        image.className = valeur >= seuilBillet ? 'imageModele billetModele' : 'imageModele';
+        image.draggable = false;
+        image.dataset.hauteur = hauteurRefMonnaie * monnaie.hauteur;
+        zone.appendChild(image);
+    });
+    conteneur.appendChild(zone);
+    document.body.classList.add('avecCopie');
+    if (!conteneur.isConnected) { dom.divZoneMonnaie.appendChild(conteneur); }
+    const images = [...zone.querySelectorAll('img')];
+    for (let echelle = 0.8; echelle >= 0.3; echelle -= 0.1) {
+        images.forEach(image => { image.style.height = `${image.dataset.hauteur * echelle}px`; });
+        if (zone.offsetTop + zone.scrollHeight <= conteneur.clientHeight - 6) { break; }
+    }
+}
+
+function retireCopie() {
+    document.body.classList.remove('avecCopie');
+    dom.divCopieDefi.remove();
+}
+
 
 function choisitTypeDefi(type) {
     typeDefiChoisi = type;
@@ -78,7 +113,7 @@ function afficheNiveaux() {
     niveauxDefis.forEach((niveau, index) => {
         const bouton = document.createElement('button');
         bouton.className = 'boutonNiveau';
-        bouton.innerHTML = `<span class="texteNiveau"><strong>Niveau ${index + 1} : ${niveau.titre}</strong><br>${niveau.texte}</span>
+        bouton.innerHTML = `<span class="texteNiveau"><strong>Niveau ${index + 1} : ${niveau.titre}</strong><br>${typeDefiChoisi === 'echange' && niveau.texteEchange ? niveau.texteEchange : niveau.texte}</span>
             <span class="etoilesNiveau">${texteEtoiles(litMeilleur(index, optimal))}</span>`;
         bouton.onclick = () => demarreDefis(index);
         dom.listeNiveaux.appendChild(bouton);
@@ -90,7 +125,8 @@ function afficheNiveaux() {
 function tireCible(niveau) {
     const affichees = monnaiesAffichees();
     for (let essai = 0; essai < 200; essai++) {
-        const nbPas = Math.floor((niveau.max - niveau.min) / niveau.pas);
+        const max = typeDefiChoisi === 'echange' && niveau.maxEchange ? niveau.maxEchange : niveau.max;
+        const nbPas = Math.floor((max - niveau.min) / niveau.pas);
         const cible = niveau.min + niveau.pas * Math.floor(Math.random() * (nbPas + 1));
         if (niveau.centimes && cible % 100 === 0) { continue; }
         if (defi.deja && defi.deja.includes(cible)) { continue; }
@@ -184,6 +220,7 @@ function defiSuivant() {
     defi.solution = meilleureDecomposition(cible, monnaiesAffichees());
     defi.modele = defi.type === 'echange' ? decompositionLongue(cible) : null;
 
+    retireCopie();
     if (defi.modele) { afficheModele(); }
     raz();
     sommeInterrogee = cible;
@@ -199,7 +236,7 @@ function defiSuivant() {
            À droite, refais <strong>la même somme</strong> ${defi.optimal ? '<strong>avec le moins de pièces et billets possible</strong>' : 'avec <strong>moins de pièces et de billets</strong>'}, puis clique sur ✅.`
         : `Réalise <strong>${sommeEnMots(cible)}</strong>${consigne}, puis clique sur ✅.`;
     afficheMessage(`<strong>Défi ${defi.numero} sur ${nbDefisParSerie}</strong><br><br>${texte}`,
-        [{ texte: "C'est parti !" }]);
+        [{ texte: "C'est parti !", principal: true }]);
 }
 
 function majBandeauDefi() {
@@ -217,8 +254,8 @@ function flashCompteur(classe) {
 function valideDefi() {
 
     const suite = defi.numero < nbDefisParSerie
-        ? { texte: 'Défi suivant', action: defiSuivant }
-        : { texte: 'Voir mon résultat', action: finSerie };
+        ? { texte: 'Défi suivant', action: defiSuivant, principal: true }
+        : { texte: 'Voir mon résultat', action: finSerie, principal: true };
 
     if (defi.resolu) {
         afficheMessage('Ce défi est terminé.', [suite]);
@@ -265,8 +302,29 @@ function valideDefi() {
         }
     }
 
+    if (echange) {
+        const valeurs = [...dom.divZoneMonnaie.querySelectorAll('.conteneurMonnaie')].map(e => e.valeur);
+        if (defi.essais === 1) {
+            // 1re erreur : la réponse est copiée en haut, l'élève la corrige en bas
+            message += '<br><br>Ta réponse est copiée en haut. Refais la somme en bas.';
+            afficheCopie(valeurs, 'Ta réponse : ce n’est pas encore juste');
+            raz();
+            afficheMessage(message, [{ texte: 'Corriger', principal: true }]);
+        } else if (defi.essais === 2) {
+            // 2e erreur : on efface tout pour le dernier essai
+            message += '<br><br>Dernier essai : le plateau est vidé, recommence.';
+            retireCopie();
+            raz();
+            afficheMessage(message, [{ texte: 'Dernier essai', principal: true }]);
+        } else {
+            // 3e erreur : correction, la réponse en haut et une solution en bas
+            montreCorrection(valeurs, message);
+        }
+        return;
+    }
+
     // Réessayer : on vide le plateau pour repartir de zéro
-    const boutons = [{ texte: 'Réessayer', action: raz }];
+    const boutons = [{ texte: 'Réessayer', action: raz, principal: true }];
     if (defi.essais >= 3) { boutons.push({ texte: 'Voir une solution', action: montreSolution }); }
     afficheMessage(message, boutons);
 }
@@ -290,9 +348,20 @@ function montreSolution() {
     raz();
     defi.solution.forEach(m => creeMonnaieAuto(m.valeur));
     const suite = defi.numero < nbDefisParSerie
-        ? { texte: 'Défi suivant', action: defiSuivant }
-        : { texte: 'Voir mon résultat', action: finSerie };
+        ? { texte: 'Défi suivant', action: defiSuivant, principal: true }
+        : { texte: 'Voir mon résultat', action: finSerie, principal: true };
     afficheMessage(`Voici une solution pour ${sommeEnMots(defi.cible)} :<br><br>${decritSolution(defi.solution)}`, [suite]);
+}
+
+function montreCorrection(valeurs, debutMessage) {
+    defi.resolu = true;
+    afficheCopie(valeurs, 'Ta réponse');
+    raz();
+    defi.solution.forEach(m => creeMonnaieAuto(m.valeur));
+    const suite = defi.numero < nbDefisParSerie
+        ? { texte: 'Défi suivant', action: defiSuivant, principal: true }
+        : { texte: 'Voir mon résultat', action: finSerie, principal: true };
+    afficheMessage(`${debutMessage}<br><br>En haut, ta réponse. En bas, une solution pour ${sommeEnMots(defi.cible)} :<br>${decritSolution(defi.solution)}`, [suite]);
 }
 
 function finSerie() {
@@ -320,6 +389,7 @@ function arreteDefis() {
     defi.actif = false;
     document.body.classList.remove('modeDefi', 'modeEchange');
     dom.divModeleDefi.remove();
+    retireCopie();
     sommeInterrogee = null;
     sommeAvecLeMoinsDelements = [];
     dom.spanCompteur.classList.remove('interroger', 'juste', 'faux');
