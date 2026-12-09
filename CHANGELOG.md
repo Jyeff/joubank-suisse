@@ -17,6 +17,9 @@ Adaptation : Jean-François Blondelle – jeanfrancois.blondelle@edu-vd.ch
 - Niveau 6 : jusqu’à 3000 francs, pour utiliser aussi le billet de 1000.
 - Boutons principaux des messages (« C’est parti ! », « Corriger », « Défi suivant »…) mis en évidence.
 
+### Zones
+- Croix de suppression d’une zone plus grande et plus visible (rond rouge).
+
 ---
 
 ## 9 décembre 2026
