@@ -7,7 +7,7 @@ Adaptation : Jean-François Blondelle – jeanfrancois.blondelle@edu-vd.ch
 
 ---
 
-## Version de test (en cours)
+## 9 décembre 2026 (soir)
 
 ### Défis « Échanger »
 - En cas d’erreur, trois essais guidés :
