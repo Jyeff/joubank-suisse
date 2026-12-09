@@ -1,0 +1,68 @@
+# Journal des modifications – JouBank Suisse
+
+JouBank Suisse est une version modifiée de **JouBank** (suite Éducajou, Arnaud Champollion, licence GNU GPL v3).
+Ce fichier liste les modifications apportées à la version d’origine, conformément à la licence GNU GPL v3 (article 5a).
+
+Adaptation : Jean-François Blondelle – jeanfrancois.blondelle@edu-vd.ch
+
+---
+
+## Version de test (en cours)
+
+### Défis « Échanger »
+- En cas d’erreur, trois essais guidés :
+  - 1re erreur : la réponse est copiée (figée) en haut à droite, l’élève refait la somme en bas ;
+  - 2e erreur : le plateau est vidé pour un dernier essai ;
+  - 3e erreur : correction, avec la réponse de l’élève en haut et une solution posée en bas.
+- Niveau 6 : jusqu’à 3000 francs, pour utiliser aussi le billet de 1000.
+- Boutons principaux des messages (« C’est parti ! », « Corriger », « Défi suivant »…) mis en évidence.
+
+---
+
+## 9 décembre 2026
+
+### Nouveau : mode Défis (travail en autonomie)
+- Bouton **Défis** (médaille) dans la barre du haut.
+- Deux activités :
+  - **Réaliser une somme** : une somme est écrite, l’élève la pose avec les pièces et les billets ;
+  - **Échanger** : un modèle avec beaucoup de pièces et billets est affiché à gauche ; l’élève refait la même somme avec moins de pièces et de billets.
+- Six niveaux : jusqu’à 10 francs, jusqu’à 50 francs, jusqu’à 100 francs (francs entiers), les centimes, francs et centimes (jusqu’à 20 francs), grandes sommes (jusqu’à 1000 francs).
+- Séries de 5 défis, correction par l’ordinateur, aide progressive (« pas assez » / « trop », puis le montant posé, puis une solution).
+- Option « avec le moins de pièces et de billets possible » (activité « Réaliser une somme »).
+- Sommes écrites en mots, sans nombre à virgule (« 1 franc et 20 centimes »), messages sans émoticônes.
+- Étoiles en fin de série, meilleur résultat mémorisé par niveau sur l’appareil.
+
+### Interroger
+- Possibilité d’abandonner une interrogation : bouton ❌ à côté du compteur, ou champ vidé puis validé.
+
+### Technique
+- Les fichiers CSS et JavaScript portent un vrai numéro de version : le navigateur (Safari surtout) recharge bien la nouvelle version après une mise à jour. Dans l’original, le paramètre `?version=COMMITHASH` n’était jamais remplacé.
+
+---
+
+## 8 décembre 2026
+
+### Monnaie suisse
+- Euros remplacés par les francs suisses : pièces de 5, 10, 20, 50 centimes, 1, 2 et 5 francs ; billets de 10, 20, 50, 100, 200 et 1000 francs.
+- Sommes arrondies aux 5 centimes dans « Interroger », avec un message explicatif.
+- Écriture romande (`12,35 fr.`, milliers séparés par une espace fine) et saisie souple (`12,35`, `12.35`, `12 fr. 35`, `1'000`).
+- Images : photos des vraies pièces (Wikimedia Commons, domaine public) et billets SPECIMEN de la 9e série (Banque nationale suisse). Crédits ajoutés dans le README et dans « Infos ».
+
+### Manipulation
+- Grouper : décomposition avec le moins de pièces et billets possible, en plusieurs éléments si nécessaire (ex. 8 × 1 franc → 5 + 2 + 1). L’original ne savait produire qu’une ou deux pièces.
+- Grouper et scinder n’utilisent que les pièces et billets affichés dans « Monnaies disponibles ».
+- Correction d’un défaut de l’original : après avoir désélectionné jusqu’à une seule pièce, « Grouper » pouvait créer de l’argent.
+- Bouton « Scinder » grisé quand la scission est impossible (5 centimes).
+- Annuler le dernier groupement ou la dernière scission : Ctrl+Z / ⌘+Z, ou « Annuler » dans le menu du clic droit.
+- Touche Retour arrière : supprime la sélection.
+- Correction de l’original : les touches 1, 2 et 5 mettent bien le compteur à jour.
+- Pièces de la banque légèrement descendues (l’œil ne chevauche plus la pièce de 5 centimes).
+
+### Safari et iPad
+- Plus de surbrillance de sélection parasite dans Safari.
+- Clic droit et Ctrl+clic : la pièce cliquée n’est plus désélectionnée.
+- Capture d’écran (appareil photo) redessinée sans la bibliothèque dom-to-image : elle fonctionne dans Safari, y compris en local, et se télécharge sur iPad/iPhone.
+
+### Autres
+- Suppression du suivi statistique Matomo.
+- Test automatique des groupements et scissions : `outils/test_groupements.mjs`.

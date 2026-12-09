@@ -6,9 +6,16 @@ Adaptation au **franc suisse** de JouBank (suite Éducajou, Arnaud Champollion, 
 
 📦 **Téléchargements (en ligne et local)** : dossier [`telechargements/`](telechargements/LISEZ-MOI.md).
 
-## Ce qui change par rapport à la version en euros
+## Modifications par rapport à JouBank d’origine
 
-- **Nouveau : mode Défis** pour travailler en autonomie (voir plus bas).
+JouBank Suisse est une **version modifiée** de JouBank (Arnaud Champollion, suite Éducajou), distribuée comme l’original sous licence GNU GPL v3. Modifications réalisées en décembre 2026 par Jean-François Blondelle. Le détail daté se trouve dans le [journal des modifications (CHANGELOG.md)](CHANGELOG.md).
+
+Principales modifications :
+
+- **Mode Défis** pour travailler en autonomie : « Réaliser une somme » et « Échanger », 6 niveaux, correction par l’ordinateur (voir plus bas).
+- **Grouper / scinder** : calcul avec le moins de pièces et billets possible, correction de deux défauts de l’original, annulation (Ctrl+Z) et touche Retour arrière pour supprimer.
+- **Interroger** : possibilité d’abandonner une interrogation (❌).
+- **Safari et iPad** : sélection, clic droit et capture d’écran corrigés ; rechargement fiable après une mise à jour.
 - **Pièces** : 5, 10, 20, 50 centimes (« ½ FR. »), 1, 2 et 5 francs (5 francs est une pièce).
 - **Billets** : 10, 20, 50, 100, 200 et 1000 francs, tous de même hauteur et de largeur croissante, comme les vrais.
 - **Arrondi à 5 centimes** dans le mode interrogation, avec un message explicatif pour l'élève.
