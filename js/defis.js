@@ -58,8 +58,7 @@ function afficheNiveaux() {
     niveauxDefis.forEach((niveau, index) => {
         const bouton = document.createElement('button');
         bouton.className = 'boutonNiveau';
-        bouton.innerHTML = `<span class="emojiNiveau">${niveau.emoji}</span>
-            <span class="texteNiveau"><strong>Niveau ${index + 1} : ${niveau.titre}</strong><br>${niveau.texte}</span>
+        bouton.innerHTML = `<span class="texteNiveau"><strong>Niveau ${index + 1} : ${niveau.titre}</strong><br>${niveau.texte}</span>
             <span class="etoilesNiveau">${texteEtoiles(litMeilleur(index, optimal))}</span>`;
         bouton.onclick = () => demarreDefis(index);
         dom.listeNiveaux.appendChild(bouton);
