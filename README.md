@@ -6,6 +6,8 @@ Adaptation au **franc suisse** de JouBank (suite Éducajou, Arnaud Champollion, 
 
 🧪 **Version de test avec le mode « Défis »** : https://jyeff.github.io/joubank-suisse/defis/ (code dans la branche `defis`, copie publiée dans le dossier `defis/`).
 
+📦 **Téléchargements (stable et test, en ligne et local)** : dossier [`telechargements/`](telechargements/LISEZ-MOI.md).
+
 ## Ce qui change par rapport à la version en euros
 
 - **Pièces** : 5, 10, 20, 50 centimes (« ½ FR. »), 1, 2 et 5 francs (5 francs est une pièce).
