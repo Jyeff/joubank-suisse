@@ -103,6 +103,7 @@ Le bouton **🎯 Défis** permet à l’élève de travailler seul :
 
 - 6 niveaux : jusqu’à 10 francs, jusqu’à 50 francs, jusqu’à 100 francs (francs entiers), les centimes (5 centimes à 1 franc), francs et centimes (jusqu’à 20 francs), grandes sommes (jusqu’à 1000 francs) ;
 - les sommes sont écrites en mots, sans nombre à virgule (« 1 franc et 20 centimes ») ;
+- deux activités : **Réaliser une somme** (la somme est écrite) et **Échanger** (un modèle avec beaucoup de pièces et billets est affiché à gauche du plateau ; l’élève refait la même somme à droite avec moins de pièces et de billets) ;
 - séries de 5 sommes tirées au hasard, corrigées par l’ordinateur après un clic sur ✅ (« pas assez » / « trop », puis le montant posé au 2e essai, une solution après 3 essais) ;
 - option « avec le moins de pièces et billets possible » ;
 - étoiles (3 = 5 réussis du premier coup, 2 = 4, 1 = 2 ou 3), meilleur résultat mémorisé par niveau sur l’appareil ;
