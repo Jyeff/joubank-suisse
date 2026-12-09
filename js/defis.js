@@ -4,11 +4,12 @@
 // =====================================================================
 
 const niveauxDefis = [
-    { emoji: '🐣', titre: 'Les centimes',       texte: 'de 5 à 95 centimes',                      min: 5,    max: 95,     pas: 5 },
-    { emoji: '🪙', titre: 'Les francs',         texte: 'de 1 à 20 francs, sans centimes',         min: 100,  max: 2000,   pas: 100 },
-    { emoji: '🔀', titre: 'Francs et centimes', texte: 'de 1 à 20 francs, avec des centimes',     min: 105,  max: 1995,   pas: 5, centimes: true },
-    { emoji: '💵', titre: 'Avec des billets',   texte: 'de 20 à 200 francs',                      min: 2000, max: 20000,  pas: 100 },
-    { emoji: '🏆', titre: 'Expert',             texte: 'de 50 à 1000 francs, avec des centimes',  min: 5000, max: 100000, pas: 5, centimes: true },
+    { titre: 'Jusqu’à 10 francs',   texte: 'des francs entiers, avec les pièces (par ex. 7 francs)',                min: 100,   max: 900,    pas: 100 },
+    { titre: 'Jusqu’à 50 francs',   texte: 'des francs entiers, avec des billets de 10 et 20 (par ex. 36 francs)',  min: 1100,  max: 5000,   pas: 100 },
+    { titre: 'Jusqu’à 100 francs',  texte: 'des francs entiers, avec tous les billets jusqu’à 100 (par ex. 84 francs)', min: 5100, max: 10000, pas: 100 },
+    { titre: 'Les centimes',        texte: 'de 5 centimes à 1 franc (par ex. 65 centimes)',                         min: 5,     max: 100,    pas: 5 },
+    { titre: 'Francs et centimes',  texte: 'jusqu’à 20 francs (par ex. 12 francs et 35 centimes)',                  min: 105,   max: 1995,   pas: 5, centimes: true },
+    { titre: 'Grandes sommes',      texte: 'jusqu’à 1000 francs, avec ou sans centimes (par ex. 457 francs et 50 centimes)', min: 10000, max: 100000, pas: 5 },
 ];
 
 const nbDefisParSerie = 5;
@@ -134,8 +135,8 @@ function flashCompteur(classe) {
 function valideDefi() {
 
     const suite = defi.numero < nbDefisParSerie
-        ? { texte: 'Défi suivant ➡️', action: defiSuivant }
-        : { texte: 'Voir mon résultat 🏁', action: finSerie };
+        ? { texte: 'Défi suivant', action: defiSuivant }
+        : { texte: 'Voir mon résultat', action: finSerie };
 
     if (defi.resolu) {
         afficheMessage('Ce défi est terminé.', [suite]);
@@ -152,7 +153,7 @@ function valideDefi() {
         defi.resolu = true;
         if (defi.essais === 1) { defi.reussis += 1; }
         flashCompteur('juste');
-        const bravo = defi.essais === 1 ? 'Bravo, du premier coup ! 🎉' : 'Bravo, tu as réussi ! 👍';
+        const bravo = defi.essais === 1 ? 'Bravo, du premier coup !' : 'Bravo, tu as réussi !';
         afficheMessage(bravo, [suite]);
         return;
     }
@@ -160,9 +161,9 @@ function valideDefi() {
     flashCompteur('faux');
     let message;
     if (juste) {
-        message = 'La somme est juste 👍 mais tu peux utiliser <strong>moins de pièces et billets</strong>.';
+        message = 'La somme est juste, mais tu peux utiliser <strong>moins de pièces et billets</strong>.';
         if (defi.essais >= 2) {
-            message += `<br><br>💡 C’est possible avec seulement <strong>${defi.solution.length}</strong> pièce(s) et billet(s). Essaie de faire des échanges.`;
+            message += `<br><br>C’est possible avec seulement <strong>${defi.solution.length}</strong> pièce(s) et billet(s). Essaie de faire des échanges.`;
         }
     } else {
         message = reponse < defi.cible
@@ -170,8 +171,8 @@ function valideDefi() {
             : 'Pas encore : il y a <strong>trop</strong> d’argent.';
         if (defi.essais >= 2) {
             message += reponse === 0
-                ? `<br><br>💡 Le plateau est vide. Il faut ${sommeEnMots(defi.cible)}.`
-                : `<br><br>💡 Tu as mis ${sommeEnMots(reponse)}. Il faut ${sommeEnMots(defi.cible)}.`;
+                ? `<br><br>Le plateau est vide. Il faut ${sommeEnMots(defi.cible)}.`
+                : `<br><br>Tu as mis ${sommeEnMots(reponse)}. Il faut ${sommeEnMots(defi.cible)}.`;
         }
     }
 
@@ -200,8 +201,8 @@ function montreSolution() {
     raz();
     defi.solution.forEach(m => creeMonnaieAuto(m.valeur));
     const suite = defi.numero < nbDefisParSerie
-        ? { texte: 'Défi suivant ➡️', action: defiSuivant }
-        : { texte: 'Voir mon résultat 🏁', action: finSerie };
+        ? { texte: 'Défi suivant', action: defiSuivant }
+        : { texte: 'Voir mon résultat', action: finSerie };
     afficheMessage(`Voici une solution pour ${sommeEnMots(defi.cible)} :<br><br>${decritSolution(defi.solution)}`, [suite]);
 }
 

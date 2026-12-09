@@ -101,7 +101,8 @@ https://tube-numerique-educatif.apps.education.fr/w/hknYPKfKhHbkJ1U5X89rp1
 
 Le bouton **🎯 Défis** permet à l’élève de travailler seul :
 
-- 5 niveaux : centimes (5 à 95 ct.), francs (1 à 20 fr.), francs et centimes (1 à 20 fr.), avec des billets (20 à 200 fr.), expert (50 à 1000 fr. avec centimes) ;
+- 6 niveaux : jusqu’à 10 francs, jusqu’à 50 francs, jusqu’à 100 francs (francs entiers), les centimes (5 centimes à 1 franc), francs et centimes (jusqu’à 20 francs), grandes sommes (jusqu’à 1000 francs) ;
+- les sommes sont écrites en mots, sans nombre à virgule (« 1 franc et 20 centimes ») ;
 - séries de 5 sommes tirées au hasard, corrigées par l’ordinateur après un clic sur ✅ (« pas assez » / « trop », puis le montant posé au 2e essai, une solution après 3 essais) ;
 - option « avec le moins de pièces et billets possible » ;
 - étoiles (3 = 5 réussis du premier coup, 2 = 4, 1 = 2 ou 3), meilleur résultat mémorisé par niveau sur l’appareil ;
