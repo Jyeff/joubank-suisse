@@ -1367,6 +1367,13 @@ function interroge() {
         sommeCentimes += parseInt(partieDecimale);
     }
 
+    // JouBank Suisse : somme plafonnée (au-delà, cela n'a plus de sens en classe)
+    if (sommeCentimes > 10000000) {
+        dom.inputInterroger.value = '';
+        afficheMessage('Choisis une somme jusqu’à 100 000 francs.');
+        return;
+    }
+
     if (isNaN(sommeCentimes) || sommeCentimes <= 0){
         dom.inputInterroger.value='';
         // Champ vidé : on renonce à l'interrogation en cours
