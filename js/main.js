@@ -318,7 +318,9 @@ function ajustePosition(objet,transition) {
             bordure = 0;
         }
 
-        let debordGauche = rectObjet.left < rectParent.left + bordure;
+        // JouBank Suisse : en défi « échange », la partie gauche est réservée au modèle
+        const marge = objet.parentNode === dom.divZoneMonnaie ? margeGaucheZone() : 0;
+        let debordGauche = rectObjet.left < rectParent.left + bordure + marge;
         let debordDroite = rectObjet.right > rectParent.right - bordure;
         let debordHaut = rectObjet.top < rectParent.top + bordure;
         let debordBas = rectObjet.bottom > rectParent.bottom - bordure;
@@ -334,7 +336,7 @@ function ajustePosition(objet,transition) {
             }
 
             if (debordGauche){
-                objet.style.left = 5 + 'px';
+                objet.style.left = marge + 5 + 'px';
             } else if (debordDroite) {
                 objet.style.left = rectParent.width - rectObjet.width - 5 - 2*bordure + 'px';
             }
@@ -1097,6 +1099,7 @@ function getPositionRangee(valeur,largeurObjet,hauteurObjet) {
     } else {
 
         nombreX = nombreY = 10;
+        nombreX += margeGaucheZone();
     }
 
     return { posX: nombreX, posY: nombreY };
@@ -1298,9 +1301,15 @@ async function creerImage() {
 
 
 
+function margeGaucheZone() {
+    return document.body.classList.contains('modeEchange') && dom.divModeleDefi ? dom.divModeleDefi.offsetWidth + 10 : 0;
+}
+
 function raz() {
 
     dom.divZoneMonnaie.innerHTML='';
+    // Le modèle du défi « échange » reste affiché
+    if (document.body.classList.contains('modeEchange')) { dom.divZoneMonnaie.appendChild(dom.divModeleDefi); }
     historique = [];
     majBoutonAnnuler();
     majCompteur();
@@ -1327,6 +1336,8 @@ function arrondiCinqCentimes(sommeCentimes) {
 }
 
 function interroge() {
+
+    if (defi.actif) { arreteDefis(); }
 
     // Accepte « 12,35 », « 12.35 », « 12 fr. 35 », « 1'000 » ou « 1 000 »
     let saisie = dom.inputInterroger.value.trim().toLowerCase()
@@ -1386,19 +1397,14 @@ function interroge() {
     let message = `Tu dois réaliser <strong>${sommeString}</strong> ${sommeOptimale}et cliquer sur\u00A0✅\u202F.${remarqueArrondi}`;
     afficheMessage(message);
 
-    sommeAvecLeMoinsDelements = [];
-
-    while (sommeCentimes>0) {
-
-        let plusGrandeMonnaie = [...monnaies].reverse().find(monnaie => monnaie.valeur <= sommeCentimes);
-        sommeAvecLeMoinsDelements.push(plusGrandeMonnaie.valeur);
-        sommeCentimes -= plusGrandeMonnaie.valeur;
-
-    }
+    // Nombre minimal de pièces et billets, avec les valeurs affichées
+    sommeAvecLeMoinsDelements = (meilleureDecomposition(sommeCentimes, monnaiesAffichees()) || []).map(m => m.valeur);
 
 }
 
 function valide() {
+
+    if (defi.actif) { valideDefi(); return; }
 
     const reponse = getSomme(dom.divZoneMonnaie);
 
@@ -1447,6 +1453,12 @@ function valide() {
 
 // JouBank Suisse : abandonner complètement une interrogation
 function abandonneInterrogation() {
+    if (defi.actif) {
+        arreteDefis();
+        raz();
+        afficheMessage("Défis arrêtés. Tu peux en recommencer avec le bouton Défis.");
+        return;
+    }
     if (!sommeInterrogee) { return; }
     sommeInterrogee = null;
     sommeAvecLeMoinsDelements = [];
@@ -1460,8 +1472,17 @@ function fermeMessage() {
     dom.divMessage.classList.add('hide');
 }
 
-function afficheMessage(message) {
-    dom.contenuMessage.innerHTML = message;    
+// boutons (facultatif) : [{ texte, action }] ; par défaut un seul bouton OK
+function afficheMessage(message, boutons) {
+    dom.contenuMessage.innerHTML = message;
+    dom.boutonsMessage.innerHTML = '';
+    (boutons || [{ texte: 'OK' }]).forEach(b => {
+        const bouton = document.createElement('button');
+        bouton.className = 'boutonOK controle';
+        bouton.textContent = b.texte;
+        bouton.onclick = () => { fermeMessage(); if (b.action) { b.action(); } };
+        dom.boutonsMessage.appendChild(bouton);
+    });
     dom.divMessage.classList.remove('hide');
 }
 

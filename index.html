@@ -5,7 +5,7 @@
     <meta name="description" content="Application libre et gratuite très simple pour manipuler des pièces et des billets en francs suisses (CHF)" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <title data-i18n="page.title">JouBank Suisse – francs et centimes</title>
-    <link rel="stylesheet" href="style.css?version=20261209a">
+    <link rel="stylesheet" href="style.css?version=20261209i">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="icon" href="images/favicon.png" type="image/png">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -27,9 +27,11 @@
             <button id="boutonGrouper" class="hidePrint" data-i18n="button.group" title="Grouper (touche G)" onclick="grouper()"></button>
             <button id="boutonRaz" class="hidePrint" data-i18n="button.clear" title="Tout supprimer (touche espace)" onclick="raz()"></button>
             <button id="boutonZone" class="hidePrint" data-i18n="button.zone" title="Créer une zone (touche Z)" onclick="toggleModeZoneTexte()"></button>
+            <button id="boutonDefis" class="hidePrint" title="Défis : des sommes à réaliser, corrigées par l’ordinateur" onclick="ouvreDefis()"><img src="images/defis.svg" alt="" class="iconeDefis"><span class="texteBoutonDefis">Défis</span></button>
             <button id="boutonPanneau" class="hidePrint" data-i18n="button.options" title="Options (touche O)" onclick="togglePanneau()"></button>
 
             <span id="spanCompteur" class="masque" data-i18n="counter.toggle" title="Masquer/Voir le compteur (touche V)" onclick="this.classList.toggle('masque')">
+                <span id="spanDefi"></span>
                 <span id="spanEuros">0</span>
                 <span id="spanVirgule" class="hide">,</span>
                 <span id="spanCentimes" class="hide">00</span>
@@ -39,6 +41,7 @@
             </span>
         </div>
         <div id="divZoneMonnaie"></div>
+        <div id="divModeleDefi"></div>
     </div>
 
     <div id="divZoneGlobale">
@@ -91,6 +94,24 @@
 </div>
 
 <div id="darkbox" class="hide"></div>
+
+<div id="divDefis" class="lightbox hide">
+    <button class="bouton-fermer" onclick="ferme(dom.divDefis)"></button>
+    <h1><img src="images/defis.svg" alt="" class="iconeDefisTitre"> Défis</h1>
+    <div class="contenu-lightbox">
+        <div id="choixTypeDefi">
+            <button id="boutonTypeSomme" class="boutonTypeDefi choisi" onclick="choisitTypeDefi('somme')"><strong>Réaliser une somme</strong><br>Une somme est écrite, tu la poses avec les pièces et les billets.</button>
+            <button id="boutonTypeEchange" class="boutonTypeDefi" onclick="choisitTypeDefi('echange')"><strong>Échanger</strong><br>Refais la somme du modèle avec moins de pièces et de billets.</button>
+        </div>
+        <p>Choisis un niveau. Tu auras <strong>5 défis</strong>. Clique sur ✅ pour que l’ordinateur vérifie ta réponse.</p>
+        <label id="optionDefiOptimal" class="optionDefi" for="checkBoxDefiOptimal">
+            <input type="checkbox" id="checkBoxDefiOptimal" onchange="afficheNiveaux()">
+            <span><strong>Avec le moins de pièces et de billets possible</strong><br><span class="sousTexteOption">Plus difficile : il faut aussi faire les bons échanges. Coche avant de choisir le niveau.</span></span>
+        </label>
+        <div id="listeNiveaux"></div>
+        <p class="noteDefi">⭐⭐⭐ : 5 défis réussis du premier coup · ⭐⭐ : 4 · ⭐ : 2 ou 3. Le ❌ à côté du compteur arrête les défis.</p>
+    </div>
+</div>
 
 <div id="divAPropos" class="lightbox hide">
     <button class="bouton-fermer" onclick="ferme(dom.divAPropos)"></button>
@@ -185,6 +206,16 @@
 
 
 
+    <h2>🏅 Défis (travail en autonomie)</h2>
+    <ul>
+    <li>Le bouton <strong>Défis</strong> (médaille) propose 6 niveaux : jusqu’à 10 francs, jusqu’à 50 francs, jusqu’à 100 francs, les centimes, francs et centimes, grandes sommes. Les sommes sont écrites en mots, sans nombre à virgule.</li>
+    <li>Chaque série compte 5 sommes tirées au hasard. L’élève les réalise puis clique sur ✅ : l’ordinateur corrige (« pas assez », « trop », puis le montant posé dès le 2e essai, et une solution après 3 essais).</li>
+    <li>Deux activités : <strong>Réaliser une somme</strong> (la somme est écrite) et <strong>Échanger</strong> (un modèle avec beaucoup de pièces et billets est affiché à gauche ; il faut refaire la même somme à droite avec moins de pièces et de billets).</li>
+    <li>Option « avec le moins de pièces et de billets possible » pour un défi plus difficile (activité « Réaliser une somme »).</li>
+    <li>Étoiles : 3 pour 5 défis réussis du premier coup, 2 pour 4, 1 pour 2 ou 3. Le meilleur résultat de chaque niveau est mémorisé sur l’appareil.</li>
+    <li>Les défis n’utilisent que les pièces et billets cochés dans « Monnaies disponibles ».</li>
+    </ul>
+
     <h2>Crédits des images</h2>
     <ul>
     <li>Pièces : d’après la photo « <a href="https://commons.wikimedia.org/wiki/File:CHF_coins.jpg">CHF coins.jpg</a> » de MadGeographer sur Wikimedia Commons, dans le domaine public (montage des fichiers Fünfrappen.jpg, Zehnrappen.jpg, Zwanzigrappen.jpg, Fünfzigrappen.jpg, Einfranken.jpg, Zweifranken.jpg et Fünffranken.jpg).</li>
@@ -205,12 +236,13 @@
     </div>
 </div>
 
-    <script src="js/fonctions.js?version=20261209a"></script>
-    <script src="js/reglages.js?version=20261209a"></script>
-    <script src="js/monnaie-images.js?version=20261209a"></script>
-    <script src="js/monnaie.js?version=20261209a"></script>
-    <script src="js/souris.js?version=20261209a"></script>
-    <script src="js/clavier.js?version=20261209a"></script>
-    <script src="js/main.js?version=20261209a"></script>
+    <script src="js/fonctions.js?version=20261209i"></script>
+    <script src="js/reglages.js?version=20261209i"></script>
+    <script src="js/monnaie-images.js?version=20261209i"></script>
+    <script src="js/monnaie.js?version=20261209i"></script>
+    <script src="js/souris.js?version=20261209i"></script>
+    <script src="js/clavier.js?version=20261209i"></script>
+    <script src="js/main.js?version=20261209i"></script>
+    <script src="js/defis.js?version=20261209i"></script>
 </body>
 </html>

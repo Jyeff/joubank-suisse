@@ -890,3 +890,223 @@ body.modeZoneTexte .rectangleSelection {
     filter: none;
     color: inherit;
 }
+
+/* ---------- JouBank Suisse : mode Défis ---------- */
+#boutonDefis {
+    position: absolute;
+    right: 170px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 3px solid #ffffff;
+    background-color: #ffd54a;
+    color: #000000;
+    cursor: pointer;
+}
+#boutonDefis {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.iconeDefis {
+    height: 34px;
+    width: 34px;
+}
+.iconeDefisTitre {
+    height: 1em;
+    vertical-align: -0.12em;
+}
+/* En défi : la somme est écrite en mots (pas de nombre à virgule) */
+.modeDefi #spanCompteur #spanEuros,
+.modeDefi #spanCompteur #spanVirgule,
+.modeDefi #spanCompteur #spanCentimes,
+.modeDefi #spanCompteur #spanSymbole {
+    display: none;
+}
+#spanCompteur #spanDefi {
+    display: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    margin-right: 0.4em;
+    white-space: nowrap;
+}
+.modeDefi #spanCompteur #spanDefi {
+    display: inline-block;
+}
+.modeDefi #boutonDefis {
+    display: none;
+}
+#divDefis {
+    width: 560px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+#divDefis h1 {
+    margin: 0 0 0.3em 0;
+}
+#listeNiveaux {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 10px 0;
+}
+.boutonNiveau {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid #1c6ea4;
+    background-color: #eef5fb;
+    font-size: 18px;
+    text-align: left;
+    cursor: pointer;
+    color: #000000;
+}
+.boutonNiveau:hover {
+    background-color: #d6e9f8;
+}
+.emojiNiveau {
+    font-size: 32px;
+}
+.texteNiveau {
+    flex: 1;
+}
+.etoilesNiveau, .etoilesResultat {
+    white-space: nowrap;
+    font-size: 22px;
+}
+.etoilesResultat {
+    font-size: 40px;
+}
+.etoileVide {
+    color: #b0b0b0;
+}
+.optionDefi {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    margin: 8px 0 4px 0;
+    padding: 10px 14px;
+    border: 3px solid #e0a800;
+    border-radius: 12px;
+    background-color: #fff4cc;
+    cursor: pointer;
+}
+.optionDefi:has(input:checked) {
+    background-color: #ffd54a;
+    border-color: #9a6d00;
+}
+.optionDefi input {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    accent-color: #1c6ea4;
+}
+.sousTexteOption {
+    font-size: 15px;
+    color: #333333;
+}
+.noteDefi {
+    font-size: 14px;
+    color: #444444;
+}
+#boutonsMessage {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 0.6em;
+}
+@media screen and (max-width: 1000px) {
+    #boutonDefis .texteBoutonDefis {
+        display: none;
+    }
+    #boutonDefis {
+        padding: 4px 6px;
+    }
+    #spanCompteur #spanDefi {
+        font-size: 17px;
+    }
+}
+@media screen and (max-width: 720px) {
+    #boutonDefis {
+        right: 80px;
+    }
+}
+
+/* ---------- Défis « échange » : modèle à gauche du plateau ---------- */
+/* Caché par défaut : n'apparaît que pendant un défi « Échanger » */
+#divModeleDefi {
+    display: none;
+}
+.modeEchange #divModeleDefi {
+    display: block;
+}
+#divModeleDefi {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 40%;
+    box-sizing: border-box;
+    padding: 10px;
+    background-color: #dfe8e9;
+    border-right: 4px dashed #1c6ea4;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+.titreModele {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: #1c4a6e;
+    margin-bottom: 10px;
+}
+.piecesModele {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+.imageModele {
+    -webkit-user-drag: none;
+    user-select: none;
+}
+.billetModele {
+    border: 1px solid #555555;
+}
+#choixTypeDefi {
+    display: flex;
+    gap: 10px;
+    margin: 6px 0;
+}
+.boutonTypeDefi {
+    flex: 1;
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid #1c6ea4;
+    background-color: #ffffff;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    color: #000000;
+}
+.boutonTypeDefi strong {
+    font-size: 19px;
+}
+.boutonTypeDefi.choisi {
+    background-color: #1c6ea4;
+    color: #ffffff;
+}
+
+#optionDefiOptimal.hide {
+    display: none;
+}
