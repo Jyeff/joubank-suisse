@@ -7,6 +7,11 @@ Adaptation : Jean-François Blondelle – jeanfrancois.blondelle@edu-vd.ch
 
 ---
 
+## 10 décembre 2026
+- « Rendre la monnaie » : « tu ne rends pas assez d’argent » (négation corrigée).
+
+---
+
 ## 9 décembre 2026 (fin de soirée)
 
 ### Défis « Rendre la monnaie » (nouvelle activité)
