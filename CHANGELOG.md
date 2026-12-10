@@ -8,6 +8,7 @@ Adaptation : Jean-François Blondelle – jeanfrancois.blondelle@edu-vd.ch
 ---
 
 ## 10 décembre 2026
+- La croix ❌ arrête un défi sans afficher de message.
 - « Rendre la monnaie » : « tu ne rends pas assez d’argent » (négation corrigée).
 
 ---
