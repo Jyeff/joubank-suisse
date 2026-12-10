@@ -377,9 +377,9 @@ function valideDefi() {
             message += `<br><br>C’est possible avec seulement <strong>${defi.solution.length}</strong> pièce(s) et billet(s). Essaie de faire des échanges.`;
         }
     } else if (defi.type === 'monnaie') {
-        message = 'Pas encore : tu rends ' + (reponse < defi.cible
-            ? '<strong>pas assez</strong> d’argent.'
-            : '<strong>trop</strong> d’argent.');
+        message = 'Pas encore : tu ' + (reponse < defi.cible
+            ? 'ne rends <strong>pas assez</strong> d’argent.'
+            : 'rends <strong>trop</strong> d’argent.');
         if (defi.essais >= 2) {
             // Aide : la méthode du commerçant, on part du prix et on complète
             message += `<br><br>Aide : pars du prix, <strong>${sommeEnMots(defi.prix)}</strong>, et ajoute des pièces et billets jusqu’à arriver à <strong>${sommeEnMots(defi.paiement)}</strong>.`;
