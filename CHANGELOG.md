@@ -8,6 +8,7 @@ Adaptation : Jean-François Blondelle – jeanfrancois.blondelle@edu-vd.ch
 ---
 
 ## 10 décembre 2026
+- Bouton œil de la banque : œil barré pour cacher les pièces et billets, œil ouvert pour les montrer.
 - La croix ❌ arrête un défi sans afficher de message.
 - « Rendre la monnaie » : « tu ne rends pas assez d’argent » (négation corrigée).
 
