@@ -1313,6 +1313,8 @@ function margeGaucheZone() {
 
 // JouBank Suisse : en défi « échange », la copie figée d'une réponse occupe le haut
 function margeHautZone() {
+    // Défi « Réaliser une somme » : la consigne reste affichée en haut du plateau
+    if (document.body.classList.contains('avecConsigne') && dom.divConsigneDefi) { return dom.divConsigneDefi.offsetHeight + 10; }
     return document.body.classList.contains('avecCopie') && dom.divCopieDefi ? dom.divCopieDefi.offsetHeight + 10 : 0;
 }
 
@@ -1322,6 +1324,7 @@ function raz() {
     // Le modèle du défi « échange » reste affiché
     if (document.body.classList.contains('modeEchange')) { dom.divZoneMonnaie.appendChild(dom.divModeleDefi); }
     if (document.body.classList.contains('avecCopie')) { dom.divZoneMonnaie.appendChild(dom.divCopieDefi); }
+    if (document.body.classList.contains('avecConsigne')) { dom.divZoneMonnaie.appendChild(dom.divConsigneDefi); }
     historique = [];
     majBoutonAnnuler();
     majCompteur();

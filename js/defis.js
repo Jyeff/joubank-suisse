@@ -93,6 +93,19 @@ const maxElementsModele = 14;
 // Le modèle et la copie ne sont placés dans le plateau que pendant un défi « échange »
 dom.divModeleDefi.remove();
 dom.divCopieDefi.remove();
+dom.divConsigneDefi.remove();
+
+// Consigne du défi « Réaliser une somme », affichée en permanence en haut du plateau
+function afficheConsigne(html) {
+    dom.divConsigneDefi.innerHTML = html;
+    document.body.classList.add('avecConsigne');
+    if (!dom.divConsigneDefi.isConnected) { dom.divZoneMonnaie.appendChild(dom.divConsigneDefi); }
+}
+
+function retireConsigne() {
+    document.body.classList.remove('avecConsigne');
+    dom.divConsigneDefi.remove();
+}
 
 // ---------- Copie figée d'une réponse (défi « échange ») ----------
 
@@ -307,6 +320,9 @@ function defiSuivant() {
         : defi.type === 'monnaie' ? [defi.paiement] : null;
 
     retireCopie();
+    if (defi.type === 'somme') {
+        afficheConsigne(`Réalise <strong>${sommeEnMots(cible)}</strong>${defi.optimal ? ' avec le moins de pièces et billets possible' : ''}, puis clique sur ✅.`);
+    } else { retireConsigne(); }
     if (defi.type === 'monnaie') { afficheAchat(); }
     else if (defi.modele) { afficheModele(); }
     raz();
@@ -496,6 +512,7 @@ function arreteDefis() {
     document.body.classList.remove('modeDefi', 'modeEchange', 'modeMonnaie');
     dom.divModeleDefi.remove();
     retireCopie();
+    retireConsigne();
     sommeInterrogee = null;
     sommeAvecLeMoinsDelements = [];
     dom.spanCompteur.classList.remove('interroger', 'juste', 'faux');
