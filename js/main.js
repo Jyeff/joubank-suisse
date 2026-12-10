@@ -625,6 +625,10 @@ function togglePanneau() {
 function toggleBanque() {
 
     dom.divBanque.classList.toggle('ferme');
+    // L'icône indique l'action possible : montrer si la banque est cachée, cacher sinon
+    const cachee = dom.divBanque.classList.contains('ferme');
+    dom.boutonVoirBanque.classList.toggle('banqueCachee', cachee);
+    dom.boutonVoirBanque.title = cachee ? 'Montrer les pièces et les billets' : 'Cacher les pièces et les billets';
 
 }
 
