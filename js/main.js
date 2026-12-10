@@ -1471,7 +1471,8 @@ function abandonneInterrogation() {
     if (defi.actif) {
         arreteDefis();
         raz();
-        afficheMessage("Défis arrêtés. Tu peux en recommencer avec le bouton Défis.");
+        // La croix ferme simplement le défi, sans message
+        fermeMessage();
         return;
     }
     if (!sommeInterrogee) { return; }
