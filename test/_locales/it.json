@@ -1,0 +1,46 @@
+{
+  "page.title": "Éducajou - JouBank",
+
+  "app.title": "<img src=\"images/drapeau.svg\" alt=\"\" class=\"drapeauTitre\">JouBank",
+
+  "button.toggleBank.title": "Visualizza o nascondi la banca",
+
+  "button.group": "Raggruppa",
+  "button.group.title": "Raggruppa (tasto G)",
+
+  "button.clear": "Cancella tutto",
+  "button.clear.title": "Cancella tutto (tasto spazio)",
+
+  "button.zone": "Crea una zona",
+  "button.zone.title": "Crea una zona (tasto Z)",
+
+  "button.options": "Opzioni",
+  "button.options.title": "Opzioni (tasto O)",
+
+  "counter.toggle": "Nascondi/Visualizza il conto",
+  "counter.toggle.title": "Nascondi/Visualizza il conto (tasto V)",
+
+  "button.validate": "Conferma",
+  "button.validate.title": "Conferma la risposta",
+
+  "button.photo.title": "Scarica un'immagine",
+
+  "button.ungroup": "Separa",
+
+  "button.delete": "Cancella",
+
+  "button.ok": "OK",
+
+  "button.about": "Informazioni riguardo JouBank",
+  "button.close": "Chiudi",
+
+  "panel.zoom": "Zoom",
+  "panel.question": "Interroga",
+  "panel.currencies": "Monete disponibili",
+
+  "label.optimal": "Con meno monete/banconote possibili",
+
+  "about.title": "Informazioni",
+
+  "about.content": "<p>JouBank è un'applicazione per gestire il denaro ed effettuare cambi.</p>\n<h2>Utilizzo</h2>\n<h3>🎞️ Tutorial video in 3 minuti (in francese)</h3>\n<p><a href=\"https://tube-numerique-educatif.apps.education.fr/w/hknYPKfKhHbkJ1U5X89rp1\"><img src=\"images/vignette-video.jpg\"></a></p>\n<h3>📗 Manuale</h3>\n<h4>➕ Aggiungere soldi</h4>\n<ul>\n<li>Clicca sulle monete/banconote della banca o trascinale.</li>\n<li><strong>Scorciatoie:</strong><ul><li><code>1</code> → 1 franco</li><li><code>2</code> → 2 franchi</li><li><code>5</code> → 5 franchi</li></ul></li>\n</ul>\n<h4>✋ Spostare fuori dalla lavagna</li><li>Selezionare e cliccare sul tasto <code>CANC</code></li><li>Click destro, poi elimina</li></ul></li>\n<li>Il bottone <strong>cestino</strong> (o <code>SPAZIO</code>) pulisce tutta la lavagna.</li>\n</ul>\n<h4>👁️ Visualizzazione</h4>\n<ul>\n<li>Nascondere la <strong>banca</strong> se disturba la lettura.</li>\n<li>Nascondi o visualizza il <strong>conteggio</strong>:<ul><li>cliccandoci sopra</li><li>o con il tasto <code>V</code></li></ul></li>\n</ul>\n<h4>🧩 Raggrupamento</h4>\n<ul>\n<li>Seleziona più elementi poi clicca su <strong>Raggruppa</strong> o clicca su <code>G</code>.</li>\n<li>Il click destro permette anche di raggruppare e visualizzare le somme selezionate.</li>\n</ul>\n<h4>🧱 Zone di monete</h4>\n<ul>\n<li>Creare delle zone con un <strong>conteggio dedicato</strong>.</li>\n<li>Ogni zona può ricevere degli elementi ed essere configurata separatamente (copertura del conto e/o dei soldi).</li>\n</ul>\n<h4>📷 Screenshot</h4>\n<ul>\n<li>Il tasto <strong>Macchina fotografica</strong> scarica un'immagine della lavagna, ritagliata automaticamente sulla zona interessata.</li>\n</ul>\n<h4>❓ Modalità interrogazione</h4>\n<ul>\n<li>Inserire una <strong>somma da comporre</strong>: il contatore diventerà beige e viene visualizzata una consegna.</li>\n<li>Opzioni: imporre una <strong>soluzione ottimale</strong> (meno monete/banconote).</li>\n<li>Cliccare su <strong>Conferma</strong> una volta che la somma è raggiunta.</li>\n</ul>\n<h2>Licenza</h2>\n<ul>JouBank è un'applicazione rilasciata con licenza libera GNU GPL, della <a class=\"cartasto\" style=\"background-image: url(images/educajou.png);\" href=\"https://educajou.forge.apps.education.fr/\">suite Éducajou, scritta da Arnaud Champollion</a></ul>\n<ul>Utilizza la biblioteca Dom-to-Image rilasciata con licenza MIT, di Marc Brooks, Anatolii Saienko e Paul Bakaus.</ul>\n<h2>Per approfondire e  accedere ai sorgenti</h2>\n<ul>Vedi <a class=\"cartasto\" style=\"background-image: url(images/forge.png);\" href=\"https://forge.apps.education.fr/educajou/joubank\">la pagina del progetto</a> sulla Forge des Communs Numériques Éducatifs.</ul>\n<h2>Segnalare un bug o inviare un suggerimento</h2>\n<ul>Per contribuire, si può inviare <a href=\"https://forge.apps.education.fr/educajou/joubank/-/issues\">un ticket</a>.</ul>"
+}

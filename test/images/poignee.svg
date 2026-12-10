@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+
+<svg
+   width="535"
+   height="535"
+   viewBox="0 0 10.7 10.7"
+   version="1.1"
+   id="svg10"
+   sodipodi:docname="poignee.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs14" />
+  <sodipodi:namedview
+     id="namedview12"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="0.834386"
+     inkscape:cx="-53.33263"
+     inkscape:cy="254.67829"
+     inkscape:window-width="1920"
+     inkscape:window-height="1011"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg10" />
+  <path
+     fill="#444444"
+     d="M 10.7,1.4 1.4,10.7 H 0 L 10.7,0 Z"
+     id="path2"
+     style="fill:#cccccc" />
+  <path
+     fill="#444444"
+     d="M 10.7,4.4 4.4,10.7 H 3 L 10.7,3 Z"
+     id="path4"
+     style="fill:#cccccc" />
+  <path
+     fill="#444444"
+     d="M 10.7,7.4 C 10.218582,9.1257277 8.8744648,9.9787904 7.4,10.7 H 6 L 10.7,6 Z"
+     id="path6"
+     style="fill:#cccccc"
+     sodipodi:nodetypes="ccccc" />
+</svg>
