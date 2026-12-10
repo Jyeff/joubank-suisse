@@ -480,7 +480,8 @@ function finSerie() {
     if (niveau < niveauxDuType(defi.type).length - 1) {
         boutons.push({ texte: 'Niveau suivant', action: () => { if (optimal) { dom.checkBoxDefiOptimal.checked = true; } demarreDefis(niveau + 1); } });
     }
-    boutons.push({ texte: 'Autre niveau', action: ouvreDefis });
+    // « Autre niveau » seulement au dernier niveau (il n'y a pas de niveau suivant)
+    else { boutons.push({ texte: 'Autre niveau', action: ouvreDefis }); }
     afficheMessage(message, boutons);
 }
 
