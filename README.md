@@ -12,7 +12,7 @@ JouBank Suisse est une **version modifiée** de JouBank (Arnaud Champollion, sui
 
 Principales modifications :
 
-- **Mode Défis** pour travailler en autonomie : « Réaliser une somme », « Échanger » et « Rendre la monnaie », 6 niveaux, correction par l’ordinateur (voir plus bas).
+- **Mode Défis** pour travailler en autonomie : « Réaliser une somme », « Échanger » et « Rendre la monnaie », 7 niveaux, correction par l’ordinateur (voir plus bas).
 - **Grouper / scinder** : calcul avec le moins de pièces et billets possible, correction de deux défauts de l’original, annulation (Ctrl+Z) et touche Retour arrière pour supprimer.
 - **Interroger** : possibilité d’abandonner une interrogation (❌).
 - **Safari et iPad** : sélection, clic droit et capture d’écran corrigés ; rechargement fiable après une mise à jour.
@@ -110,7 +110,7 @@ https://tube-numerique-educatif.apps.education.fr/w/hknYPKfKhHbkJ1U5X89rp1
 
 Le bouton **Défis** (coupe) permet à l’élève de travailler seul :
 
-- 6 niveaux : jusqu’à 10 francs, jusqu’à 50 francs, jusqu’à 100 francs (francs entiers), les centimes (5 centimes à 1 franc), francs et centimes (jusqu’à 20 francs), grandes sommes (jusqu’à 1000 francs, et jusqu’à 3000 francs dans « Échanger » pour utiliser le billet de 1000) ;
+- 7 niveaux : jusqu’à 10 francs, jusqu’à 20 francs (passage de la dizaine), jusqu’à 50 francs, jusqu’à 100 francs (francs entiers), les centimes (5 centimes à 1 franc), francs et centimes (jusqu’à 20 francs), grandes sommes (jusqu’à 1000 francs, et jusqu’à 3000 francs dans « Échanger » pour utiliser le billet de 1000) ;
 - les sommes sont écrites en mots, sans nombre à virgule (« 1 franc et 20 centimes ») ;
 - trois activités : **Réaliser une somme** (la somme est écrite) et **Échanger** (un modèle avec beaucoup de pièces et billets est affiché à gauche du plateau ; l’élève refait la même somme à droite avec moins de pièces et de billets ; 1re erreur : la réponse est copiée en haut, l’élève refait la somme en bas ; 2e erreur : plateau vidé pour un dernier essai ; 3e erreur : sa réponse en haut, une solution en bas) et **Rendre la monnaie** (un prix et le billet ou la pièce donné par le client sont affichés à gauche ; l’élève pose la monnaie à rendre ; après 2 erreurs, une aide propose de partir du prix et de compléter jusqu’au montant payé ; une solution après 3 essais) ;
 - séries de 5 sommes tirées au hasard, corrigées par l’ordinateur après un clic sur ✅ (« pas assez » / « trop », puis le montant posé au 2e essai, une solution après 3 essais) ;
