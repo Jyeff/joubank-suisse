@@ -51,6 +51,56 @@ function tireAchat(niveau) {
     return null;
 }
 
+// Aide adaptée à la situation : quelles sortes de monnaie, et par quel palier commencer
+function aideMonnaie(reponse) {
+    const valeurs = defi.solution.map(m => m.valeur);
+    const pieces = valeurs.some(v => v < seuilBillet);
+    const billets = valeurs.some(v => v >= seuilBillet);
+    const sortes = pieces && billets ? 'des pièces et des billets' : billets ? 'des billets' : 'des pièces';
+    let aide = `Aide : pars du prix, <strong>${sommeEnMots(defi.prix)}</strong>, et ajoute ${sortes} jusqu’à arriver à <strong>${sommeEnMots(defi.paiement)}</strong>.`;
+    // Premier palier : le prix arrondi à la dizaine de centimes, au franc, à la dizaine de francs…
+    for (const unite of [10, 100, 1000, 10000]) {
+        if (defi.prix % unite === 0) { continue; }
+        const palier = Math.ceil(defi.prix / unite) * unite;
+        if (palier < defi.paiement) { aide += `<br>Commence par arriver à <strong>${sommeEnMots(palier)}</strong>.`; }
+        break;
+    }
+    if (reponse > 0) {
+        const atteint = defi.prix + reponse;
+        aide += atteint < defi.paiement
+            ? `<br>Avec ta réponse, on arrive à ${sommeEnMots(atteint)} : ce n’est pas encore ${sommeEnMots(defi.paiement)}.`
+            : `<br>Avec ta réponse, on arrive à ${sommeEnMots(atteint)} : c’est plus que ${sommeEnMots(defi.paiement)}.`;
+    }
+    return aide;
+}
+
+// Images des pièces et billets, pour illustrer une solution dans un message
+function imageMonnaieMessage(valeur) {
+    const monnaie = monnaies.find(m => m.valeur === valeur);
+    const hauteur = Math.round(50 * monnaie.hauteur * (valeur >= seuilBillet ? 0.7 : 0.9));
+    const classe = valeur >= seuilBillet ? 'imageCalcul billetModele' : 'imageCalcul';
+    return `<img src="${cheminMonnaie(monnaie)}" alt="${sommeEnMots(valeur)}" class="${classe}" style="height:${hauteur}px">`;
+}
+
+// « Rendre la monnaie » : on part du prix et on ajoute chaque pièce jusqu'au paiement
+function calculIllustre() {
+    const valeurs = defi.solution.map(m => m.valeur).sort((a, b) => a - b);
+    // On part du prix, puis une ligne par pièce : « + [pièce] → 19 francs »
+    let total = defi.prix;
+    let html = `<div class="departCalcul">On part du prix : <strong>${sommeEnMots(total)}</strong></div><div class="calculEtapes">`;
+    // Les pièces ou billets identiques sont regroupés sur une même ligne
+    const groupes = [];
+    valeurs.forEach(v => {
+        const dernier = groupes[groupes.length - 1];
+        if (dernier && dernier[0] === v) { dernier.push(v); } else { groupes.push([v]); }
+    });
+    groupes.forEach(groupe => {
+        groupe.forEach(v => { total += v; });
+        html += `<span class="signeCalcul">+</span><span class="groupeCalcul">${groupe.length > 1 ? `<span class="nombreCalcul">${groupe.length} ×</span>` : ''}${imageMonnaieMessage(groupe[0])}</span><span class="signeCalcul">→</span><span class="etapeCalcul">${sommeEnMots(total)}</span>`;
+    });
+    return html + '</div>';
+}
+
 function nomPaiement(valeur) {
     const sorte = valeur >= seuilBillet ? 'un billet' : 'une pièce';
     return `${sorte} de ${sommeEnMots(valeur)}`;
@@ -386,7 +436,7 @@ function valideDefi() {
         if (defi.essais === 1) { defi.reussis += 1; }
         flashCompteur('juste');
         const bravo = defi.essais === 1 ? 'Bravo, du premier coup !' : 'Bravo, tu as réussi !';
-        afficheMessage(bravo, [suite]);
+        afficheMessage(visageBravo + bravo, [suite]);
         return;
     }
 
@@ -401,19 +451,18 @@ function valideDefi() {
             message += `<br><br>C’est possible avec seulement <strong>${defi.solution.length}</strong> pièce(s) et billet(s). Essaie de faire des échanges.`;
         }
     } else if (defi.type === 'monnaie') {
-        message = 'Pas encore : tu ' + (reponse < defi.cible
+        message = 'Tu ' + (reponse < defi.cible
             ? 'ne rends <strong>pas assez</strong> d’argent.'
             : 'rends <strong>trop</strong> d’argent.');
         if (defi.essais >= 2) {
             // Aide : la méthode du commerçant, on part du prix et on complète
-            message += `<br><br>Aide : pars du prix, <strong>${sommeEnMots(defi.prix)}</strong>, et ajoute des pièces et billets jusqu’à arriver à <strong>${sommeEnMots(defi.paiement)}</strong>.`;
-            if (reponse > 0) { message += `<br>Avec ta réponse, on arrive à ${sommeEnMots(defi.prix + reponse)}.`; }
+            message += '<br><br>' + aideMonnaie(reponse);
         }
     } else {
-        const debut = echange ? 'Ce n’est pas la même somme que le modèle : ' : 'Pas encore : ';
+        const debut = echange ? 'Ce n’est pas la même somme que le modèle : il' : 'Il';
         message = debut + (reponse < defi.cible
-            ? 'il n’y a <strong>pas assez</strong> d’argent.'
-            : 'il y a <strong>trop</strong> d’argent.');
+            ? ' n’y a <strong>pas assez</strong> d’argent.'
+            : ' y a <strong>trop</strong> d’argent.');
         if (defi.essais >= 2) {
             const vaut = echange ? `Le modèle vaut ${sommeEnMots(defi.cible)}.` : `Il faut ${sommeEnMots(defi.cible)}.`;
             message += reponse === 0
@@ -421,6 +470,10 @@ function valideDefi() {
                 : `<br><br>Tu as mis ${sommeEnMots(reponse)}. ${vaut}`;
         }
     }
+
+    // Un visage remplace « Pas encore » : ce n'est pas la bonne réponse
+    const premiereLigne = message.split('<br>')[0];
+    message = visageErreur + message;
 
     if (echange) {
         const valeurs = [...dom.divZoneMonnaie.querySelectorAll('.conteneurMonnaie')].map(e => e.valeur);
@@ -443,10 +496,11 @@ function valideDefi() {
         return;
     }
 
+    // 3e erreur : la solution est proposée directement
+    if (defi.essais >= 3) { montreSolution(visageErreur + premiereLigne + '<br><br>'); return; }
+
     // Réessayer : on vide le plateau pour repartir de zéro
-    const boutons = [{ texte: 'Réessayer', action: raz, principal: true }];
-    if (defi.essais >= 3) { boutons.push({ texte: 'Voir une solution', action: montreSolution }); }
-    afficheMessage(message, boutons);
+    afficheMessage(message, [{ texte: 'Réessayer', action: raz, principal: true }]);
 }
 
 function decritSolution(solution) {
@@ -463,17 +517,21 @@ function decritSolution(solution) {
     }).join('<br>');
 }
 
-function montreSolution() {
+const visageErreur = '<img src="images/visage-erreur.svg" alt="" class="visageErreur"><br>';
+const visageBravo = '<img src="images/visage-bravo.svg" alt="" class="visageErreur"><br>';
+
+function montreSolution(debut) {
     defi.resolu = true;
     raz();
     defi.solution.forEach(m => creeMonnaieAuto(m.valeur));
     const suite = defi.numero < nbDefisParSerie
         ? { texte: 'Défi suivant', action: defiSuivant, principal: true }
         : { texte: 'Voir mon résultat', action: finSerie, principal: true };
-    const intro = defi.type === 'monnaie'
-        ? `Il fallait rendre ${sommeEnMots(defi.cible)} (de ${sommeEnMots(defi.prix)} à ${sommeEnMots(defi.paiement)}). Par exemple :`
-        : `Voici une solution pour ${sommeEnMots(defi.cible)} :`;
-    afficheMessage(`${intro}<br><br>${decritSolution(defi.solution)}`, [suite]);
+    // La solution est illustrée avec les images des pièces et billets
+    const corps = defi.type === 'monnaie'
+        ? `Il fallait rendre <strong>${sommeEnMots(defi.cible)}</strong>. Par exemple :${calculIllustre()}`
+        : `Voici une solution pour <strong>${sommeEnMots(defi.cible)}</strong> :<div class="calculSolution">${defi.solution.map(m => imageMonnaieMessage(m.valeur)).join('')}</div>`;
+    afficheMessage(`${typeof debut === 'string' ? debut : ''}${corps}`, [suite]);
 }
 
 function montreCorrection(valeurs, debutMessage) {
