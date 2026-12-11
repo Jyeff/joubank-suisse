@@ -62,6 +62,7 @@ body {
     /* même largeur qu'avant : au plus la moitié de l'écran moins le bandeau */
     max-width: min(calc(100% - 250px), calc(50% - 115px));
     max-height: calc(100% - 120px);
+    overflow-y: auto;
     z-index: 1000000;
 }
 
@@ -1263,4 +1264,55 @@ body.modeZoneTexte .rectangleSelection {
     width: 64px;
     height: 64px;
     margin: 0 auto 6px auto;
+}
+
+/* Défis : solution illustrée avec les images des pièces et billets */
+.calculSolution {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 10px;
+    margin: 14px 0 6px 0;
+    font-size: 22px;
+}
+.etapeCalcul {
+    font-weight: bold;
+    white-space: nowrap;
+}
+.signeCalcul {
+    font-size: 26px;
+    color: #1c6ea4;
+    font-weight: bold;
+}
+.imageCalcul {
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+.departCalcul {
+    font-size: 20px;
+    text-align: center;
+    margin-top: 6px;
+}
+.calculEtapes {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: 2px 10px;
+    margin: 8px 0 4px 0;
+    font-size: 20px;
+}
+.calculEtapes > span:nth-child(4n+2) {
+    text-align: center;
+}
+
+#divMessage.messageSolution {
+    font-size: 24px;
+    padding: 0.8em 1em;
+}
+#divMessage.messageSolution .visageErreur {
+    width: 48px;
+    height: 48px;
 }

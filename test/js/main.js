@@ -1498,6 +1498,8 @@ function fermeMessage() {
 // boutons (facultatif) : [{ texte, action }] ; par défaut un seul bouton OK
 function afficheMessage(message, boutons) {
     dom.contenuMessage.innerHTML = message;
+    // Message avec une solution illustrée : texte plus petit pour tout voir sans défiler
+    dom.divMessage.classList.toggle('messageSolution', /calculSolution|calculEtapes/.test(message));
     dom.boutonsMessage.innerHTML = '';
     (boutons || [{ texte: 'OK' }]).forEach(b => {
         const bouton = document.createElement('button');
