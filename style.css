@@ -1406,3 +1406,30 @@ body.modeZoneTexte .rectangleSelection {
     z-index: 2;
     cursor: pointer;
 }
+
+/* Pastille « Aide » dans les messages des Défis */
+.ligneAide {
+    text-align: center;
+    margin: 4px 0 6px 0;
+}
+.pastilleAide {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #2e9e12;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1.15em;
+    padding: 3px 16px 3px 5px;
+    border-radius: 30px;
+}
+.ampouleAide {
+    display: inline-flex;
+    background: #ffffff;
+    border-radius: 50%;
+    padding: 2px;
+}
+.ampouleAide img {
+    width: 30px;
+    height: 30px;
+}
