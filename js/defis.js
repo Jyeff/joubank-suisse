@@ -359,7 +359,13 @@ function majIndiceDefilement() {
 function suitDefilementNiveaux() {
     const contenu = document.querySelector('#divDefis .contenu-lightbox');
     if (contenu) { contenu.addEventListener('scroll', majIndiceDefilement); }
-    window.addEventListener('resize', () => { positionneFenetreDefis(); majIndiceDefilement(); });
+    // Sur iPad, après une rotation, la page met un moment à prendre sa nouvelle taille :
+    // on recalcule tout de suite, puis encore un peu plus tard.
+    const recalculeFenetre = () => { positionneFenetreDefis(); majIndiceDefilement(); };
+    const recalculeApresRotation = () => { recalculeFenetre(); [150, 400, 800].forEach(d => setTimeout(recalculeFenetre, d)); };
+    window.addEventListener('resize', recalculeApresRotation);
+    window.addEventListener('orientationchange', recalculeApresRotation);
+    if (window.visualViewport) { window.visualViewport.addEventListener('resize', recalculeApresRotation); }
 }
 if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', suitDefilementNiveaux); }
 else { suitDefilementNiveaux(); }
