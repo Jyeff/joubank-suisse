@@ -103,11 +103,36 @@ function aideMonnaie(reponse) {
 }
 
 // Images des pièces et billets, pour illustrer une solution dans un message
-function imageMonnaieMessage(valeur) {
+function imageMonnaieMessage(valeur, facteur = 1) {
     const monnaie = monnaies.find(m => m.valeur === valeur);
-    const hauteur = Math.round(50 * monnaie.hauteur * (valeur >= seuilBillet ? 0.7 : 0.9));
+    const hauteur = Math.round(50 * facteur * monnaie.hauteur * (valeur >= seuilBillet ? 0.7 : 0.9));
     const classe = valeur >= seuilBillet ? 'imageCalcul billetModele' : 'imageCalcul';
     return `<img src="${cheminMonnaie(monnaie)}" alt="${sommeEnMots(valeur)}" class="${classe}" style="height:${hauteur}px">`;
+}
+
+// Une solution illustrée : les pièces et billets identiques sont regroupés (« 3 × [image] »)
+function solutionIllustree(solution) {
+    // Chaque pièce et chaque billet est montré ; plus réduits quand il y en a beaucoup
+    const n = solution.length;
+    const facteur = n <= 6 ? 1 : n <= 10 ? 0.75 : 0.6;
+    // Un signe + entre chaque pièce et chaque billet
+    return '<div class="calculSolution">' + solution.map(m => imageMonnaieMessage(m.valeur, facteur)).join('<span class="plusSolution">+</span>') + '</div>';
+}
+
+// Une solution en lignes : « 1 pièce de 50 centimes » avec l'image juste à côté
+function solutionEnLignes(solution) {
+    const groupes = [];
+    solution.forEach(m => {
+        const dernier = groupes[groupes.length - 1];
+        if (dernier && dernier.valeur === m.valeur) { dernier.nombre += 1; }
+        else { groupes.push({ valeur: m.valeur, nombre: 1 }); }
+    });
+    const beaucoup = solution.length > 7;
+    return '<div class="lignesSolution">' + groupes.map(g => {
+        const sorte = g.valeur >= seuilBillet ? 'billet' : 'pièce';
+        const texte = `${g.nombre} ${sorte}${g.nombre > 1 ? 's' : ''} de ${sommeEnMots(g.valeur)}`;
+        return `<span class="texteLigneSolution">${texte}</span><span class="imageLigneSolution">${imageMonnaieMessage(g.valeur, g.valeur >= seuilBillet ? (beaucoup ? 0.45 : 0.6) : (beaucoup ? 0.7 : 0.95)).repeat(g.nombre)}</span>`;
+    }).join('') + '</div>';
 }
 
 // « Rendre la monnaie » : on part du prix et on ajoute chaque pièce jusqu'au paiement
@@ -116,15 +141,11 @@ function calculIllustre() {
     // On part du prix, puis une ligne par pièce : « + [pièce] → 19 francs »
     let total = defi.prix;
     let html = `<div class="departCalcul">On part du prix : <strong>${sommeEnMots(total)}</strong></div><div class="calculEtapes">`;
-    // Les pièces ou billets identiques sont regroupés sur une même ligne
-    const groupes = [];
+    // Une ligne par pièce ou billet, plus petits quand il y en a beaucoup
+    const facteur = valeurs.length > 6 ? 0.55 : valeurs.length > 4 ? 0.7 : 0.9;
     valeurs.forEach(v => {
-        const dernier = groupes[groupes.length - 1];
-        if (dernier && dernier[0] === v) { dernier.push(v); } else { groupes.push([v]); }
-    });
-    groupes.forEach(groupe => {
-        groupe.forEach(v => { total += v; });
-        html += `<span class="signeCalcul">+</span><span class="groupeCalcul">${groupe.length > 1 ? `<span class="nombreCalcul">${groupe.length} ×</span>` : ''}${imageMonnaieMessage(groupe[0])}</span><span class="signeCalcul">→</span><span class="etapeCalcul">${sommeEnMots(total)}</span>`;
+        total += v;
+        html += `<span class="signeCalcul">+</span><span class="groupeCalcul">${imageMonnaieMessage(v, facteur)}</span><span class="signeCalcul">→</span><span class="etapeCalcul">${sommeEnMots(total)}</span>`;
     });
     return html + '</div>';
 }
@@ -245,6 +266,44 @@ function ouvreDefis() {
     afficheNiveaux();
     dom.divDefis.classList.remove('hide');
     dom.darkbox.classList.remove('hide');
+    positionneFenetreDefis();
+    majIndiceDefilement();
+}
+
+// La fenêtre des Défis s'ouvre au centre du plateau de jeu (la zone où l'on pose
+// les pièces et les billets), en portrait comme en paysage, et l'occupe au mieux :
+// on essaie plusieurs largeurs et on garde celle qui permet le plus grand agrandissement.
+function positionneFenetreDefis() {
+    const fenetre = dom.divDefis;
+    if (fenetre.classList.contains('hide')) { return; }
+    const plateau = document.getElementById('divZoneMonnaie').getBoundingClientRect();
+    const parent = (fenetre.offsetParent || document.body).getBoundingClientRect();
+    const marge = 12;
+    const largeurDispo = plateau.width - 2 * marge;
+    const hauteurDispo = plateau.height - 2 * marge;
+    fenetre.style.transform = 'none';
+    fenetre.style.transformOrigin = 'top left';
+    fenetre.style.maxHeight = 'none';
+    fenetre.style.maxWidth = 'none';
+    let meilleur = null;
+    for (let largeur = 560; largeur <= 1200; largeur += 20) {
+        fenetre.style.width = `${largeur}px`;
+        const l = fenetre.offsetWidth;
+        const h = fenetre.offsetHeight;
+        const echelle = Math.min(largeurDispo / l, hauteurDispo / h, 1.6);
+        if (!meilleur || echelle >= meilleur.echelle - 0.005) { meilleur = { largeur, echelle }; }
+    }
+    fenetre.style.width = `${meilleur.largeur}px`;
+    let echelle = Math.floor(meilleur.echelle * 100) / 100;
+    if (echelle < 0.8) {
+        echelle = 0.8;
+        fenetre.style.maxHeight = `${Math.floor(hauteurDispo / echelle)}px`;
+    }
+    const largeurReelle = fenetre.offsetWidth * echelle;
+    const hauteurReelle = fenetre.offsetHeight * echelle;
+    fenetre.style.left = `${Math.round(plateau.left - parent.left + (plateau.width - largeurReelle) / 2)}px`;
+    fenetre.style.top = `${Math.round(plateau.top - parent.top + (plateau.height - hauteurReelle) / 2)}px`;
+    fenetre.style.transform = echelle !== 1 ? `scale(${echelle})` : 'none';
 }
 
 function cleMeilleur(niveau, optimal) {
@@ -283,7 +342,33 @@ function afficheNiveaux() {
         bouton.onclick = () => demarreDefis(index);
         dom.listeNiveaux.appendChild(bouton);
     });
+    positionneFenetreDefis();
+    majIndiceDefilement();
 }
+
+// Montre « D'autres niveaux plus bas » tant que le bas de la liste n'est pas visible
+function majIndiceDefilement() {
+    const contenu = dom.divDefis.querySelector('.contenu-lightbox');
+    const indice = document.getElementById('indiceDefilement');
+    if (!contenu || !indice) { return; }
+    const dernier = dom.listeNiveaux.lastElementChild;
+    if (!dernier) { indice.classList.remove('visible'); return; }
+    const cache = dernier.getBoundingClientRect().bottom > contenu.getBoundingClientRect().bottom + 2;
+    indice.classList.toggle('visible', cache);
+}
+function suitDefilementNiveaux() {
+    const contenu = document.querySelector('#divDefis .contenu-lightbox');
+    if (contenu) { contenu.addEventListener('scroll', majIndiceDefilement); }
+    // Sur iPad, après une rotation, la page met un moment à prendre sa nouvelle taille :
+    // on recalcule tout de suite, puis encore un peu plus tard.
+    const recalculeFenetre = () => { positionneFenetreDefis(); majIndiceDefilement(); };
+    const recalculeApresRotation = () => { recalculeFenetre(); [150, 400, 800].forEach(d => setTimeout(recalculeFenetre, d)); };
+    window.addEventListener('resize', recalculeApresRotation);
+    window.addEventListener('orientationchange', recalculeApresRotation);
+    if (window.visualViewport) { window.visualViewport.addEventListener('resize', recalculeApresRotation); }
+}
+if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', suitDefilementNiveaux); }
+else { suitDefilementNiveaux(); }
 
 // ---------- Déroulement d'une série ----------
 
@@ -533,22 +618,9 @@ function valideDefi() {
     afficheMessage(message, [{ texte: 'Réessayer', action: raz, principal: true }]);
 }
 
-function decritSolution(solution) {
-    const comptes = [];
-    solution.forEach(m => {
-        const dernier = comptes[comptes.length - 1];
-        if (dernier && dernier.valeur === m.valeur) { dernier.nombre += 1; }
-        else { comptes.push({ valeur: m.valeur, nombre: 1 }); }
-    });
-    return comptes.map(c => {
-        const sorte = c.valeur >= seuilBillet ? 'billet' : 'pièce';
-        const nom = sommeEnMots(c.valeur);
-        return `${c.nombre} ${sorte}${c.nombre > 1 ? 's' : ''} de ${nom}`;
-    }).join('<br>');
-}
-
-const visageErreur = '<img src="images/visage-erreur-dubitatif.svg" alt="" class="visageErreur"><br>';
-const visageBravo = '<img src="images/visage-bravo-chaleureux.svg" alt="" class="visageErreur"><br>';
+// Visages intégrés directement (aucun fichier à charger : fonctionne hors ligne, sans souci de cache)
+const visageErreur = '<img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2229%22 fill=%22%23ffd54a%22 stroke=%22%239a6d00%22 stroke-width=%223%22/%3E%3Cellipse cx=%2222%22 cy=%2225%22 rx=%224%22 ry=%225.5%22 fill=%22%233a2406%22/%3E%3Cellipse cx=%2242%22 cy=%2225%22 rx=%224%22 ry=%225.5%22 fill=%22%233a2406%22/%3E%3Ccircle cx=%2223.5%22 cy=%2223%22 r=%221.6%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2243.5%22 cy=%2223%22 r=%221.6%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M16 15 Q21 12 26 15%22 fill=%22none%22 stroke=%22%233a2406%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M38 13 Q43 10 48 13%22 fill=%22none%22 stroke=%22%233a2406%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M24 44 L40 42%22 fill=%22none%22 stroke=%22%233a2406%22 stroke-width=%223.8%22 stroke-linecap=%22round%22/%3E%3C/svg%3E" alt="" class="visageErreur"><br>';
+const visageBravo = '<img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2229%22 fill=%22%23ffd54a%22 stroke=%22%239a6d00%22 stroke-width=%223%22/%3E%3Cellipse cx=%2222%22 cy=%2225%22 rx=%224%22 ry=%225.5%22 fill=%22%233a2406%22/%3E%3Cellipse cx=%2242%22 cy=%2225%22 rx=%224%22 ry=%225.5%22 fill=%22%233a2406%22/%3E%3Ccircle cx=%2223.5%22 cy=%2223%22 r=%221.6%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2243.5%22 cy=%2223%22 r=%221.6%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M17 37 Q32 55 47 37%22 fill=%22none%22 stroke=%22%233a2406%22 stroke-width=%223.8%22 stroke-linecap=%22round%22/%3E%3C/svg%3E" alt="" class="visageErreur"><br>';
 
 function montreSolution(debut) {
     defi.resolu = true;
@@ -560,7 +632,7 @@ function montreSolution(debut) {
     // La solution est illustrée avec les images des pièces et billets
     const corps = defi.type === 'monnaie'
         ? `Il fallait rendre <strong>${sommeEnMots(defi.cible)}</strong>. Par exemple :${calculIllustre()}`
-        : `Voici une solution pour <strong>${sommeEnMots(defi.cible)}</strong> :<div class="calculSolution">${defi.solution.map(m => imageMonnaieMessage(m.valeur)).join('')}</div>`;
+        : `Voici une solution pour <strong>${sommeEnMots(defi.cible)}</strong> :${solutionIllustree(defi.solution)}`;
     afficheMessage(`${typeof debut === 'string' ? debut : ''}${corps}`, [suite]);
 }
 
@@ -572,7 +644,7 @@ function montreCorrection(valeurs, debutMessage) {
     const suite = defi.numero < nbDefisParSerie
         ? { texte: 'Défi suivant', action: defiSuivant, principal: true }
         : { texte: 'Voir mon résultat', action: finSerie, principal: true };
-    afficheMessage(`${debutMessage}<br><br>En haut, ta réponse. En bas, une solution pour ${sommeEnMots(defi.cible)} :<br>${decritSolution(defi.solution)}`, [suite]);
+    afficheMessage(`${debutMessage}<br><br>Une solution pour <strong>${sommeEnMots(defi.cible)}</strong> :${solutionEnLignes(defi.solution)}`, [suite]);
 }
 
 function finSerie() {

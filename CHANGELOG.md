@@ -7,6 +7,17 @@ Adaptation : Jean-François Blondelle – jeanfrancois.blondelle@edu-vd.ch
 
 ---
 
+## 11 décembre 2026 (affichage)
+- Défis : les visages sont intégrés directement dans le code (plus d’image à charger, plus d’image cassée).
+- Solutions illustrées : chaque pièce et chaque billet est dessiné, avec un signe + entre eux (plus de notation « n × »).
+- « Échanger » : la solution s’affiche ligne par ligne (« 3 pièces de 20 centimes » suivi des images), sans « en haut / en bas ».
+- « Rendre la monnaie » : la solution montre une ligne par pièce ou billet ajouté, en partant du prix.
+- Choix des niveaux sur deux colonnes (trois si la place le permet), avec l’indication « D’autres niveaux plus bas » si nécessaire.
+- La fenêtre des Défis s’ouvre au centre du plateau de jeu et l’occupe au mieux, en portrait comme en paysage, et se recalcule après une rotation ; sa croix de fermeture reste dans le coin de la fenêtre.
+- iPad en portrait : pièces et billets de la réserve agrandis selon la place disponible, et monnaie posée sur le plateau plus grande.
+
+---
+
 ## 11 décembre 2026 (suite)
 - Défis : nouveaux visages dessinés, souriant aux grands yeux brillants pour une bonne réponse, dubitatif pour une erreur.
 - Bandeau du défi rouge vif en cas d’erreur, vert plus clair en cas de réussite ; la coche ✅ et la croix ❌ sont sur fond blanc, à la même taille.
