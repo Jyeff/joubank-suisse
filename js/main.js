@@ -44,6 +44,7 @@ function creationdesModelesEtCheckboxs() {
         image.valeur = monnaie.valeur;  
 
         image.style.height = `${hauteurRefModele * monnaie.hauteur}px`;
+        image.addEventListener('load', planifieAjusteBanque);
 
 
         image.classList.add(`valeur${monnaie.valeur}`);
@@ -130,9 +131,60 @@ async function init() {
     await traduire(langue);
     creationdesModelesEtCheckboxs();
     appliqueReglages();
+    ajusteTailleBanque();
 }
 
 init();
+
+// JouBank Suisse : en portrait (iPad debout), la banque est en bas et large :
+// on agrandit les pièces et billets autant que la place le permet
+function ajusteTailleBanque() {
+    const banque = dom.divBanque;
+    if (!banque) { return; }
+    const echellePieces = facteur => {
+        banque.querySelectorAll('img.modele.piece').forEach(image => {
+            const monnaie = monnaies.find(m => m.valeur === image.valeur);
+            if (monnaie) { image.style.height = `${hauteurRefModele * monnaie.hauteur * facteur}px`; }
+        });
+    };
+    const echelleBillets = facteur => banque.style.setProperty('--echelleBanque', facteur);
+    echellePieces(1);
+    echelleBillets(1);
+    const portrait = window.matchMedia('(orientation: portrait)').matches;
+    if (!portrait || banque.classList.contains('ferme')) { return; }
+    // Billets : aussi grands que possible en restant sur une seule ligne
+    const uneLigne = () => {
+        const billets = [...banque.querySelectorAll('img.modele.billet')].filter(i => i.offsetParent);
+        return billets.every(b => Math.abs(b.offsetTop - billets[0].offsetTop) < 2);
+    };
+    let fb = 1;
+    while (fb < 2) {
+        echelleBillets(fb + 0.05);
+        if (!uneLigne() || banque.scrollHeight > banque.clientHeight + 1) { echelleBillets(fb); break; }
+        fb = Math.round((fb + 0.05) * 100) / 100;
+    }
+    // Pièces : aussi grandes que possible sans dépasser la banque ni passer à la ligne
+    const piecesUneLigne = () => {
+        const pieces = [...banque.querySelectorAll('img.modele.piece')].filter(i => i.offsetParent);
+        const centres = pieces.map(p => p.offsetTop + p.offsetHeight / 2);
+        return centres.every(c => Math.abs(c - centres[0]) < 4);
+    };
+    let fp = 1;
+    while (fp < 2.2) {
+        echellePieces(fp + 0.1);
+        if (!piecesUneLigne() || banque.scrollHeight > banque.clientHeight + 1) { echellePieces(fp); break; }
+        fp = Math.round((fp + 0.1) * 10) / 10;
+    }
+}
+window.addEventListener('resize', ajusteTailleBanque);
+window.addEventListener('load', ajusteTailleBanque);
+// Recalcul groupé une fois les images de la banque chargées
+let minuterieBanque = null;
+function planifieAjusteBanque() {
+    clearTimeout(minuterieBanque);
+    minuterieBanque = setTimeout(ajusteTailleBanque, 100);
+}
+window.addEventListener('orientationchange', () => setTimeout(ajusteTailleBanque, 300));
 
 
 function creeMonnaie(image) {
@@ -629,6 +681,7 @@ function toggleBanque() {
     const cachee = dom.divBanque.classList.contains('ferme');
     dom.boutonVoirBanque.classList.toggle('banqueCachee', cachee);
     dom.boutonVoirBanque.title = cachee ? 'Montrer les pièces et les billets' : 'Cacher les pièces et les billets';
+    ajusteTailleBanque();
 
 }
 
@@ -687,6 +740,7 @@ function toggleMonnaies() {
 
     majCompteur();
 
+    ajusteTailleBanque();
 }
 
 

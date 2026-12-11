@@ -874,13 +874,18 @@ body.modeZoneTexte .rectangleSelection {
         justify-content: center;
         align-items: center;
         max-width: 100%;
-        gap: 20px;
+        gap: 10px;
         margin-top: 10px;
-        margin-bottom: 20px;
+        margin-bottom: 10px;
     }
 
     .modele.billet {
         display: inline-block;
+    }
+
+    /* Billets agrandis selon la place (facteur calculé dans ajusteTailleBanque) */
+    #divBillets .modele.billet {
+        height: calc(58px * var(--echelleBanque, 1)) !important;
     }
 
   }
