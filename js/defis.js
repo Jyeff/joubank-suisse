@@ -84,6 +84,9 @@ function valeursReponse() {
 // Pastille « Aide » : ampoule allumée dessinée (intégrée, rien à charger) et mot Aide en blanc sur vert
 const pastilleAide = '<div class="ligneAide"><span class="pastilleAide"><span class="ampouleAide"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cg stroke=%22%23f2a900%22 stroke-width=%223.5%22 stroke-linecap=%22round%22%3E%3Cline x1=%2232%22 y1=%223%22 x2=%2232%22 y2=%229%22/%3E%3Cline x1=%2211%22 y1=%2211%22 x2=%2215.5%22 y2=%2215.5%22/%3E%3Cline x1=%2253%22 y1=%2211%22 x2=%2248.5%22 y2=%2215.5%22/%3E%3Cline x1=%223%22 y1=%2230%22 x2=%229%22 y2=%2230%22/%3E%3Cline x1=%2261%22 y1=%2230%22 x2=%2255%22 y2=%2230%22/%3E%3C/g%3E%3Cpath d=%22M32 13 C22 13 16 20.5 16 29 C16 35 19 39 22.5 42.5 C24.5 44.5 25 46.5 25 49 L39 49 C39 46.5 39.5 44.5 41.5 42.5 C45 39 48 35 48 29 C48 20.5 42 13 32 13 Z%22 fill=%22%23ffe14d%22 stroke=%22%23c98a00%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M27 40 Q32 30 37 40%22 fill=%22none%22 stroke=%22%23e08a00%22 stroke-width=%222%22/%3E%3Cellipse cx=%2225%22 cy=%2225%22 rx=%223%22 ry=%225%22 fill=%22%23fff8c4%22 transform=%22rotate%2825 25 25%29%22/%3E%3Crect x=%2225%22 y=%2249%22 width=%2214%22 height=%224%22 rx=%221.5%22 fill=%22%239aa3ad%22 stroke=%22%236b737c%22 stroke-width=%221.5%22/%3E%3Crect x=%2225.5%22 y=%2253%22 width=%2213%22 height=%224%22 rx=%221.5%22 fill=%22%23b9c0c7%22 stroke=%22%236b737c%22 stroke-width=%221.5%22/%3E%3Cpath d=%22M28 57 L36 57 L34 61 L30 61 Z%22 fill=%22%236b737c%22/%3E%3C/svg%3E" alt=""></span>Aide</span></div>';
 
+// Pastille « Solution » : même style, en bleu, avec une coche dessinée
+const pastilleSolution = '<div class="ligneAide"><span class="pastilleAide pastilleSolution"><span class="ampouleAide"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2226%22 fill=%22%23e3f0fa%22 stroke=%22%231d6fa8%22 stroke-width=%224%22/%3E%3Cpath d=%22M19 33 L28 42 L46 22%22 fill=%22none%22 stroke=%22%231d6fa8%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E" alt=""></span>Solution</span></div>';
+
 // Aide adaptée à la situation : quelles sortes de monnaie, et par quel palier commencer
 function aideMonnaie(reponse) {
     const valeurs = defi.solution.map(m => m.valeur);
@@ -636,7 +639,7 @@ function montreSolution(debut) {
     const corps = defi.type === 'monnaie'
         ? `Il fallait rendre <strong>${sommeEnMots(defi.cible)}</strong>. Par exemple :${calculIllustre()}`
         : `Voici une solution pour <strong>${sommeEnMots(defi.cible)}</strong> :${solutionIllustree(defi.solution)}`;
-    afficheMessage(`${typeof debut === 'string' ? debut : ''}${corps}`, [suite]);
+    afficheMessage(`${typeof debut === 'string' ? debut : ''}${pastilleSolution}${corps}`, [suite]);
 }
 
 function montreCorrection(valeurs, debutMessage) {
@@ -647,7 +650,7 @@ function montreCorrection(valeurs, debutMessage) {
     const suite = defi.numero < nbDefisParSerie
         ? { texte: 'Défi suivant', action: defiSuivant, principal: true }
         : { texte: 'Voir mon résultat', action: finSerie, principal: true };
-    afficheMessage(`${debutMessage}<br><br>Une solution pour <strong>${sommeEnMots(defi.cible)}</strong> :${solutionEnLignes(defi.solution)}`, [suite]);
+    afficheMessage(`${debutMessage}<br><br>${pastilleSolution}Une solution pour <strong>${sommeEnMots(defi.cible)}</strong> :${solutionEnLignes(defi.solution)}`, [suite]);
 }
 
 function finSerie() {
