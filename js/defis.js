@@ -517,7 +517,7 @@ function decritSolution(solution) {
     }).join('<br>');
 }
 
-const visageErreur = '<img src="images/visage-erreur.svg" alt="" class="visageErreur"><br>';
+const visageErreur = '<img src="images/visage-erreur-dubitatif.svg" alt="" class="visageErreur"><br>';
 const visageBravo = '<img src="images/visage-bravo-chaleureux.svg" alt="" class="visageErreur"><br>';
 
 function montreSolution(debut) {
