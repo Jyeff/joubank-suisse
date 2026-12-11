@@ -51,12 +51,40 @@ function tireAchat(niveau) {
     return null;
 }
 
+// Mots adaptés à ce qui est vraiment présent : pièces, billets, ou pièces et billets
+function sortesMonnaie(valeurs) {
+    const pieces = valeurs.some(v => v < seuilBillet);
+    const billets = valeurs.some(v => v >= seuilBillet);
+    if (pieces && billets) { return { les: 'pièces et billets', de: 'de pièces et de billets', des: 'des pièces et des billets' }; }
+    if (billets) { return { les: 'billets', de: 'de billets', des: 'des billets' }; }
+    return { les: 'pièces', de: 'de pièces', des: 'des pièces' };
+}
+
+// « 9 pièces », « 1 billet », « 7 pièces et billets »
+function nombreMonnaies(valeurs) {
+    const n = valeurs.length;
+    const pieces = valeurs.some(v => v < seuilBillet);
+    const billets = valeurs.some(v => v >= seuilBillet);
+    if (pieces && billets) { return `${n} pièces et billets`; }
+    const mot = billets ? 'billet' : 'pièce';
+    return `${n} ${mot}${n > 1 ? 's' : ''}`;
+}
+
+// Sortes de monnaie utiles pour ce défi (modèle et solution)
+function sortesDuDefi() {
+    const modele = defi.type === 'echange' ? defi.modele : [];
+    return sortesMonnaie([...modele, ...defi.solution.map(m => m.valeur)]);
+}
+
+// Valeurs des pièces et billets posés sur le plateau
+function valeursReponse() {
+    return [...dom.divZoneMonnaie.querySelectorAll('.conteneurMonnaie')].map(c => c.valeur);
+}
+
 // Aide adaptée à la situation : quelles sortes de monnaie, et par quel palier commencer
 function aideMonnaie(reponse) {
     const valeurs = defi.solution.map(m => m.valeur);
-    const pieces = valeurs.some(v => v < seuilBillet);
-    const billets = valeurs.some(v => v >= seuilBillet);
-    const sortes = pieces && billets ? 'des pièces et des billets' : billets ? 'des billets' : 'des pièces';
+    const sortes = sortesMonnaie(valeurs).des;
     let aide = `Aide : pars du prix, <strong>${sommeEnMots(defi.prix)}</strong>, et ajoute ${sortes} jusqu’à arriver à <strong>${sommeEnMots(defi.paiement)}</strong>.`;
     // Premier palier : le prix arrondi à la dizaine de centimes, au franc, à la dizaine de francs…
     for (const unite of [10, 100, 1000, 10000]) {
@@ -291,7 +319,7 @@ function decompositionLongue(cible) {
 
 function afficheModele() {
     const conteneur = dom.divModeleDefi;
-    conteneur.innerHTML = `<div class="titreModele">Modèle : ${defi.modele.length} pièces et billets</div>`;
+    conteneur.innerHTML = `<div class="titreModele">Modèle : ${nombreMonnaies(defi.modele)}</div>`;
     const zone = document.createElement('div');
     zone.className = 'piecesModele';
     defi.modele.forEach(valeur => {
@@ -373,7 +401,7 @@ function defiSuivant() {
     // Le bandeau de consigne n'apparaît qu'une fois la grande fenêtre fermée (« C'est parti ! »)
     retireConsigne();
     const bandeau = defi.type === 'somme'
-        ? `Réalise <strong>${sommeEnMots(cible)}</strong>${defi.optimal ? ' avec le moins de pièces et billets possible' : ''}, puis clique sur ✅.`
+        ? `Réalise <strong>${sommeEnMots(cible)}</strong>${defi.optimal ? ` avec le moins ${sortesDuDefi().de} possible` : ''}, puis clique sur ✅.`
         : null;
     if (defi.type === 'monnaie') { afficheAchat(); }
     else if (defi.modele) { afficheModele(); }
@@ -385,14 +413,15 @@ function defiSuivant() {
     majCompteur(cible);
     majBandeauDefi();
 
-    const consigne = defi.optimal ? ' <strong>avec le moins de pièces et billets possible</strong>' : '';
+    const sortes = sortesDuDefi();
+    const consigne = defi.optimal ? ` <strong>avec le moins ${sortes.de} possible</strong>` : '';
     const texte = defi.type === 'monnaie'
         ? `Un client achète un objet à <strong>${sommeEnMots(defi.prix)}</strong>.<br>
            Il paie avec <strong>${nomPaiement(defi.paiement)}</strong>.<br><br>
            Pose sur le plateau la <strong>monnaie à lui rendre</strong>${consigne}, puis clique sur ✅.`
         : defi.type === 'echange'
-        ? `À gauche, le modèle contient <strong>${defi.modele.length} pièces et billets</strong>.<br>
-           À droite, refais <strong>la même somme</strong> ${defi.optimal ? '<strong>avec le moins de pièces et billets possible</strong>' : 'avec <strong>moins de pièces et de billets</strong>'}, puis clique sur ✅.`
+        ? `À gauche, le modèle contient <strong>${nombreMonnaies(defi.modele)}</strong>.<br>
+           À droite, refais <strong>la même somme</strong> ${defi.optimal ? `<strong>avec le moins ${sortes.de} possible</strong>` : `avec <strong>moins ${sortes.de}</strong>`}, puis clique sur ✅.`
         : `Réalise <strong>${sommeEnMots(cible)}</strong>${consigne}, puis clique sur ✅.`;
     afficheMessage(`<strong>Défi ${defi.numero} sur ${nbDefisParSerie}</strong><br><br>${texte}`,
         [{ texte: "C'est parti !", principal: true, action: () => { if (bandeau && defi.actif) { afficheConsigne(bandeau); } } }]);
@@ -443,12 +472,13 @@ function valideDefi() {
     flashCompteur('faux');
     let message;
     if (juste && !moinsQueModele) {
-        const comparaison = nombre === defi.modele.length ? 'autant de pièces et billets que le modèle' : 'plus de pièces et billets que le modèle';
+        const sortes = sortesMonnaie([...defi.modele, ...defi.solution.map(m => m.valeur), ...valeursReponse()]).les;
+        const comparaison = nombre === defi.modele.length ? `autant de ${sortes} que le modèle` : `plus de ${sortes} que le modèle`;
         message = `La somme est juste, mais tu as utilisé ${comparaison} (${nombre}). Fais des échanges pour en utiliser <strong>moins</strong>.`;
     } else if (juste) {
-        message = 'La somme est juste, mais tu peux utiliser <strong>encore moins de pièces et billets</strong>.';
+        message = `La somme est juste, mais tu peux utiliser <strong>encore moins ${sortesMonnaie([...(defi.type === 'echange' ? defi.modele : []), ...defi.solution.map(m => m.valeur), ...valeursReponse()]).de}</strong>.`;
         if (defi.essais >= 2) {
-            message += `<br><br>C’est possible avec seulement <strong>${defi.solution.length}</strong> pièce(s) et billet(s). Essaie de faire des échanges.`;
+            message += `<br><br>C’est possible avec seulement <strong>${nombreMonnaies(defi.solution.map(m => m.valeur))}</strong>. Essaie de faire des échanges.`;
         }
     } else if (defi.type === 'monnaie') {
         message = 'Tu ' + (reponse < defi.cible
