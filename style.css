@@ -224,7 +224,7 @@ body {
 }
 
 #spanCompteur.faux {
-    background-color: #5e1609;
+    background-color: #d62a1e;
     color: #ffffff;
 }
 
@@ -672,10 +672,12 @@ body.modeZoneTexte .rectangleSelection {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 18px;
     margin-left: 0.3em;
-    background: none;
-    border: none;
+    background: #ffffff;
+    border: 1px solid #8a8a8a;
+    border-radius: 4px;
     cursor: pointer;
-    padding: 0;
+    padding: 2px 5px;
+    line-height: 1;
 }
 
 .interroger #boutonValider {
