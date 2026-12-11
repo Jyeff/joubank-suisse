@@ -109,10 +109,11 @@ body {
     top: 2px;
     left: 2px;
     /* JouBank Suisse : œil barré = cacher la banque, œil ouvert = la montrer */
-    width: 42px;
-    height: 28px;
+    width: 27px;
+    height: 18px;
     background-image: url(images/oeil-cacher.svg);
     cursor: pointer;
+    opacity: 0.6;
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -1219,6 +1220,9 @@ body.modeZoneTexte .rectangleSelection {
 
 #boutonVoirBanque.banqueCachee {
     background-image: url(images/oeil-montrer.svg);
+}
+#boutonVoirBanque:hover {
+    opacity: 1;
 }
 
 /* Défi « Réaliser une somme » : consigne toujours visible en haut du plateau */
