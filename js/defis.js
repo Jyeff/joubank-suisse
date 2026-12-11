@@ -386,7 +386,7 @@ function valideDefi() {
         if (defi.essais === 1) { defi.reussis += 1; }
         flashCompteur('juste');
         const bravo = defi.essais === 1 ? 'Bravo, du premier coup !' : 'Bravo, tu as réussi !';
-        afficheMessage(bravo, [suite]);
+        afficheMessage(visageBravo + bravo, [suite]);
         return;
     }
 
@@ -469,6 +469,7 @@ function decritSolution(solution) {
 }
 
 const visageErreur = '<img src="images/visage-erreur.svg" alt="" class="visageErreur"><br>';
+const visageBravo = '<img src="images/visage-bravo.svg" alt="" class="visageErreur"><br>';
 
 function montreSolution(debut) {
     defi.resolu = true;
