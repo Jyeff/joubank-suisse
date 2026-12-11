@@ -1,11 +1,261 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<title>JouBank Suisse</title>
-<meta http-equiv="refresh" content="0; url=../">
+    <meta charset="UTF-8">
+    <meta name="description" content="Application libre et gratuite très simple pour manipuler des pièces et des billets en francs suisses (CHF)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title data-i18n="page.title">JouBank Suisse – francs et centimes</title>
+    <link rel="stylesheet" href="style.css?version=20261212g">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/favicon.png">
 </head>
 <body>
-<p>Cette version de test fait maintenant partie de la version principale : <a href="../">JouBank Suisse</a>.</p>
+<div id="divConteneur">
+    <div id="divGauche" class="hidePrint">
+        <div id="divTitre" data-i18n="app.title"><img src="images/drapeau.svg" alt="" class="drapeauTitre">JouBank</div>
+        <div id="divBanque">
+            <div id="divPieces"></div>
+            <div id="divBillets"></div>
+            <button id="boutonVoirBanque" onclick="toggleBanque()" data-i18n="button.toggleBank" title="Cacher les pièces et les billets"></button>
+        </div>
+    </div>
+
+    <div id="divPlateau">
+        <div id="divZoneOutils">
+            <button id="boutonGrouper" class="hidePrint" data-i18n="button.group" title="Grouper (touche G)" onclick="grouper()"></button>
+            <button id="boutonRaz" class="hidePrint" data-i18n="button.clear" title="Tout supprimer (touche espace)" onclick="raz()"></button>
+            <button id="boutonZone" class="hidePrint" data-i18n="button.zone" title="Créer une zone (touche Z)" onclick="toggleModeZoneTexte()"></button>
+            <button id="boutonDefis" class="hidePrint" title="Défis : des sommes à réaliser, corrigées par l’ordinateur" onclick="ouvreDefis()"><img src="images/defis-coupe-disque.svg" alt="" class="iconeDefis"><span class="texteBoutonDefis">Défis</span></button>
+            <button id="boutonPanneau" class="hidePrint" data-i18n="button.options" title="Options (touche O)" onclick="togglePanneau()"></button>
+
+            <span id="spanCompteur" class="masque" data-i18n="counter.toggle" title="Masquer/Voir le compteur (touche V)" onclick="this.classList.toggle('masque')">
+                <span id="spanDefi"></span>
+                <span id="spanEuros">0</span>
+                <span id="spanVirgule" class="hide">,</span>
+                <span id="spanCentimes" class="hide">00</span>
+                <span id="spanSymbole">fr.</span>
+                <button id="boutonValider" data-i18n="button.validate" title="Valider la réponse" onclick="event.stopPropagation();valide()">✅</button>
+                <button id="boutonAbandonner" title="Abandonner l’interrogation" onclick="event.stopPropagation();abandonneInterrogation()">❌</button>
+            </span>
+        </div>
+        <div id="divZoneMonnaie"></div>
+        <div id="divModeleDefi"></div>
+        <div id="divCopieDefi"></div>
+        <div id="divConsigneDefi"></div>
+    </div>
+
+    <div id="divZoneGlobale">
+        <button id="boutonPhoto" class="hidePrint" data-i18n="button.photo" title="Télécharger une image" onclick="creerImage()"></button>
+
+        <div id="divMenuContextuel" class="hide">
+            <div id="divSommeSelectionnee"></div>
+            <div id="divActions">
+                <button id="boutonGrouperMenu" onclick="fermeMenu();grouper()" data-i18n="button.group">Grouper</button>
+                <button id="boutonScinderMenu" onclick="fermeMenu();grouper()" data-i18n="button.ungroup">Scinder</button>
+                <button onclick="fermeMenu();supprimeSelection()" data-i18n="button.delete">Supprimer</button>
+                <button id="boutonAnnuler" onclick="fermeMenu();annuler()" title="Annuler le dernier groupement ou découpage (Ctrl+Z)" disabled>Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="divMessage" class="hide controle">
+        <div id="contenuMessage" class="controle" data-i18n="message.default">Coucou</div>
+        <div id="boutonsMessage" class="controle">
+            <button class="boutonOK" onclick="fermeMessage()" data-i18n="button.ok">OK</button>
+        </div>
+    </div>
+</div>
+
+<div id="divPanneau" class="cache hidePrint">
+    <div id="divBoutonsPanneau">
+        <button class="boutonAPropos" onclick="ouvre(dom.divAPropos)" data-i18n="button.about">Infos sur JouBank Suisse</button>
+        <button class="boutonFermer" onclick="cache(dom.divPanneau)" data-i18n="button.close"></button>
+    </div>
+
+    <h3 data-i18n="panel.zoom">Zoom</h3>
+    <div class="conteneurOption">
+        <input type="range" id="inputZoom" oninput="zoom(this.value)" min="0.5" max="2.5" step="0.1" value="1" list="listezoom">
+        <datalist id="listezoom">
+            <option value="1"></option>
+        </datalist>
+    </div>
+
+    <h3 data-i18n="panel.question">Interroger</h3>
+    <div class="conteneurOption">
+        <input type="text" id="inputInterroger" placeholder="ex. 12,35" onkeydown="saisieInterroger(event)"> fr. <button onclick="interroge()" data-i18n="button.ask">?</button>
+    </div>
+    <div class="conteneurOption">
+        <input type="checkbox" id="checkBoxSommeOptimale">
+        <label data-i18n="label.optimal">Avec le moins de pièces<br> et billets possibles</label>
+    </div>
+
+    <h3 data-i18n="panel.currencies">Monnaies disponibles</h3>
+    <div id="divOptionsMonnaies"></div>
+</div>
+
+<div id="darkbox" class="hide"></div>
+
+<div id="divDefis" class="lightbox hide">
+    <button class="bouton-fermer" onclick="ferme(dom.divDefis)"></button>
+    <h1><img src="images/defis-coupe-disque.svg" alt="" class="iconeDefisTitre"> Défis</h1>
+    <div class="contenu-lightbox">
+        <div id="choixTypeDefi">
+            <button id="boutonTypeSomme" class="boutonTypeDefi choisi" onclick="choisitTypeDefi('somme')"><strong>Réaliser une somme</strong><br>Une somme est écrite, tu la poses avec les pièces et les billets.</button>
+            <button id="boutonTypeEchange" class="boutonTypeDefi" onclick="choisitTypeDefi('echange')"><strong>Échanger</strong><br>Refais la somme du modèle avec moins de pièces et de billets.</button>
+            <button id="boutonTypeMonnaie" class="boutonTypeDefi" onclick="choisitTypeDefi('monnaie')"><strong>Rendre la monnaie</strong><br>Un client paie un achat, tu lui rends la monnaie.</button>
+        </div>
+        <p>Choisis un niveau. Tu auras <strong>5 défis</strong>. Clique sur ✅ pour que l’ordinateur vérifie ta réponse.</p>
+        <label id="optionDefiOptimal" class="optionDefi" for="checkBoxDefiOptimal">
+            <input type="checkbox" id="checkBoxDefiOptimal" onchange="afficheNiveaux()">
+            <span><strong>Avec le moins de pièces et de billets possible</strong><br><span class="sousTexteOption">Plus difficile : il faut aussi faire les bons échanges. Coche avant de choisir le niveau.</span></span>
+        </label>
+        <div id="listeNiveaux"></div>
+        <p class="noteDefi">⭐⭐⭐ : 5 défis réussis du premier coup · ⭐⭐ : 4 · ⭐ : 2 ou 3. Le ❌ à côté du compteur arrête les défis.</p>
+        <div id="indiceDefilement">▼ D’autres niveaux plus bas ▼</div>
+    </div>
+</div>
+
+<div id="divAPropos" class="lightbox hide">
+    <button class="bouton-fermer" onclick="ferme(dom.divAPropos)"></button>
+    <h1 data-i18n="about.title">Informations</h1>
+    <div class="contenu-lightbox" data-i18n="about.content">
+
+        <p>JouBank Suisse est une application destinée à manipuler de la monnaie suisse et effectuer des échanges.</p>
+    <h2>💰 La monnaie suisse</h2>
+    <ul>
+    <li>1 franc (fr.) = 100 centimes (ct.).</li>
+    <li><strong>Pièces :</strong> 5, 10, 20 et 50 centimes, 1, 2 et 5 francs. La pièce de 50 centimes porte l’inscription « ½ FR. ».</li>
+    <li><strong>Billets :</strong> 10, 20, 50, 100, 200 et 1000 francs.</li>
+    <li>Il n’existe pas de pièce de 1 ou 2 centimes : les sommes sont arrondies aux <strong>5 centimes</strong> les plus proches (par exemple 12,37 fr. devient 12,35 fr. et 12,38 fr. devient 12,40 fr.).</li>
+    <li>Les pièces et les billets sont des images des vraies coupures suisses. Les billets portent la mention « SPECIMEN » : ce sont des reproductions pour l’apprentissage, pas de vrais billets.</li>
+    </ul>
+    
+    <h2 id="Utilisation">Utilisation</h2>
+    
+    <h3>🎞️ Tutoriel vidéo de la version de base en euros en 3 minutes</h3>
+    <p>
+        <a href="https://tube-numerique-educatif.apps.education.fr/w/hknYPKfKhHbkJ1U5X89rp1">
+            <img src="images/vignette-video.jpg">
+        </a>
+    </p>
+
+    <h3>📗 Manuel</h3>
+
+        <h4 id="➕-Ajouter-de-la-monnaie">➕ Ajouter de la monnaie</h4>
+    <ul>
+    <li>Cliquez sur les pièces/billets de la banque ou faites-les glisser.</li>
+    <li>
+        <strong>Raccourcis :</strong>
+        <ul>
+        <li><code>1</code> → 1 franc</li>
+        <li><code>2</code> → 2 francs</li>
+        <li><code>5</code> → 5 francs</li>
+        </ul>
+    </li>
+    </ul>
+
+    <h4 id="✋-Manipuler--Supprimer">✋ Manipuler / Supprimer</h4>
+    <ul>
+    <li>Glissez-déposez les éléments sur le plateau à votre guise.</li>
+    <li>
+        Pour supprimer, plusieurs possibilités :
+        <ul>
+        <li>Glissez hors du plateau</li>
+        <li>Sélectionnez puis appuyez sur <code>SUPPR</code> ou sur la touche retour <code>⌫</code></li>
+        <li>Utilisez le clic droit, puis “supprimer”</li>
+        </ul>
+    </li>
+    <li>Le bouton <strong>corbeille</strong> (ou <code>ESPACE</code>) vide tout le plateau.</li>
+    </ul>
+
+    <h4 id="👁️-Affichage">👁️ Affichage</h4>
+    <ul>
+    <li>Masquez la <strong>banque</strong> si elle gêne la lecture.</li>
+    <li>
+        Masquez ou affichez le <strong>compteur</strong> :
+        <ul>
+        <li>en cliquant dessus</li>
+        <li>ou avec la touche <code>V</code></li>
+        </ul>
+    </li>
+    </ul>
+
+    <h4 id="🧩-Groupement">🧩 Groupement</h4>
+    <ul>
+    <li>Sélectionnez plusieurs éléments puis cliquez sur <strong>Grouper</strong> ou appuyez sur <code>G</code>.</li>
+    <li>Le clic droit permet aussi de grouper et d’afficher la somme sélectionnée.</li>
+    <li><code>Ctrl</code>+<code>Z</code> (<code>⌘</code>+<code>Z</code> sur Mac), ou « Annuler » dans le menu du clic droit, annule le dernier groupement ou découpage. On peut l’utiliser plusieurs fois de suite.</li>
+    </ul>
+
+    <h4 id="🧱-Zones-monétaires">🧱 Zones monétaires</h4>
+    <ul>
+    <li>Créez des zones avec un <strong>compteur dédié</strong>.</li>
+    <li>Chaque zone peut recevoir des éléments et être configurée individuellement. (masquage du compteur et/ou des monnaies).</li>
+    </ul>
+
+    <h4 id="📷-Capture-d’écran">📷 Capture d’écran</h4>
+    <ul>
+    <li>Le bouton <strong>Appareil photo</strong> télécharge une image du plateau, automatiquement rognée à la zone utile.</li>
+    </ul>
+
+    <h4 id="❓-Mode-interrogation">❓ Mode interrogation</h4>
+    <ul>
+    <li>Entrez une <strong>somme à atteindre</strong> (par exemple <code>12,35</code>, <code>12.35</code> ou <code>12 fr. 35</code>) : le compteur devient beige et affiche une consigne. Une somme qui n’est pas un multiple de 5 centimes est arrondie automatiquement.</li>
+    <li>Option : imposer une <strong>solution optimale</strong> (moins de pièces/billets).</li>
+    <li>Cliquez sur <strong>Valider</strong> une fois la somme atteinte.</li>
+    <li>Pour renoncer, cliquez sur ❌ à côté du compteur, ou videz le champ et validez.</li>
+    </ul>
+
+
+
+    <h2>🏅 Défis (travail en autonomie)</h2>
+    <ul>
+    <li>Le bouton <strong>Défis</strong> (coupe) propose 7 niveaux : jusqu’à 10 francs, jusqu’à 20 francs (passage de la dizaine), jusqu’à 50 francs, jusqu’à 100 francs, les centimes, francs et centimes, grandes sommes (jusqu’à 3000 francs dans « Échanger »). Les sommes sont écrites en mots, sans nombre à virgule.</li>
+    <li>Chaque série compte 5 sommes tirées au hasard. L’élève les réalise puis clique sur ✅ : l’ordinateur corrige (« pas assez », « trop », puis le montant posé dès le 2e essai, et une solution après 3 essais).</li>
+    <li>Activités : <strong>Réaliser une somme</strong> (la somme est écrite) et <strong>Échanger</strong> (un modèle avec beaucoup de pièces et billets est affiché à gauche ; il faut refaire la même somme à droite avec moins de pièces et de billets). En cas d’erreur : au 1er essai, la réponse est copiée en haut et l’élève refait la somme en bas ; au 2e, le plateau est vidé pour un dernier essai ; au 3e, sa réponse reste en haut et une solution est proposée en bas.</li>
+    <li><strong>Rendre la monnaie</strong> : un prix et le billet (ou la pièce) donné par le client sont affichés à gauche ; l’élève pose la monnaie à rendre. Après deux erreurs, une aide propose de partir du prix et de compléter jusqu’au montant payé ; à la 3e erreur, une solution est affichée.</li>
+    <li>Option « avec le moins de pièces et de billets possible » pour un défi plus difficile (activité « Réaliser une somme »).</li>
+    <li>Étoiles : 3 pour 5 défis réussis du premier coup, 2 pour 4, 1 pour 2 ou 3. Le meilleur résultat de chaque niveau est mémorisé sur l’appareil.</li>
+    <li>Les défis n’utilisent que les pièces et billets cochés dans « Monnaies disponibles ».</li>
+    </ul>
+
+    <h2>Crédits des images</h2>
+    <ul>
+    <li>Pièces : d’après la photo « <a href="https://commons.wikimedia.org/wiki/File:CHF_coins.jpg">CHF coins.jpg</a> » de MadGeographer sur Wikimedia Commons, dans le domaine public (montage des fichiers Fünfrappen.jpg, Zehnrappen.jpg, Zwanzigrappen.jpg, Fünfzigrappen.jpg, Einfranken.jpg, Zweifranken.jpg et Fünffranken.jpg).</li>
+    <li>Billets : images SPECIMEN des billets de la 9e série de la <a href="https://www.snb.ch/">Banque nationale suisse</a>.</li>
+    </ul>
+
+    <h2>Modifications par rapport à JouBank d’origine</h2>
+    <ul>
+    <li>Monnaie suisse (francs et centimes, arrondi à 5 centimes, vraies images des pièces et billets SPECIMEN).</li>
+    <li>Mode Défis pour travailler en autonomie : « Réaliser une somme », « Échanger » et « Rendre la monnaie ».</li>
+    <li>Grouper et scinder améliorés (moins de pièces possible, annulation avec Ctrl+Z), abandon d’une interrogation, corrections pour Safari et iPad.</li>
+    <li>Détail complet : <a href="https://github.com/Jyeff/joubank-suisse/blob/main/README.md#modifications-par-rapport-à-joubank-dorigine">README</a> et <a href="https://github.com/Jyeff/joubank-suisse/blob/main/CHANGELOG.md">journal des modifications</a>.</li>
+    </ul>
+
+    <h2>Licence</h2>
+    <ul>JouBank Suisse est une adaptation au franc suisse de JouBank, application sous licence libre GNU GPL de la <a class="cartouche" style="background-image: url(images/educajou.png);" href="https://educajou.forge.apps.education.fr/">suite Éducajou, écrite par Arnaud Champollion</a>. Cette adaptation est distribuée sous la même licence GNU GPL.<br>Adaptation : Jean-François Blondelle (<a href="mailto:jeanfrancois.blondelle@edu-vd.ch">jeanfrancois.blondelle@edu-vd.ch</a>).</ul> 
+
+
+        
+    <h2>En savoir plus et accéder aux sources</h2>
+    <ul>Application d’origine (en euros) : voir <a class="cartouche" style="background-image: url(images/forge.png);" href="https://forge.apps.education.fr/educajou/joubank">la page du projet</a> sur la Forge des Communs Numériques Éducatifs.</ul> 
+    
+     
+
+
+    </div>
+</div>
+
+    <script src="js/fonctions.js?version=20261212g"></script>
+    <script src="js/reglages.js?version=20261212g"></script>
+    <script src="js/monnaie-images.js?version=20261212g"></script>
+    <script src="js/monnaie.js?version=20261212g"></script>
+    <script src="js/souris.js?version=20261212g"></script>
+    <script src="js/clavier.js?version=20261212g"></script>
+    <script src="js/main.js?version=20261212g"></script>
+    <script src="js/defis.js?version=20261212g"></script>
 </body>
 </html>
