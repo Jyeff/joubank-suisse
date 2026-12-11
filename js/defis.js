@@ -99,12 +99,6 @@ function aideMonnaie(reponse) {
         if (palier < defi.paiement) { aide += `<br>Commence par arriver à <strong>${sommeEnMots(palier)}</strong>.`; }
         break;
     }
-    if (reponse > 0) {
-        const atteint = defi.prix + reponse;
-        aide += atteint < defi.paiement
-            ? `<br>Avec ta réponse, on arrive à ${sommeEnMots(atteint)} : ce n’est pas encore ${sommeEnMots(defi.paiement)}.`
-            : `<br>Avec ta réponse, on arrive à ${sommeEnMots(atteint)} : c’est plus que ${sommeEnMots(defi.paiement)}.`;
-    }
     return aide;
 }
 
