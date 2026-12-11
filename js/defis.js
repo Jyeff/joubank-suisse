@@ -271,32 +271,39 @@ function ouvreDefis() {
 }
 
 // La fenêtre des Défis s'ouvre au centre du plateau de jeu (la zone où l'on pose
-// les pièces et les billets), en portrait comme en paysage. Si elle est trop haute
-// pour le plateau, elle est légèrement réduite (sans descendre sous 80 %).
+// les pièces et les billets), en portrait comme en paysage, et l'occupe au mieux :
+// on essaie plusieurs largeurs et on garde celle qui permet le plus grand agrandissement.
 function positionneFenetreDefis() {
     const fenetre = dom.divDefis;
     if (fenetre.classList.contains('hide')) { return; }
     const plateau = document.getElementById('divZoneMonnaie').getBoundingClientRect();
     const parent = (fenetre.offsetParent || document.body).getBoundingClientRect();
-    const marge = 10;
+    const marge = 12;
+    const largeurDispo = plateau.width - 2 * marge;
+    const hauteurDispo = plateau.height - 2 * marge;
     fenetre.style.transform = 'none';
     fenetre.style.transformOrigin = 'top left';
     fenetre.style.maxHeight = 'none';
-    fenetre.style.maxWidth = `${Math.floor(plateau.width - 2 * marge)}px`;
-    const largeur = fenetre.offsetWidth;
-    const hauteur = fenetre.offsetHeight;
-    const dispo = plateau.height - 2 * marge;
-    let echelle = 1;
-    if (hauteur > dispo) {
-        echelle = Math.max(0.8, Math.floor(dispo / hauteur * 100) / 100);
-        if (hauteur * echelle > dispo) { fenetre.style.maxHeight = `${Math.floor(dispo / echelle)}px`; }
+    fenetre.style.maxWidth = 'none';
+    let meilleur = null;
+    for (let largeur = 560; largeur <= 1200; largeur += 20) {
+        fenetre.style.width = `${largeur}px`;
+        const l = fenetre.offsetWidth;
+        const h = fenetre.offsetHeight;
+        const echelle = Math.min(largeurDispo / l, hauteurDispo / h, 1.6);
+        if (!meilleur || echelle >= meilleur.echelle - 0.005) { meilleur = { largeur, echelle }; }
     }
-    const hautReel = Math.min(hauteur, dispo / echelle) * echelle;
-    const gauche = Math.round(plateau.left - parent.left + (plateau.width - largeur * echelle) / 2);
-    const haut = Math.round(plateau.top - parent.top + (plateau.height - hautReel) / 2);
-    fenetre.style.left = `${gauche}px`;
-    fenetre.style.top = `${haut}px`;
-    fenetre.style.transform = echelle < 1 ? `scale(${echelle})` : 'none';
+    fenetre.style.width = `${meilleur.largeur}px`;
+    let echelle = Math.floor(meilleur.echelle * 100) / 100;
+    if (echelle < 0.8) {
+        echelle = 0.8;
+        fenetre.style.maxHeight = `${Math.floor(hauteurDispo / echelle)}px`;
+    }
+    const largeurReelle = fenetre.offsetWidth * echelle;
+    const hauteurReelle = fenetre.offsetHeight * echelle;
+    fenetre.style.left = `${Math.round(plateau.left - parent.left + (plateau.width - largeurReelle) / 2)}px`;
+    fenetre.style.top = `${Math.round(plateau.top - parent.top + (plateau.height - hauteurReelle) / 2)}px`;
+    fenetre.style.transform = echelle !== 1 ? `scale(${echelle})` : 'none';
 }
 
 function cleMeilleur(niveau, optimal) {

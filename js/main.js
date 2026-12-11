@@ -30,6 +30,24 @@ let sommeAvecLeMoinsDelements;
 
 dom.inputZoom.value = 1;
 
+// JouBank Suisse : sur iPad debout (portrait), les pièces et billets posés sur le
+// plateau sont agrandis, en plus du zoom choisi dans les options.
+const agrandissementPortrait = 1.35;
+function facteurPortraitPlateau() {
+    return window.matchMedia('(orientation: portrait) and (min-width: 700px)').matches ? agrandissementPortrait : 1;
+}
+let dernierFacteurPortrait = facteurPortraitPlateau();
+hauteurRefMonnaie = 50 * dernierFacteurPortrait;
+function suitOrientationPlateau() {
+    const facteur = facteurPortraitPlateau();
+    if (facteur !== dernierFacteurPortrait) {
+        dernierFacteurPortrait = facteur;
+        zoom(dom.inputZoom.value);
+    }
+}
+window.addEventListener('resize', suitOrientationPlateau);
+window.addEventListener('orientationchange', () => setTimeout(suitOrientationPlateau, 300));
+
 
 function creationdesModelesEtCheckboxs() {
 
@@ -1580,7 +1598,7 @@ function ferme(div){
 
 function zoom(facteur) {
 
-    hauteurRefMonnaie = 50 * parseFloat(facteur);
+    hauteurRefMonnaie = 50 * parseFloat(facteur) * facteurPortraitPlateau();
 
     const monnaiesAExaminer = document.querySelectorAll('.conteneurMonnaie');
 
@@ -1588,7 +1606,6 @@ function zoom(facteur) {
 
         let monnaieRef = monnaies.find(monnaie=>monnaie.valeur === monnaieExaminee.valeur);        
         let hauteurImage = monnaieRef.hauteur * hauteurRefMonnaie;
-        console.log(monnaieExaminee.valeur,hauteurImage);
         let imageMonnaie = monnaieExaminee.querySelector('.imageMonnaie');
         imageMonnaie.style.height = `${hauteurImage}px`;
         ajustePosition(monnaieExaminee);        
