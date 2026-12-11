@@ -587,7 +587,7 @@ function montreCorrection(valeurs, debutMessage) {
     const suite = defi.numero < nbDefisParSerie
         ? { texte: 'Défi suivant', action: defiSuivant, principal: true }
         : { texte: 'Voir mon résultat', action: finSerie, principal: true };
-    afficheMessage(`${debutMessage}<br><br>En haut, ta réponse. En bas, une solution pour <strong>${sommeEnMots(defi.cible)}</strong> :${solutionEnLignes(defi.solution)}`, [suite]);
+    afficheMessage(`${debutMessage}<br><br>Une solution pour <strong>${sommeEnMots(defi.cible)}</strong> :${solutionEnLignes(defi.solution)}`, [suite]);
 }
 
 function finSerie() {
