@@ -266,7 +266,26 @@ function ouvreDefis() {
     afficheNiveaux();
     dom.divDefis.classList.remove('hide');
     dom.darkbox.classList.remove('hide');
+    positionneFenetreDefis();
     majIndiceDefilement();
+}
+
+// En portrait, la fenêtre des Défis s'ouvre au-dessus de la réserve de pièces et billets
+function positionneFenetreDefis() {
+    const fenetre = dom.divDefis;
+    const portrait = window.matchMedia('(orientation: portrait) and (min-width: 700px)').matches;
+    if (!portrait) {
+        fenetre.style.top = '';
+        fenetre.style.transform = '';
+        fenetre.style.maxHeight = '';
+        return;
+    }
+    const parent = fenetre.offsetParent || document.body;
+    const hautParent = parent.getBoundingClientRect().top;
+    const hautBanque = dom.divBanque.getBoundingClientRect().top - hautParent;
+    fenetre.style.top = '8px';
+    fenetre.style.transform = 'translateX(-50%)';
+    fenetre.style.maxHeight = `${Math.max(300, hautBanque - 16)}px`;
 }
 
 function cleMeilleur(niveau, optimal) {
@@ -321,7 +340,7 @@ function majIndiceDefilement() {
 function suitDefilementNiveaux() {
     const contenu = document.querySelector('#divDefis .contenu-lightbox');
     if (contenu) { contenu.addEventListener('scroll', majIndiceDefilement); }
-    window.addEventListener('resize', majIndiceDefilement);
+    window.addEventListener('resize', () => { if (!dom.divDefis.classList.contains('hide')) { positionneFenetreDefis(); } majIndiceDefilement(); });
 }
 if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', suitDefilementNiveaux); }
 else { suitDefilementNiveaux(); }
