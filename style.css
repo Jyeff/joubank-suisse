@@ -1328,6 +1328,7 @@ body.modeZoneTexte .rectangleSelection {
 
 .groupeCalcul {
     display: flex;
+    flex-wrap: wrap;
     gap: 4px;
     align-items: center;
     justify-content: center;
@@ -1354,5 +1355,7 @@ body.modeZoneTexte .rectangleSelection {
 }
 .imageLigneSolution {
     display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
     align-items: center;
 }

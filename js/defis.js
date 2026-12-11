@@ -112,15 +112,10 @@ function imageMonnaieMessage(valeur, facteur = 1) {
 
 // Une solution illustrée : les pièces et billets identiques sont regroupés (« 3 × [image] »)
 function solutionIllustree(solution) {
-    const groupes = [];
-    solution.forEach(m => {
-        const dernier = groupes[groupes.length - 1];
-        if (dernier && dernier.valeur === m.valeur) { dernier.nombre += 1; }
-        else { groupes.push({ valeur: m.valeur, nombre: 1 }); }
-    });
-    return '<div class="calculSolution">' + groupes.map(g =>
-        `<span class="groupeCalcul">${g.nombre > 1 ? `<span class="nombreCalcul">${g.nombre} ×</span>` : ''}${imageMonnaieMessage(g.valeur)}</span>`
-    ).join('') + '</div>';
+    // Chaque pièce et chaque billet est montré ; plus réduits quand il y en a beaucoup
+    const n = solution.length;
+    const facteur = n <= 6 ? 1 : n <= 10 ? 0.8 : 0.65;
+    return '<div class="calculSolution">' + solution.map(m => imageMonnaieMessage(m.valeur, facteur)).join('') + '</div>';
 }
 
 // Une solution en lignes : « 1 pièce de 50 centimes » avec l'image juste à côté
@@ -131,10 +126,11 @@ function solutionEnLignes(solution) {
         if (dernier && dernier.valeur === m.valeur) { dernier.nombre += 1; }
         else { groupes.push({ valeur: m.valeur, nombre: 1 }); }
     });
+    const beaucoup = solution.length > 7;
     return '<div class="lignesSolution">' + groupes.map(g => {
         const sorte = g.valeur >= seuilBillet ? 'billet' : 'pièce';
         const texte = `${g.nombre} ${sorte}${g.nombre > 1 ? 's' : ''} de ${sommeEnMots(g.valeur)}`;
-        return `<span class="texteLigneSolution">${texte}</span><span class="imageLigneSolution">${imageMonnaieMessage(g.valeur, g.valeur >= seuilBillet ? 0.6 : 0.95)}</span>`;
+        return `<span class="texteLigneSolution">${texte}</span><span class="imageLigneSolution">${imageMonnaieMessage(g.valeur, g.valeur >= seuilBillet ? (beaucoup ? 0.45 : 0.6) : (beaucoup ? 0.7 : 0.95)).repeat(g.nombre)}</span>`;
     }).join('') + '</div>';
 }
 
@@ -152,7 +148,7 @@ function calculIllustre() {
     });
     groupes.forEach(groupe => {
         groupe.forEach(v => { total += v; });
-        html += `<span class="signeCalcul">+</span><span class="groupeCalcul">${groupe.length > 1 ? `<span class="nombreCalcul">${groupe.length} ×</span>` : ''}${imageMonnaieMessage(groupe[0])}</span><span class="signeCalcul">→</span><span class="etapeCalcul">${sommeEnMots(total)}</span>`;
+        html += `<span class="signeCalcul">+</span><span class="groupeCalcul">${groupe.map(v => imageMonnaieMessage(v, groupe.length > 2 ? 0.8 : 1)).join('')}</span><span class="signeCalcul">→</span><span class="etapeCalcul">${sommeEnMots(total)}</span>`;
     });
     return html + '</div>';
 }
