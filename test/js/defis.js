@@ -559,8 +559,8 @@ function finSerie() {
     if (record && etoiles > 0) { message += '<br>Nouveau record pour ce niveau !'; }
 
     const boutons = [{ texte: 'Recommencer', action: () => { if (optimal) { dom.checkBoxDefiOptimal.checked = true; } demarreDefis(niveau); } }];
-    // Fin de série : retour à la page de choix des défis
-    boutons.push({ texte: 'Retour aux défis', action: ouvreDefis, principal: true });
+    // Fin de série : retour au choix des niveaux
+    boutons.push({ texte: 'Retour aux niveaux', action: ouvreDefis, principal: true });
     afficheMessage(message, boutons);
 }
 
