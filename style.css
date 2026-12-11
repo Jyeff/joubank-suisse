@@ -1433,3 +1433,7 @@ body.modeZoneTexte .rectangleSelection {
     width: 30px;
     height: 30px;
 }
+
+.pastilleSolution {
+    background: #1d6fa8;
+}
