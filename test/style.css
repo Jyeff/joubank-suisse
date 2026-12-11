@@ -1394,21 +1394,29 @@ body.modeZoneTexte .rectangleSelection {
     color: #1d5e8c;
 }
 
-/* iPad debout (portrait) : fenêtre des Défis plus grande, texte plus gros */
+/* iPad debout (portrait) : fenêtre des Défis large, placée au-dessus de la réserve
+   (sa position verticale est calculée dans positionneFenetreDefis) */
 @media (orientation: portrait) and (min-width: 700px) {
     #divDefis {
         width: calc(100% - 30px);
         max-width: 900px;
     }
-    #divDefis h1 { font-size: 2.2em; }
-    #divDefis .contenu-lightbox { font-size: 19px; }
-    #divDefis .boutonTypeDefi { font-size: 17px; padding: 8px 12px; }
-    #divDefis .boutonTypeDefi strong { font-size: 22px; }
-    #divDefis .optionDefi { font-size: 21px; padding: 8px 14px; }
-    #divDefis .sousTexteOption { font-size: 17px; }
-    #divDefis .boutonNiveau { padding: 8px 12px; }
-    #divDefis .texteNiveau { font-size: 16px; }
-    #divDefis .texteNiveau strong { font-size: 20px; }
-    #divDefis .etoilesNiveau { font-size: 21px; }
-    #divDefis .noteDefi { font-size: 15px; }
+    #divDefis h1 { font-size: 1.9em; margin-bottom: 0.15em; }
+    #divDefis .contenu-lightbox { font-size: 18px; }
+    #divDefis .contenu-lightbox p { margin: 0.5em 0; }
+    #divDefis .boutonTypeDefi { font-size: 16px; padding: 7px 10px; }
+    #divDefis .boutonTypeDefi strong { font-size: 20px; }
+    #divDefis .optionDefi { font-size: 19px; padding: 6px 12px; margin: 6px 0 2px 0; }
+    #divDefis .sousTexteOption { font-size: 15px; }
+    #divDefis .boutonNiveau { padding: 6px 10px; }
+    #divDefis .texteNiveau { font-size: 15px; }
+    #divDefis .texteNiveau strong { font-size: 18px; }
+    #divDefis .etoilesNiveau { font-size: 19px; }
+    #divDefis .noteDefi { font-size: 14px; margin: 4px 0 0 0; }
+}
+@media (orientation: portrait) and (min-width: 700px) and (max-height: 980px) {
+    #divDefis h1 { font-size: 1.6em; }
+    #divDefis .contenu-lightbox p { margin: 0.3em 0; }
+    #divDefis .boutonNiveau { padding: 4px 10px; }
+    #divDefis .optionDefi { margin: 4px 0 2px 0; }
 }
