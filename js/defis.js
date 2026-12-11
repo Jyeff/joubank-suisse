@@ -401,7 +401,7 @@ function valideDefi() {
             message += `<br><br>C’est possible avec seulement <strong>${defi.solution.length}</strong> pièce(s) et billet(s). Essaie de faire des échanges.`;
         }
     } else if (defi.type === 'monnaie') {
-        message = 'Pas encore : tu ' + (reponse < defi.cible
+        message = 'Tu ' + (reponse < defi.cible
             ? 'ne rends <strong>pas assez</strong> d’argent.'
             : 'rends <strong>trop</strong> d’argent.');
         if (defi.essais >= 2) {
@@ -410,10 +410,10 @@ function valideDefi() {
             if (reponse > 0) { message += `<br>Avec ta réponse, on arrive à ${sommeEnMots(defi.prix + reponse)}.`; }
         }
     } else {
-        const debut = echange ? 'Ce n’est pas la même somme que le modèle : ' : 'Pas encore : ';
+        const debut = echange ? 'Ce n’est pas la même somme que le modèle : il' : 'Il';
         message = debut + (reponse < defi.cible
-            ? 'il n’y a <strong>pas assez</strong> d’argent.'
-            : 'il y a <strong>trop</strong> d’argent.');
+            ? ' n’y a <strong>pas assez</strong> d’argent.'
+            : ' y a <strong>trop</strong> d’argent.');
         if (defi.essais >= 2) {
             const vaut = echange ? `Le modèle vaut ${sommeEnMots(defi.cible)}.` : `Il faut ${sommeEnMots(defi.cible)}.`;
             message += reponse === 0
@@ -421,6 +421,10 @@ function valideDefi() {
                 : `<br><br>Tu as mis ${sommeEnMots(reponse)}. ${vaut}`;
         }
     }
+
+    // Un visage remplace « Pas encore » : ce n'est pas la bonne réponse
+    const premiereLigne = message.split('<br>')[0];
+    message = visageErreur + message;
 
     if (echange) {
         const valeurs = [...dom.divZoneMonnaie.querySelectorAll('.conteneurMonnaie')].map(e => e.valeur);
@@ -443,10 +447,11 @@ function valideDefi() {
         return;
     }
 
+    // 3e erreur : la solution est proposée directement
+    if (defi.essais >= 3) { montreSolution(visageErreur + premiereLigne + '<br><br>'); return; }
+
     // Réessayer : on vide le plateau pour repartir de zéro
-    const boutons = [{ texte: 'Réessayer', action: raz, principal: true }];
-    if (defi.essais >= 3) { boutons.push({ texte: 'Voir une solution', action: montreSolution }); }
-    afficheMessage(message, boutons);
+    afficheMessage(message, [{ texte: 'Réessayer', action: raz, principal: true }]);
 }
 
 function decritSolution(solution) {
@@ -463,7 +468,9 @@ function decritSolution(solution) {
     }).join('<br>');
 }
 
-function montreSolution() {
+const visageErreur = '<img src="images/visage-erreur.svg" alt="" class="visageErreur"><br>';
+
+function montreSolution(debut) {
     defi.resolu = true;
     raz();
     defi.solution.forEach(m => creeMonnaieAuto(m.valeur));
@@ -473,7 +480,7 @@ function montreSolution() {
     const intro = defi.type === 'monnaie'
         ? `Il fallait rendre ${sommeEnMots(defi.cible)} (de ${sommeEnMots(defi.prix)} à ${sommeEnMots(defi.paiement)}). Par exemple :`
         : `Voici une solution pour ${sommeEnMots(defi.cible)} :`;
-    afficheMessage(`${intro}<br><br>${decritSolution(defi.solution)}`, [suite]);
+    afficheMessage(`${typeof debut === 'string' ? debut : ''}${intro}<br><br>${decritSolution(defi.solution)}`, [suite]);
 }
 
 function montreCorrection(valeurs, debutMessage) {

@@ -1256,3 +1256,11 @@ body.modeZoneTexte .rectangleSelection {
     z-index: 0;
     white-space: normal;
 }
+
+/* Défis : visage affiché en cas de mauvaise réponse */
+.visageErreur {
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 6px auto;
+}
