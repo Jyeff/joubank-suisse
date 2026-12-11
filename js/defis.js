@@ -547,8 +547,9 @@ function decritSolution(solution) {
     }).join('<br>');
 }
 
-const visageErreur = '<img src="images/visage-erreur-dubitatif.svg" alt="" class="visageErreur"><br>';
-const visageBravo = '<img src="images/visage-bravo-chaleureux.svg" alt="" class="visageErreur"><br>';
+// Visages intégrés directement (aucun fichier à charger : fonctionne hors ligne, sans souci de cache)
+const visageErreur = '<img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2229%22 fill=%22%23ffd54a%22 stroke=%22%239a6d00%22 stroke-width=%223%22/%3E%3Cellipse cx=%2222%22 cy=%2225%22 rx=%224%22 ry=%225.5%22 fill=%22%233a2406%22/%3E%3Cellipse cx=%2242%22 cy=%2225%22 rx=%224%22 ry=%225.5%22 fill=%22%233a2406%22/%3E%3Ccircle cx=%2223.5%22 cy=%2223%22 r=%221.6%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2243.5%22 cy=%2223%22 r=%221.6%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M16 15 Q21 12 26 15%22 fill=%22none%22 stroke=%22%233a2406%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M38 13 Q43 10 48 13%22 fill=%22none%22 stroke=%22%233a2406%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M24 44 L40 42%22 fill=%22none%22 stroke=%22%233a2406%22 stroke-width=%223.8%22 stroke-linecap=%22round%22/%3E%3C/svg%3E" alt="" class="visageErreur"><br>';
+const visageBravo = '<img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2229%22 fill=%22%23ffd54a%22 stroke=%22%239a6d00%22 stroke-width=%223%22/%3E%3Cellipse cx=%2222%22 cy=%2225%22 rx=%224%22 ry=%225.5%22 fill=%22%233a2406%22/%3E%3Cellipse cx=%2242%22 cy=%2225%22 rx=%224%22 ry=%225.5%22 fill=%22%233a2406%22/%3E%3Ccircle cx=%2223.5%22 cy=%2223%22 r=%221.6%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2243.5%22 cy=%2223%22 r=%221.6%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M17 37 Q32 55 47 37%22 fill=%22none%22 stroke=%22%233a2406%22 stroke-width=%223.8%22 stroke-linecap=%22round%22/%3E%3C/svg%3E" alt="" class="visageErreur"><br>';
 
 function montreSolution(debut) {
     defi.resolu = true;
