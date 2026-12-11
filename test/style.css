@@ -667,24 +667,30 @@ body.modeZoneTexte .rectangleSelection {
     display: none;
 }
 
-.interroger #boutonAbandonner {
-    display: inline-block;
+.interroger #boutonAbandonner,
+.interroger #boutonValider {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 46px;
+    height: 40px;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 18px;
-    margin-left: 0.3em;
+    font-size: 24px;
+    line-height: 1;
     background: #ffffff;
     border: 1px solid #8a8a8a;
-    border-radius: 4px;
+    border-radius: 5px;
     cursor: pointer;
-    padding: 2px 5px;
-    line-height: 1;
+    padding: 0;
 }
 
 .interroger #boutonValider {
-    display: inline-block;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 24px;
-    margin-left: 0.5em;    
+    margin-left: 0.5em;
+}
+
+.interroger #boutonAbandonner {
+    margin-left: 0.3em;
 }
 
 
