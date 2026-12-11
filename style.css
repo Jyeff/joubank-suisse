@@ -1337,3 +1337,22 @@ body.modeZoneTexte .rectangleSelection {
     font-weight: bold;
     white-space: nowrap;
 }
+
+/* Échanger : solution en lignes, image juste à côté du texte */
+.lignesSolution {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: 2px 14px;
+    margin: 10px 0 6px 0;
+    font-size: 21px;
+}
+.texteLigneSolution {
+    text-align: left;
+    white-space: nowrap;
+}
+.imageLigneSolution {
+    display: flex;
+    align-items: center;
+}
