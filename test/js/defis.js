@@ -270,22 +270,33 @@ function ouvreDefis() {
     majIndiceDefilement();
 }
 
-// En portrait, la fenêtre des Défis s'ouvre au-dessus de la réserve de pièces et billets
+// La fenêtre des Défis s'ouvre au centre du plateau de jeu (la zone où l'on pose
+// les pièces et les billets), en portrait comme en paysage. Si elle est trop haute
+// pour le plateau, elle est légèrement réduite (sans descendre sous 80 %).
 function positionneFenetreDefis() {
     const fenetre = dom.divDefis;
-    const portrait = window.matchMedia('(orientation: portrait) and (min-width: 700px)').matches;
-    if (!portrait) {
-        fenetre.style.top = '';
-        fenetre.style.transform = '';
-        fenetre.style.maxHeight = '';
-        return;
+    if (fenetre.classList.contains('hide')) { return; }
+    const plateau = document.getElementById('divZoneMonnaie').getBoundingClientRect();
+    const parent = (fenetre.offsetParent || document.body).getBoundingClientRect();
+    const marge = 10;
+    fenetre.style.transform = 'none';
+    fenetre.style.transformOrigin = 'top left';
+    fenetre.style.maxHeight = 'none';
+    fenetre.style.maxWidth = `${Math.floor(plateau.width - 2 * marge)}px`;
+    const largeur = fenetre.offsetWidth;
+    const hauteur = fenetre.offsetHeight;
+    const dispo = plateau.height - 2 * marge;
+    let echelle = 1;
+    if (hauteur > dispo) {
+        echelle = Math.max(0.8, Math.floor(dispo / hauteur * 100) / 100);
+        if (hauteur * echelle > dispo) { fenetre.style.maxHeight = `${Math.floor(dispo / echelle)}px`; }
     }
-    const parent = fenetre.offsetParent || document.body;
-    const hautParent = parent.getBoundingClientRect().top;
-    const hautBanque = dom.divBanque.getBoundingClientRect().top - hautParent;
-    fenetre.style.top = '8px';
-    fenetre.style.transform = 'translateX(-50%)';
-    fenetre.style.maxHeight = `${Math.max(300, hautBanque - 16)}px`;
+    const hautReel = Math.min(hauteur, dispo / echelle) * echelle;
+    const gauche = Math.round(plateau.left - parent.left + (plateau.width - largeur * echelle) / 2);
+    const haut = Math.round(plateau.top - parent.top + (plateau.height - hautReel) / 2);
+    fenetre.style.left = `${gauche}px`;
+    fenetre.style.top = `${haut}px`;
+    fenetre.style.transform = echelle < 1 ? `scale(${echelle})` : 'none';
 }
 
 function cleMeilleur(niveau, optimal) {
@@ -324,6 +335,7 @@ function afficheNiveaux() {
         bouton.onclick = () => demarreDefis(index);
         dom.listeNiveaux.appendChild(bouton);
     });
+    positionneFenetreDefis();
     majIndiceDefilement();
 }
 
@@ -340,7 +352,7 @@ function majIndiceDefilement() {
 function suitDefilementNiveaux() {
     const contenu = document.querySelector('#divDefis .contenu-lightbox');
     if (contenu) { contenu.addEventListener('scroll', majIndiceDefilement); }
-    window.addEventListener('resize', () => { if (!dom.divDefis.classList.contains('hide')) { positionneFenetreDefis(); } majIndiceDefilement(); });
+    window.addEventListener('resize', () => { positionneFenetreDefis(); majIndiceDefilement(); });
 }
 if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', suitDefilementNiveaux); }
 else { suitDefilementNiveaux(); }
