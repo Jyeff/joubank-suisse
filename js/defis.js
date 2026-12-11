@@ -266,6 +266,7 @@ function ouvreDefis() {
     afficheNiveaux();
     dom.divDefis.classList.remove('hide');
     dom.darkbox.classList.remove('hide');
+    majIndiceDefilement();
 }
 
 function cleMeilleur(niveau, optimal) {
@@ -304,7 +305,26 @@ function afficheNiveaux() {
         bouton.onclick = () => demarreDefis(index);
         dom.listeNiveaux.appendChild(bouton);
     });
+    majIndiceDefilement();
 }
+
+// Montre « D'autres niveaux plus bas » tant que le bas de la liste n'est pas visible
+function majIndiceDefilement() {
+    const contenu = dom.divDefis.querySelector('.contenu-lightbox');
+    const indice = document.getElementById('indiceDefilement');
+    if (!contenu || !indice) { return; }
+    const dernier = dom.listeNiveaux.lastElementChild;
+    if (!dernier) { indice.classList.remove('visible'); return; }
+    const cache = dernier.getBoundingClientRect().bottom > contenu.getBoundingClientRect().bottom + 2;
+    indice.classList.toggle('visible', cache);
+}
+function suitDefilementNiveaux() {
+    const contenu = document.querySelector('#divDefis .contenu-lightbox');
+    if (contenu) { contenu.addEventListener('scroll', majIndiceDefilement); }
+    window.addEventListener('resize', majIndiceDefilement);
+}
+if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', suitDefilementNiveaux); }
+else { suitDefilementNiveaux(); }
 
 // ---------- Déroulement d'une série ----------
 

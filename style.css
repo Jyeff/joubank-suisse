@@ -982,24 +982,26 @@ body.modeZoneTexte .rectangleSelection {
     display: none;
 }
 #divDefis {
-    width: 560px;
+    width: 700px;
     font-family: Arial, Helvetica, sans-serif;
 }
 #divDefis h1 {
     margin: 0 0 0.3em 0;
 }
+/* Les niveaux sur deux colonnes, pour qu'ils soient tous visibles */
 #listeNiveaux {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: row;
     gap: 8px;
     margin: 10px 0;
 }
 .boutonNiveau {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     width: 100%;
-    padding: 10px 14px;
+    padding: 7px 10px;
     border-radius: 12px;
     border: 2px solid #1c6ea4;
     background-color: #eef5fb;
@@ -1016,10 +1018,31 @@ body.modeZoneTexte .rectangleSelection {
 }
 .texteNiveau {
     flex: 1;
+    font-size: 14px;
+    line-height: 1.25;
+}
+.texteNiveau strong {
+    font-size: 17px;
+}
+/* Indice quand la liste dépasse : il y a d'autres niveaux plus bas */
+#indiceDefilement {
+    position: sticky;
+    bottom: 0;
+    display: none;
+    text-align: center;
+    font-weight: bold;
+    font-size: 17px;
+    color: #1c6ea4;
+    padding: 18px 0 4px 0;
+    background: linear-gradient(rgba(255,255,255,0), #ffffff 55%);
+    pointer-events: none;
+}
+#indiceDefilement.visible {
+    display: block;
 }
 .etoilesNiveau, .etoilesResultat {
     white-space: nowrap;
-    font-size: 22px;
+    font-size: 18px;
 }
 .etoilesResultat {
     font-size: 40px;
@@ -1135,7 +1158,7 @@ body.modeZoneTexte .rectangleSelection {
 }
 .boutonTypeDefi {
     flex: 1;
-    padding: 10px;
+    padding: 8px 10px;
     border-radius: 12px;
     border: 2px solid #1c6ea4;
     background-color: #ffffff;
