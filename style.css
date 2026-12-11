@@ -1394,3 +1394,15 @@ body.modeZoneTexte .rectangleSelection {
     color: #1d5e8c;
 }
 
+
+/* Croix de fermeture des Défis : toujours dans le coin de la fenêtre
+   (en "fixed", elle pouvait partir dans le coin de l'écran selon l'agrandissement) */
+#divDefis .bouton-fermer {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    z-index: 2;
+    cursor: pointer;
+}
