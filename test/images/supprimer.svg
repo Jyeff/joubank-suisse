@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+
+<svg
+   width="333.33334"
+   height="333.33334"
+   viewBox="0 0 426.66668 426.66668"
+   class="icon"
+   version="1.1"
+   id="svg16"
+   sodipodi:docname="remove-image-svgrepo-com.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs20" />
+  <sodipodi:namedview
+     id="namedview18"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="0.295"
+     inkscape:cx="-444.0678"
+     inkscape:cy="-66.101695"
+     inkscape:window-width="1440"
+     inkscape:window-height="831"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg16" />
+  <path
+     d="m 213.33334,213.33334 m -213.3333429999999,0 a 213.33334,213.33334 0 1 0 426.6666729999999,0 213.33334,213.33334 0 1 0 -426.6666729999999,0 z"
+     fill="#f44336"
+     id="path10" />
+  <path
+     d="M 326.61334,281.19467 281.38667,326.464 100.37334,145.472 l 45.248,-45.26933 z"
+     fill="#ffffff"
+     id="path12" />
+  <path
+     d="m 145.472,326.61334 -45.26933,-45.22667 180.992,-181.01333 45.26933,45.248 z"
+     fill="#ffffff"
+     id="path14" />
+</svg>
