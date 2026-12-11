@@ -77,7 +77,7 @@ function aideMonnaie(reponse) {
 // Images des pièces et billets, pour illustrer une solution dans un message
 function imageMonnaieMessage(valeur) {
     const monnaie = monnaies.find(m => m.valeur === valeur);
-    const hauteur = Math.round(50 * monnaie.hauteur * 0.55);
+    const hauteur = Math.round(50 * monnaie.hauteur * (valeur >= seuilBillet ? 0.7 : 0.9));
     const classe = valeur >= seuilBillet ? 'imageCalcul billetModele' : 'imageCalcul';
     return `<img src="${cheminMonnaie(monnaie)}" alt="${sommeEnMots(valeur)}" class="${classe}" style="height:${hauteur}px">`;
 }
@@ -88,9 +88,15 @@ function calculIllustre() {
     // On part du prix, puis une ligne par pièce : « + [pièce] → 19 francs »
     let total = defi.prix;
     let html = `<div class="departCalcul">On part du prix : <strong>${sommeEnMots(total)}</strong></div><div class="calculEtapes">`;
+    // Les pièces ou billets identiques sont regroupés sur une même ligne
+    const groupes = [];
     valeurs.forEach(v => {
-        total += v;
-        html += `<span class="signeCalcul">+</span><span>${imageMonnaieMessage(v)}</span><span class="signeCalcul">→</span><span class="etapeCalcul">${sommeEnMots(total)}</span>`;
+        const dernier = groupes[groupes.length - 1];
+        if (dernier && dernier[0] === v) { dernier.push(v); } else { groupes.push([v]); }
+    });
+    groupes.forEach(groupe => {
+        groupe.forEach(v => { total += v; });
+        html += `<span class="signeCalcul">+</span><span class="groupeCalcul">${groupe.length > 1 ? `<span class="nombreCalcul">${groupe.length} ×</span>` : ''}${imageMonnaieMessage(groupe[0])}</span><span class="signeCalcul">→</span><span class="etapeCalcul">${sommeEnMots(total)}</span>`;
     });
     return html + '</div>';
 }

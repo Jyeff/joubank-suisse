@@ -1300,7 +1300,7 @@ body.modeZoneTexte .rectangleSelection {
     grid-template-columns: auto auto auto auto;
     justify-content: center;
     align-items: center;
-    gap: 2px 10px;
+    gap: 4px 12px;
     margin: 8px 0 4px 0;
     font-size: 20px;
 }
@@ -1310,9 +1310,22 @@ body.modeZoneTexte .rectangleSelection {
 
 #divMessage.messageSolution {
     font-size: 24px;
-    padding: 0.8em 1em;
+    padding: 0.6em 1em;
+    max-height: calc(100% - 30px);
 }
 #divMessage.messageSolution .visageErreur {
     width: 48px;
     height: 48px;
+}
+
+.groupeCalcul {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+}
+
+.nombreCalcul {
+    font-weight: bold;
+    white-space: nowrap;
 }
