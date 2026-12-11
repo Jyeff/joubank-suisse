@@ -320,9 +320,11 @@ function defiSuivant() {
         : defi.type === 'monnaie' ? [defi.paiement] : null;
 
     retireCopie();
-    if (defi.type === 'somme') {
-        afficheConsigne(`Réalise <strong>${sommeEnMots(cible)}</strong>${defi.optimal ? ' avec le moins de pièces et billets possible' : ''}, puis clique sur ✅.`);
-    } else { retireConsigne(); }
+    // Le bandeau de consigne n'apparaît qu'une fois la grande fenêtre fermée (« C'est parti ! »)
+    retireConsigne();
+    const bandeau = defi.type === 'somme'
+        ? `Réalise <strong>${sommeEnMots(cible)}</strong>${defi.optimal ? ' avec le moins de pièces et billets possible' : ''}, puis clique sur ✅.`
+        : null;
     if (defi.type === 'monnaie') { afficheAchat(); }
     else if (defi.modele) { afficheModele(); }
     raz();
@@ -343,7 +345,7 @@ function defiSuivant() {
            À droite, refais <strong>la même somme</strong> ${defi.optimal ? '<strong>avec le moins de pièces et billets possible</strong>' : 'avec <strong>moins de pièces et de billets</strong>'}, puis clique sur ✅.`
         : `Réalise <strong>${sommeEnMots(cible)}</strong>${consigne}, puis clique sur ✅.`;
     afficheMessage(`<strong>Défi ${defi.numero} sur ${nbDefisParSerie}</strong><br><br>${texte}`,
-        [{ texte: "C'est parti !", principal: true }]);
+        [{ texte: "C'est parti !", principal: true, action: () => { if (bandeau && defi.actif) { afficheConsigne(bandeau); } } }]);
 }
 
 function majBandeauDefi() {
