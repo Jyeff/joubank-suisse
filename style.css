@@ -44,16 +44,23 @@ body {
 
 #divMessage {
     position: absolute;
-    top: 50%;
-    left: calc(115px + 50%) ;
-    transform: translateX(-50%) translateY(-50%);
+    /* JouBank Suisse : centrage sans transform (évite qu'une fine ligne,
+       reste du bord de la fenêtre, reste affichée dans Safari après fermeture) */
+    top: 0;
+    bottom: 0;
+    left: 230px;
+    right: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 32px;
     padding: 1em;
     border: 5px #000000 solid;
     border-radius: 10px;
     background-color: #ffffff;
-    max-width: calc(100% - 250px);
+    /* même largeur qu'avant : au plus la moitié de l'écran moins le bandeau */
+    max-width: min(calc(100% - 250px), calc(50% - 115px));
     max-height: calc(100% - 120px);
     z-index: 1000000;
 }
@@ -109,10 +116,11 @@ body {
     top: 2px;
     left: 2px;
     /* JouBank Suisse : œil barré = cacher la banque, œil ouvert = la montrer */
-    width: 42px;
-    height: 28px;
+    width: 27px;
+    height: 18px;
     background-image: url(images/oeil-cacher.svg);
     cursor: pointer;
+    opacity: 0.6;
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -310,10 +318,13 @@ body {
 
 #boutonPhoto {
     position: absolute;
-    right: 10px;
-    top: 105px;
-    height: 60px;
-    width: 60px;
+    /* JouBank Suisse : plus petit, plus à droite et discret (comme l'œil) */
+    right: 3px;
+    top: 104px;
+    height: 38px;
+    width: 38px;
+    opacity: 0.6;
+    cursor: pointer;
     background-image: url(images/photo.svg);
     background-size: contain;
     background-position: center;
@@ -839,8 +850,8 @@ body.modeZoneTexte .rectangleSelection {
     }
 
     #divMessage {
-        left: 50%;
-        max-width: calc(100% - 20px);
+        left: 0;
+        max-width: min(calc(100% - 20px), 50%);
         max-height: calc(70% - 120px);
     }
 
@@ -1219,4 +1230,29 @@ body.modeZoneTexte .rectangleSelection {
 
 #boutonVoirBanque.banqueCachee {
     background-image: url(images/oeil-montrer.svg);
+}
+#boutonVoirBanque:hover, #boutonPhoto:hover {
+    opacity: 1;
+}
+
+/* Défi « Réaliser une somme » : consigne toujours visible en haut du plateau */
+#divConsigneDefi {
+    display: none;
+}
+.avecConsigne #divConsigneDefi {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 46px;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 24px;
+    color: #000000;
+    background-color: #fff3c4;
+    border-bottom: 3px solid #e0a800;
+    pointer-events: none;
+    z-index: 0;
+    white-space: normal;
 }

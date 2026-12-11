@@ -4,24 +4,27 @@
 // =====================================================================
 
 const niveauxDefis = [
-    { titre: 'Jusqu’à 10 francs',   texte: 'des francs entiers, avec les pièces (par ex. 7 francs)',                min: 100,   max: 900,    pas: 100 },
-    { titre: 'Jusqu’à 50 francs',   texte: 'des francs entiers, avec des billets de 10 et 20 (par ex. 36 francs)',  min: 1100,  max: 5000,   pas: 100 },
-    { titre: 'Jusqu’à 100 francs',  texte: 'des francs entiers, avec tous les billets jusqu’à 100 (par ex. 84 francs)', min: 5100, max: 10000, pas: 100 },
-    { titre: 'Les centimes',        texte: 'de 5 centimes à 1 franc (par ex. 65 centimes)',                         min: 5,     max: 100,    pas: 5 },
-    { titre: 'Francs et centimes',  texte: 'jusqu’à 20 francs (par ex. 12 francs et 35 centimes)',                  min: 105,   max: 1995,   pas: 5, centimes: true },
-    { titre: 'Grandes sommes',      texte: 'jusqu’à 1000 francs, avec ou sans centimes (par ex. 457 francs et 50 centimes)', min: 10000, max: 100000, pas: 5,
+    { titre: 'Jusqu’à 10 francs',   texte: 'des francs entiers, avec les pièces (par ex. 7 francs)',                min: 100,   max: 900,    pas: 100, cle: 0 },
+    // Niveau intermédiaire : le passage de la dizaine (le billet de 10 = une dizaine)
+    { titre: 'Jusqu’à 20 francs',   texte: 'des francs entiers, avec le billet de 10 et les pièces (par ex. 14 francs)', min: 1100, max: 2000, pas: 100, cle: 'v20' },
+    { titre: 'Jusqu’à 50 francs',   texte: 'des francs entiers, avec des billets de 10 et 20 (par ex. 36 francs)',  min: 2100,  max: 5000,   pas: 100, cle: 1 },
+    { titre: 'Jusqu’à 100 francs',  texte: 'des francs entiers, avec tous les billets jusqu’à 100 (par ex. 84 francs)', min: 5100, max: 10000, pas: 100, cle: 2 },
+    { titre: 'Les centimes',        texte: 'de 5 centimes à 1 franc (par ex. 65 centimes)',                         min: 5,     max: 100,    pas: 5, cle: 3 },
+    { titre: 'Francs et centimes',  texte: 'jusqu’à 20 francs (par ex. 12 francs et 35 centimes)',                  min: 105,   max: 1995,   pas: 5, centimes: true, cle: 4 },
+    { titre: 'Grandes sommes',      texte: 'jusqu’à 1000 francs, avec ou sans centimes (par ex. 457 francs et 50 centimes)', min: 10000, max: 100000, pas: 5, cle: 5,
       // En « Échanger », on va jusqu'à 3000 francs pour utiliser aussi le billet de 1000
       maxEchange: 300000, texteEchange: 'jusqu’à 3000 francs, avec ou sans centimes (par ex. 2135 francs)' },
 ];
 
 // Défis « Rendre la monnaie » : un prix, un paiement, l'élève rend la monnaie
 const niveauxMonnaie = [
-    { titre: 'Jusqu’à 10 francs',  texte: 'prix en francs entiers, le client paie avec 5 ou 10 francs (par ex. 7 francs payés avec 10 francs)', min: 100,  max: 900,   pas: 100, paiements: [500, 1000] },
-    { titre: 'Jusqu’à 50 francs',  texte: 'prix en francs entiers, le client paie avec un billet de 20 ou de 50',  min: 1100, max: 4900,  pas: 100, paiements: [2000, 5000] },
-    { titre: 'Jusqu’à 100 francs', texte: 'prix en francs entiers, le client paie avec un billet de 50 ou de 100', min: 2100, max: 9900,  pas: 100, paiements: [5000, 10000] },
-    { titre: 'Les centimes',       texte: 'prix en centimes, le client paie avec 1 ou 2 francs (par ex. 65 centimes payés avec 1 franc)', min: 5, max: 95, pas: 5, paiements: [100, 200] },
-    { titre: 'Francs et centimes', texte: 'prix jusqu’à 20 francs (par ex. 12 francs et 35 centimes payés avec 20 francs)', min: 105, max: 1995, pas: 5, centimes: true, paiements: [200, 500, 1000, 2000] },
-    { titre: 'Grandes sommes',     texte: 'prix jusqu’à 1000 francs, le client paie avec un billet de 200 ou de 1000', min: 10500, max: 99500, pas: 500, paiements: [20000, 100000] },
+    { titre: 'Jusqu’à 10 francs',  texte: 'prix en francs entiers, le client paie avec 5 ou 10 francs (par ex. 7 francs payés avec 10 francs)', min: 100,  max: 900,   pas: 100, paiements: [500, 1000], cle: 0 },
+    { titre: 'Jusqu’à 20 francs',  texte: 'prix en francs entiers, le client paie avec un billet de 20 (par ex. 13 francs payés avec 20 francs)', min: 1100, max: 1900, pas: 100, paiements: [2000], cle: 'v20' },
+    { titre: 'Jusqu’à 50 francs',  texte: 'prix en francs entiers, le client paie avec un billet de 50',  min: 2100, max: 4900,  pas: 100, paiements: [5000], cle: 1 },
+    { titre: 'Jusqu’à 100 francs', texte: 'prix en francs entiers, le client paie avec un billet de 50 ou de 100', min: 2100, max: 9900,  pas: 100, paiements: [5000, 10000], cle: 2 },
+    { titre: 'Les centimes',       texte: 'prix en centimes, le client paie avec 1 ou 2 francs (par ex. 65 centimes payés avec 1 franc)', min: 5, max: 95, pas: 5, paiements: [100, 200], cle: 3 },
+    { titre: 'Francs et centimes', texte: 'prix jusqu’à 20 francs (par ex. 12 francs et 35 centimes payés avec 20 francs)', min: 105, max: 1995, pas: 5, centimes: true, paiements: [200, 500, 1000, 2000], cle: 4 },
+    { titre: 'Grandes sommes',     texte: 'prix jusqu’à 1000 francs, le client paie avec un billet de 200 ou de 1000', min: 10500, max: 99500, pas: 500, paiements: [20000, 100000], cle: 5 },
 ];
 
 function niveauxDuType(type) {
@@ -90,6 +93,19 @@ const maxElementsModele = 14;
 // Le modèle et la copie ne sont placés dans le plateau que pendant un défi « échange »
 dom.divModeleDefi.remove();
 dom.divCopieDefi.remove();
+dom.divConsigneDefi.remove();
+
+// Consigne du défi « Réaliser une somme », affichée en permanence en haut du plateau
+function afficheConsigne(html) {
+    dom.divConsigneDefi.innerHTML = html;
+    document.body.classList.add('avecConsigne');
+    if (!dom.divConsigneDefi.isConnected) { dom.divZoneMonnaie.appendChild(dom.divConsigneDefi); }
+}
+
+function retireConsigne() {
+    document.body.classList.remove('avecConsigne');
+    dom.divConsigneDefi.remove();
+}
 
 // ---------- Copie figée d'une réponse (défi « échange ») ----------
 
@@ -155,7 +171,10 @@ function ouvreDefis() {
 
 function cleMeilleur(niveau, optimal) {
     const type = typeDefiChoisi === 'somme' ? '' : typeDefiChoisi + '-';
-    return `defi-${type}${niveau}-${optimal ? 'optimal' : 'libre'}`;
+    // Clé stable par niveau : les étoiles déjà gagnées restent attachées au bon niveau
+    const definition = niveauxDuType(typeDefiChoisi)[niveau];
+    const cle = definition && definition.cle !== undefined ? definition.cle : niveau;
+    return `defi-${type}${cle}-${optimal ? 'optimal' : 'libre'}`;
 }
 
 function litMeilleur(niveau, optimal) {
@@ -301,6 +320,11 @@ function defiSuivant() {
         : defi.type === 'monnaie' ? [defi.paiement] : null;
 
     retireCopie();
+    // Le bandeau de consigne n'apparaît qu'une fois la grande fenêtre fermée (« C'est parti ! »)
+    retireConsigne();
+    const bandeau = defi.type === 'somme'
+        ? `Réalise <strong>${sommeEnMots(cible)}</strong>${defi.optimal ? ' avec le moins de pièces et billets possible' : ''}, puis clique sur ✅.`
+        : null;
     if (defi.type === 'monnaie') { afficheAchat(); }
     else if (defi.modele) { afficheModele(); }
     raz();
@@ -321,7 +345,7 @@ function defiSuivant() {
            À droite, refais <strong>la même somme</strong> ${defi.optimal ? '<strong>avec le moins de pièces et billets possible</strong>' : 'avec <strong>moins de pièces et de billets</strong>'}, puis clique sur ✅.`
         : `Réalise <strong>${sommeEnMots(cible)}</strong>${consigne}, puis clique sur ✅.`;
     afficheMessage(`<strong>Défi ${defi.numero} sur ${nbDefisParSerie}</strong><br><br>${texte}`,
-        [{ texte: "C'est parti !", principal: true }]);
+        [{ texte: "C'est parti !", principal: true, action: () => { if (bandeau && defi.actif) { afficheConsigne(bandeau); } } }]);
 }
 
 function majBandeauDefi() {
@@ -480,7 +504,8 @@ function finSerie() {
     if (niveau < niveauxDuType(defi.type).length - 1) {
         boutons.push({ texte: 'Niveau suivant', action: () => { if (optimal) { dom.checkBoxDefiOptimal.checked = true; } demarreDefis(niveau + 1); } });
     }
-    boutons.push({ texte: 'Autre niveau', action: ouvreDefis });
+    // « Autre niveau » seulement au dernier niveau (il n'y a pas de niveau suivant)
+    else { boutons.push({ texte: 'Autre niveau', action: ouvreDefis }); }
     afficheMessage(message, boutons);
 }
 
@@ -489,6 +514,7 @@ function arreteDefis() {
     document.body.classList.remove('modeDefi', 'modeEchange', 'modeMonnaie');
     dom.divModeleDefi.remove();
     retireCopie();
+    retireConsigne();
     sommeInterrogee = null;
     sommeAvecLeMoinsDelements = [];
     dom.spanCompteur.classList.remove('interroger', 'juste', 'faux');
