@@ -559,11 +559,8 @@ function finSerie() {
     if (record && etoiles > 0) { message += '<br>Nouveau record pour ce niveau !'; }
 
     const boutons = [{ texte: 'Recommencer', action: () => { if (optimal) { dom.checkBoxDefiOptimal.checked = true; } demarreDefis(niveau); } }];
-    if (niveau < niveauxDuType(defi.type).length - 1) {
-        boutons.push({ texte: 'Niveau suivant', action: () => { if (optimal) { dom.checkBoxDefiOptimal.checked = true; } demarreDefis(niveau + 1); } });
-    }
-    // « Autre niveau » seulement au dernier niveau (il n'y a pas de niveau suivant)
-    else { boutons.push({ texte: 'Autre niveau', action: ouvreDefis }); }
+    // Fin de série : retour à la page de choix des défis
+    boutons.push({ texte: 'Retour aux défis', action: ouvreDefis, principal: true });
     afficheMessage(message, boutons);
 }
 
