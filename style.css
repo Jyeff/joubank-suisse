@@ -1393,3 +1393,22 @@ body.modeZoneTexte .rectangleSelection {
     font-size: 26px;
     color: #1d5e8c;
 }
+
+/* iPad debout (portrait) : fenêtre des Défis plus grande, texte plus gros */
+@media (orientation: portrait) and (min-width: 700px) {
+    #divDefis {
+        width: calc(100% - 30px);
+        max-width: 900px;
+    }
+    #divDefis h1 { font-size: 2.2em; }
+    #divDefis .contenu-lightbox { font-size: 19px; }
+    #divDefis .boutonTypeDefi { font-size: 17px; padding: 8px 12px; }
+    #divDefis .boutonTypeDefi strong { font-size: 22px; }
+    #divDefis .optionDefi { font-size: 21px; padding: 8px 14px; }
+    #divDefis .sousTexteOption { font-size: 17px; }
+    #divDefis .boutonNiveau { padding: 8px 12px; }
+    #divDefis .texteNiveau { font-size: 16px; }
+    #divDefis .texteNiveau strong { font-size: 20px; }
+    #divDefis .etoilesNiveau { font-size: 21px; }
+    #divDefis .noteDefi { font-size: 15px; }
+}
