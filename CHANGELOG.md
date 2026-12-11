@@ -8,6 +8,9 @@ Adaptation : Jean-François Blondelle – jeanfrancois.blondelle@edu-vd.ch
 ---
 
 ## 11 décembre 2026
+- Défis : un visage déçu remplace « Pas encore » en cas d’erreur, un visage souriant accompagne « Bravo ».
+- « Réaliser une somme » et « Rendre la monnaie » : la solution est donnée directement à la 3e erreur, illustrée avec les images des pièces et billets.
+- « Rendre la monnaie » : aide adaptée à la situation (pièces et/ou billets, premier palier, où mène la réponse de l’élève) ; la solution montre le calcul en partant du prix.
 - Défis : nouveau niveau « Jusqu’à 20 francs » (passage de la dizaine), 7 niveaux au total ; les étoiles déjà gagnées restent attachées au bon niveau.
 - Fin de série : « Recommencer » et « Niveau suivant » (« Autre niveau » seulement au dernier niveau).
 - « Réaliser une somme » : la consigne reste affichée dans un bandeau en haut du plateau, après la fermeture de la fenêtre de consigne.
