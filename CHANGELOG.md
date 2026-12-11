@@ -10,6 +10,7 @@ Adaptation : Jean-François Blondelle – jeanfrancois.blondelle@edu-vd.ch
 ## 11 décembre 2026 (aide)
 - « Rendre la monnaie » : l’aide commence par une pastille verte « Aide » avec une ampoule allumée dessinée, pour qu’on la remarque.
 - Les solutions données à la 3e erreur commencent par une pastille bleue « Solution » avec une coche, dans les trois activités.
+- Aide de « Rendre la monnaie » allégée : la phrase « Avec ta réponse, on arrive à… » est retirée.
 
 ---
 
