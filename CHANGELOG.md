@@ -7,6 +7,11 @@ Adaptation : Jean-François Blondelle – jeanfrancois.blondelle@edu-vd.ch
 
 ---
 
+## 11 décembre 2026 (aide)
+- « Rendre la monnaie » : l’aide commence par une pastille verte « Aide » avec une ampoule allumée dessinée, pour qu’on la remarque.
+
+---
+
 ## 11 décembre 2026 (affichage)
 - Défis : les visages sont intégrés directement dans le code (plus d’image à charger, plus d’image cassée).
 - Solutions illustrées : chaque pièce et chaque billet est dessiné, avec un signe + entre eux (plus de notation « n × »).
