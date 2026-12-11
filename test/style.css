@@ -1280,7 +1280,7 @@ body.modeZoneTexte .rectangleSelection {
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 8px 10px;
+    gap: 6px 6px;
     margin: 14px 0 6px 0;
     font-size: 22px;
 }
@@ -1358,4 +1358,10 @@ body.modeZoneTexte .rectangleSelection {
     flex-wrap: nowrap;
     gap: 4px;
     align-items: center;
+}
+
+.plusSolution {
+    font-weight: bold;
+    font-size: 26px;
+    color: #1d5e8c;
 }

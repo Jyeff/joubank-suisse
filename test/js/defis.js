@@ -114,8 +114,9 @@ function imageMonnaieMessage(valeur, facteur = 1) {
 function solutionIllustree(solution) {
     // Chaque pièce et chaque billet est montré ; plus réduits quand il y en a beaucoup
     const n = solution.length;
-    const facteur = n <= 6 ? 1 : n <= 10 ? 0.8 : 0.65;
-    return '<div class="calculSolution">' + solution.map(m => imageMonnaieMessage(m.valeur, facteur)).join('') + '</div>';
+    const facteur = n <= 6 ? 1 : n <= 10 ? 0.75 : 0.6;
+    // Un signe + entre chaque pièce et chaque billet
+    return '<div class="calculSolution">' + solution.map(m => imageMonnaieMessage(m.valeur, facteur)).join('<span class="plusSolution">+</span>') + '</div>';
 }
 
 // Une solution en lignes : « 1 pièce de 50 centimes » avec l'image juste à côté
@@ -140,15 +141,11 @@ function calculIllustre() {
     // On part du prix, puis une ligne par pièce : « + [pièce] → 19 francs »
     let total = defi.prix;
     let html = `<div class="departCalcul">On part du prix : <strong>${sommeEnMots(total)}</strong></div><div class="calculEtapes">`;
-    // Les pièces ou billets identiques sont regroupés sur une même ligne
-    const groupes = [];
+    // Une ligne par pièce ou billet, plus petits quand il y en a beaucoup
+    const facteur = valeurs.length > 6 ? 0.55 : valeurs.length > 4 ? 0.7 : 0.9;
     valeurs.forEach(v => {
-        const dernier = groupes[groupes.length - 1];
-        if (dernier && dernier[0] === v) { dernier.push(v); } else { groupes.push([v]); }
-    });
-    groupes.forEach(groupe => {
-        groupe.forEach(v => { total += v; });
-        html += `<span class="signeCalcul">+</span><span class="groupeCalcul">${groupe.map(v => imageMonnaieMessage(v, groupe.length > 2 ? 0.8 : 1)).join('')}</span><span class="signeCalcul">→</span><span class="etapeCalcul">${sommeEnMots(total)}</span>`;
+        total += v;
+        html += `<span class="signeCalcul">+</span><span class="groupeCalcul">${imageMonnaieMessage(v, facteur)}</span><span class="signeCalcul">→</span><span class="etapeCalcul">${sommeEnMots(total)}</span>`;
     });
     return html + '</div>';
 }
