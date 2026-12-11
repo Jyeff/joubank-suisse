@@ -103,9 +103,9 @@ function aideMonnaie(reponse) {
 }
 
 // Images des pièces et billets, pour illustrer une solution dans un message
-function imageMonnaieMessage(valeur) {
+function imageMonnaieMessage(valeur, facteur = 1) {
     const monnaie = monnaies.find(m => m.valeur === valeur);
-    const hauteur = Math.round(50 * monnaie.hauteur * (valeur >= seuilBillet ? 0.7 : 0.9));
+    const hauteur = Math.round(50 * facteur * monnaie.hauteur * (valeur >= seuilBillet ? 0.7 : 0.9));
     const classe = valeur >= seuilBillet ? 'imageCalcul billetModele' : 'imageCalcul';
     return `<img src="${cheminMonnaie(monnaie)}" alt="${sommeEnMots(valeur)}" class="${classe}" style="height:${hauteur}px">`;
 }
@@ -121,6 +121,21 @@ function solutionIllustree(solution) {
     return '<div class="calculSolution">' + groupes.map(g =>
         `<span class="groupeCalcul">${g.nombre > 1 ? `<span class="nombreCalcul">${g.nombre} ×</span>` : ''}${imageMonnaieMessage(g.valeur)}</span>`
     ).join('') + '</div>';
+}
+
+// Une solution en lignes : « 1 pièce de 50 centimes » avec l'image juste à côté
+function solutionEnLignes(solution) {
+    const groupes = [];
+    solution.forEach(m => {
+        const dernier = groupes[groupes.length - 1];
+        if (dernier && dernier.valeur === m.valeur) { dernier.nombre += 1; }
+        else { groupes.push({ valeur: m.valeur, nombre: 1 }); }
+    });
+    return '<div class="lignesSolution">' + groupes.map(g => {
+        const sorte = g.valeur >= seuilBillet ? 'billet' : 'pièce';
+        const texte = `${g.nombre} ${sorte}${g.nombre > 1 ? 's' : ''} de ${sommeEnMots(g.valeur)}`;
+        return `<span class="texteLigneSolution">${texte}</span><span class="imageLigneSolution">${imageMonnaieMessage(g.valeur, g.valeur >= seuilBillet ? 0.6 : 0.95)}</span>`;
+    }).join('') + '</div>';
 }
 
 // « Rendre la monnaie » : on part du prix et on ajoute chaque pièce jusqu'au paiement
@@ -572,7 +587,7 @@ function montreCorrection(valeurs, debutMessage) {
     const suite = defi.numero < nbDefisParSerie
         ? { texte: 'Défi suivant', action: defiSuivant, principal: true }
         : { texte: 'Voir mon résultat', action: finSerie, principal: true };
-    afficheMessage(`${debutMessage}<br><br>En haut, ta réponse. En bas, une solution pour <strong>${sommeEnMots(defi.cible)}</strong> :${solutionIllustree(defi.solution)}`, [suite]);
+    afficheMessage(`${debutMessage}<br><br>En haut, ta réponse. En bas, une solution pour <strong>${sommeEnMots(defi.cible)}</strong> :${solutionEnLignes(defi.solution)}`, [suite]);
 }
 
 function finSerie() {
